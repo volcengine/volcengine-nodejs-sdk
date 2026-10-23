@@ -451,7 +451,7 @@ describe("CLIConfigCredentialProvider", () => {
     });
   });
 
-  it("should keep rotated console-login refresh token in memory", async () => {
+  it("should re-read console-login cache from disk on each renewal without writing", async () => {
     process.env.HOME = "/mock/home";
     process.env.VOLCENGINE_LOGIN_CACHE_DIRECTORY = "/mock/login/cache";
     const loginSession = "console-session";
@@ -519,11 +519,7 @@ describe("CLIConfigCredentialProvider", () => {
     (provider as any).requestFormUrlEncoded = requestFormUrlEncoded;
 
     const first = await provider.resolveCredentials();
-    const memoryCache = (provider as any).consoleLoginTokenCaches.get(
-      cachePath,
-    );
-    memoryCache.issued_at = new Date(Date.now() - 60 * 60 * 1000).toISOString();
-    memoryCache.expires_in = 1;
+    // 模拟内存中的 STS 到期：下一次续期必须重新读取磁盘 cache。
     (provider as any).delegate = undefined;
     const second = await provider.resolveCredentials();
 
@@ -544,14 +540,19 @@ describe("CLIConfigCredentialProvider", () => {
       {
         grant_type: "refresh_token",
         client_id: "login-client-id",
-        refresh_token: "rt2",
+        // 默认 provider 不写回 cache，也不在内存中保留轮换后的 refresh_token。
+        refresh_token: "rt1",
       },
     );
     expect((fs.readFileSync as jest.Mock).mock.calls).toEqual([
       ["/mock/home/.volcengine/config.json", { encoding: "utf-8" }],
       [cachePath, { encoding: "utf-8" }],
       ["/mock/home/.volcengine/config.json", { encoding: "utf-8" }],
+      [cachePath, { encoding: "utf-8" }],
     ]);
+    expect(fs.openSync as jest.Mock).not.toHaveBeenCalled();
+    expect(fs.writeFileSync as jest.Mock).not.toHaveBeenCalled();
+    expect(fs.renameSync as jest.Mock).not.toHaveBeenCalled();
   });
 
   it("should cache StsToken credentials and skip re-reading config file on subsequent calls", async () => {
