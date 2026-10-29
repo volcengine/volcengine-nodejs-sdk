@@ -232,7 +232,6 @@ export * from './metadata-for-describe-sandbox-input';
 export * from './metadata-for-describe-sandbox-output';
 export * from './metadata-for-describe-sandbox-snapshot-output';
 export * from './metadata-for-list-sandbox-snapshots-output';
-export * from './metadata-for-list-sandboxes-output';
 export * from './metadata-list-for-describe-sandbox-output';
 export * from './mount-point-for-create-function-input';
 export * from './mount-point-for-create-function-output';
