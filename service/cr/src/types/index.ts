@@ -10,6 +10,8 @@ export * from './create-repository-request';
 export * from './create-repository-response';
 export * from './create-robot-account-request';
 export * from './create-robot-account-response';
+export * from './create-tag-request';
+export * from './create-tag-response';
 export * from './delete-endpoint-acl-policies-request';
 export * from './delete-endpoint-acl-policies-response';
 export * from './delete-namespace-request';
