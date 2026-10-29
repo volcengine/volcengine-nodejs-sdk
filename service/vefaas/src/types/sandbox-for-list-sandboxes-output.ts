@@ -14,6 +14,7 @@
 
 import { EBSVolumeForListSandboxesOutput } from './ebsvolume-for-list-sandboxes-output';
 import { InstanceEfsMountConfigForListSandboxesOutput } from './instance-efs-mount-config-for-list-sandboxes-output';
+import { MetadataForListSandboxesOutput } from './metadata-for-list-sandboxes-output';
 import { SidecarForListSandboxesOutput } from './sidecar-for-list-sandboxes-output';
  /**
  * 
@@ -108,10 +109,10 @@ export interface SandboxForListSandboxesOutput {
     MemoryMB?: number;
 
     /**
-     * @type {{ [key: string]: string; }}
+     * @type {MetadataForListSandboxesOutput}
      * @memberof SandboxForListSandboxesOutput
      */
-    Metadata?: { [key: string]: string; };
+    Metadata?: MetadataForListSandboxesOutput;
 
     /**
      * @type {string}

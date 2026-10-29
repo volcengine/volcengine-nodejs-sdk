@@ -16,19 +16,7 @@
  * 
  *
  * @export
- * @interface AuthForListRevisionsOutput
+ * @interface MetadataForListSandboxesOutput
  */
-export interface AuthForListRevisionsOutput {
-
-    /**
-     * @type {string}
-     * @memberof AuthForListRevisionsOutput
-     */
-    Mode?: string;
-
-    /**
-     * @type {string}
-     * @memberof AuthForListRevisionsOutput
-     */
-    RoleTrn?: string;
+export interface MetadataForListSandboxesOutput {
 }

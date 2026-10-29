@@ -16,19 +16,25 @@
  * 
  *
  * @export
- * @interface AuthForCreateFunctionInput
+ * @interface ConvertEncryptionConfigForCreateSandboxInput
  */
-export interface AuthForCreateFunctionInput {
+export interface ConvertEncryptionConfigForCreateSandboxInput {
 
     /**
      * @type {string}
-     * @memberof AuthForCreateFunctionInput
+     * @memberof ConvertEncryptionConfigForCreateSandboxInput
      */
-    Mode?: string;
+    SSECAlgorithm?: string;
 
     /**
      * @type {string}
-     * @memberof AuthForCreateFunctionInput
+     * @memberof ConvertEncryptionConfigForCreateSandboxInput
      */
-    RoleTrn?: string;
+    SSECKey?: string;
+
+    /**
+     * @type {string}
+     * @memberof ConvertEncryptionConfigForCreateSandboxInput
+     */
+    SSECMD5?: string;
 }
