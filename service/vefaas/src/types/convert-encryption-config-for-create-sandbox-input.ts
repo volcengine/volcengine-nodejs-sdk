@@ -16,19 +16,25 @@
  * 
  *
  * @export
- * @interface AuthForListRevisionsOutput
+ * @interface ConvertEncryptionConfigForCreateSandboxInput
  */
-export interface AuthForListRevisionsOutput {
+export interface ConvertEncryptionConfigForCreateSandboxInput {
 
     /**
      * @type {string}
-     * @memberof AuthForListRevisionsOutput
+     * @memberof ConvertEncryptionConfigForCreateSandboxInput
      */
-    Mode?: string;
+    SSECAlgorithm?: string;
 
     /**
      * @type {string}
-     * @memberof AuthForListRevisionsOutput
+     * @memberof ConvertEncryptionConfigForCreateSandboxInput
      */
-    RoleTrn?: string;
+    SSECKey?: string;
+
+    /**
+     * @type {string}
+     * @memberof ConvertEncryptionConfigForCreateSandboxInput
+     */
+    SSECMD5?: string;
 }

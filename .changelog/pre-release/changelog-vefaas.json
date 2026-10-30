@@ -1,17 +1,15 @@
 {
   "actions": [
-    "CreateSandbox",
-    "GetFunction",
-    "UpdateNetworkRules",
-    "ListFunctions",
-    "PrecacheSandboxImages",
-    "DescribeSandbox",
-    "UpdateFunction",
     "ListRevisions",
+    "UpdateFunction",
     "CreateFunction",
-    "GetRevision"
+    "CreateSandbox",
+    "DescribeSandbox",
+    "GetFunction",
+    "GetRevision",
+    "ListFunctions"
   ],
-  "description": "VEFAAS: 新增 UpdateNetworkRules；修改 ListFunctions, ListRevisions, PrecacheSandboxImages, CreateFunction, CreateSandbox, GetFunction, GetRevision, DescribeSandbox, UpdateFunction",
+  "description": "VEFAAS: 修改 ListFunctions, ListRevisions, UpdateFunction, CreateFunction, CreateSandbox, DescribeSandbox, GetFunction, GetRevision",
   "modules": "service/vefaas",
   "type": "breaking-change"
 }
