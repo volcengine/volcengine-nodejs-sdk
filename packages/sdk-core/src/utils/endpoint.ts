@@ -165,6 +165,7 @@ const defaultEndpoint: Record<string, ServiceEndpointInfo> = {
   pca: { Service: "pca", IsGlobal: true },
   efs: { Service: "efs", IsGlobal: false },
   inframanager: { Service: "inframanager", IsGlobal: false },
+  mse: { Service: "mse", IsGlobal: false },
 };
 
 const bootstrapRegion: Record<string, unknown> = {
