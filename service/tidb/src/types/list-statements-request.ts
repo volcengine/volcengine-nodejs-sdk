@@ -30,12 +30,6 @@ export interface ListStatementsRequest {
      * @type {string}
      * @memberof ListStatementsRequest
      */
-    ClusterId: string;
-
-    /**
-     * @type {string}
-     * @memberof ListStatementsRequest
-     */
     EndTime?: string;
 
     /**
@@ -43,6 +37,12 @@ export interface ListStatementsRequest {
      * @memberof ListStatementsRequest
      */
     Fields?: Array<string>;
+
+    /**
+     * @type {string}
+     * @memberof ListStatementsRequest
+     */
+    InstanceId: string;
 
     /**
      * @type {string}

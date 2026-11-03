@@ -30,12 +30,6 @@ export interface ListStatementPlansRequest {
      * @type {string}
      * @memberof ListStatementPlansRequest
      */
-    ClusterId: string;
-
-    /**
-     * @type {string}
-     * @memberof ListStatementPlansRequest
-     */
     Digest?: string;
 
     /**
@@ -43,6 +37,12 @@ export interface ListStatementPlansRequest {
      * @memberof ListStatementPlansRequest
      */
     EndTime?: string;
+
+    /**
+     * @type {string}
+     * @memberof ListStatementPlansRequest
+     */
+    InstanceId: string;
 
     /**
      * @type {string}

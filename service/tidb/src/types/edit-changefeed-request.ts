@@ -35,16 +35,16 @@ export interface EditChangefeedRequest {
     ChangefeedName?: string;
 
     /**
-     * @type {string}
-     * @memberof EditChangefeedRequest
-     */
-    ClusterId: string;
-
-    /**
      * @type {FilterForEditChangefeedInput}
      * @memberof EditChangefeedRequest
      */
     Filter?: FilterForEditChangefeedInput;
+
+    /**
+     * @type {string}
+     * @memberof EditChangefeedRequest
+     */
+    InstanceId: string;
 
     /**
      * @type {string}

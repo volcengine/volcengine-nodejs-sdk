@@ -22,12 +22,6 @@ import { CsvFormatForPreviewLocalImportInput } from './csv-format-for-preview-lo
 export interface PreviewLocalImportRequest {
 
     /**
-     * @type {string}
-     * @memberof PreviewLocalImportRequest
-     */
-    ClusterId: string;
-
-    /**
      * @type {CsvFormatForPreviewLocalImportInput}
      * @memberof PreviewLocalImportRequest
      */
@@ -38,6 +32,12 @@ export interface PreviewLocalImportRequest {
      * @memberof PreviewLocalImportRequest
      */
     FileType: PreviewLocalImportRequestFileTypeEnum;
+
+    /**
+     * @type {string}
+     * @memberof PreviewLocalImportRequest
+     */
+    InstanceId: string;
 
     /**
      * @type {string}

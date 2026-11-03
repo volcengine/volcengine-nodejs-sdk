@@ -24,7 +24,7 @@ export interface GetPrivateEndpointAllowlistRuleRequest {
      * @type {string}
      * @memberof GetPrivateEndpointAllowlistRuleRequest
      */
-    ClusterId: string;
+    InstanceId: string;
 
     /**
      * @type {string}
