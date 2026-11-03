@@ -76,6 +76,12 @@ export interface CreateNatGatewayRequest {
     ProjectName?: string;
 
     /**
+     * @type {number}
+     * @memberof CreateNatGatewayRequest
+     */
+    RenewType?: number;
+
+    /**
      * @type {string}
      * @memberof CreateNatGatewayRequest
      */

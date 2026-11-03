@@ -104,7 +104,7 @@ export interface NatGatewayForDescribeNatGatewaysOutput {
      * @type {string}
      * @memberof NatGatewayForDescribeNatGatewaysOutput
      */
-    NetworkType?: NatGatewayForDescribeNatGatewaysOutputNetworkTypeEnum;
+    NetworkType?: string;
 
     /**
      * @type {string}
@@ -140,7 +140,7 @@ export interface NatGatewayForDescribeNatGatewaysOutput {
      * @type {string}
      * @memberof NatGatewayForDescribeNatGatewaysOutput
      */
-    Spec?: NatGatewayForDescribeNatGatewaysOutputSpecEnum;
+    Spec?: string;
 
     /**
      * @type {string}
@@ -178,24 +178,3 @@ export interface NatGatewayForDescribeNatGatewaysOutput {
      */
     ZoneId?: string;
 }
-
-/**
- * @export
- * @enum {string}
- */
-export enum NatGatewayForDescribeNatGatewaysOutputNetworkTypeEnum {
-    Internet = 'internet',
-    Intranet = 'intranet'
-}
-/**
- * @export
- * @enum {string}
- */
-export enum NatGatewayForDescribeNatGatewaysOutputSpecEnum {
-    Small = 'Small',
-    Medium = 'Medium',
-    Large = 'Large',
-    ExtraLarge1 = 'Extra_Large_1',
-    ExtraLarge2 = 'Extra_Large_2'
-}
-
