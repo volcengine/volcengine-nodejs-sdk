@@ -36,6 +36,12 @@ export interface StartRecordingRequest {
      * @type {string}
      * @memberof StartRecordingRequest
      */
+    ObjectKeyPrefix?: string;
+
+    /**
+     * @type {string}
+     * @memberof StartRecordingRequest
+     */
     PodId: string;
 
     /**
