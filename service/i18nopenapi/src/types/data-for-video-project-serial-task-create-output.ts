@@ -13,6 +13,8 @@
  */
 
 import { BaseRespForVideoProjectSerialTaskCreateOutput } from './base-resp-for-video-project-serial-task-create-output';
+import { EffectSubtitleFileCheckReportForVideoProjectSerialTaskCreateOutput } from './effect-subtitle-file-check-report-for-video-project-serial-task-create-output';
+import { MaterialIssueForVideoProjectSerialTaskCreateOutput } from './material-issue-for-video-project-serial-task-create-output';
 import { SubtitleFileCheckReportForVideoProjectSerialTaskCreateOutput } from './subtitle-file-check-report-for-video-project-serial-task-create-output';
  /**
  * 
@@ -35,10 +37,40 @@ export interface DataForVideoProjectSerialTaskCreateOutput {
     DubTaskIDs?: Array<string>;
 
     /**
+     * @type {Array<EffectSubtitleFileCheckReportForVideoProjectSerialTaskCreateOutput>}
+     * @memberof DataForVideoProjectSerialTaskCreateOutput
+     */
+    EffectSubtitleFileCheckReports?: Array<EffectSubtitleFileCheckReportForVideoProjectSerialTaskCreateOutput>;
+
+    /**
+     * @type {Array<string>}
+     * @memberof DataForVideoProjectSerialTaskCreateOutput
+     */
+    FailedTargetLanguages?: Array<string>;
+
+    /**
+     * @type {boolean}
+     * @memberof DataForVideoProjectSerialTaskCreateOutput
+     */
+    HasMaterialIssues?: boolean;
+
+    /**
+     * @type {Array<MaterialIssueForVideoProjectSerialTaskCreateOutput>}
+     * @memberof DataForVideoProjectSerialTaskCreateOutput
+     */
+    MaterialIssues?: Array<MaterialIssueForVideoProjectSerialTaskCreateOutput>;
+
+    /**
      * @type {Array<SubtitleFileCheckReportForVideoProjectSerialTaskCreateOutput>}
      * @memberof DataForVideoProjectSerialTaskCreateOutput
      */
     SubtitleFileCheckReports?: Array<SubtitleFileCheckReportForVideoProjectSerialTaskCreateOutput>;
+
+    /**
+     * @type {Array<string>}
+     * @memberof DataForVideoProjectSerialTaskCreateOutput
+     */
+    SuccessfulTargetLanguages?: Array<string>;
 
     /**
      * @type {Array<string>}

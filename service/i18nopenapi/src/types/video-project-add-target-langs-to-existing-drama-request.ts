@@ -12,6 +12,7 @@
  * Do not edit the class manually.
  */
 
+import { SourceStyleMapForVideoProjectAddTargetLangsToExistingDramaInput } from './source-style-map-for-video-project-add-target-langs-to-existing-drama-input';
 import { TargetStyleMapForVideoProjectAddTargetLangsToExistingDramaInput } from './target-style-map-for-video-project-add-target-langs-to-existing-drama-input';
 import { VideoIdentifierForVideoProjectAddTargetLangsToExistingDramaInput } from './video-identifier-for-video-project-add-target-langs-to-existing-drama-input';
  /**
@@ -69,6 +70,12 @@ export interface VideoProjectAddTargetLangsToExistingDramaRequest {
      * @memberof VideoProjectAddTargetLangsToExistingDramaRequest
      */
     projectId: string;
+
+    /**
+     * @type {SourceStyleMapForVideoProjectAddTargetLangsToExistingDramaInput}
+     * @memberof VideoProjectAddTargetLangsToExistingDramaRequest
+     */
+    sourceStyleMap?: SourceStyleMapForVideoProjectAddTargetLangsToExistingDramaInput;
 
     /**
      * @type {Array<string>}

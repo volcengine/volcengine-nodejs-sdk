@@ -12,6 +12,7 @@
  * Do not edit the class manually.
  */
 
+import { TargetLang2EffectSubtitleForVideoProjectAddTargetLangsToExistingDramaInput } from './target-lang2-effect-subtitle-for-video-project-add-target-langs-to-existing-drama-input';
 import { TargetLang2SubtitleForVideoProjectAddTargetLangsToExistingDramaInput } from './target-lang2-subtitle-for-video-project-add-target-langs-to-existing-drama-input';
  /**
  * 
@@ -28,20 +29,14 @@ export interface VideoIdentifierForVideoProjectAddTargetLangsToExistingDramaInpu
     episodeNum?: number;
 
     /**
+     * @type {Array<TargetLang2EffectSubtitleForVideoProjectAddTargetLangsToExistingDramaInput>}
+     * @memberof VideoIdentifierForVideoProjectAddTargetLangsToExistingDramaInput
+     */
+    targetLang2EffectSubtitle?: Array<TargetLang2EffectSubtitleForVideoProjectAddTargetLangsToExistingDramaInput>;
+
+    /**
      * @type {Array<TargetLang2SubtitleForVideoProjectAddTargetLangsToExistingDramaInput>}
      * @memberof VideoIdentifierForVideoProjectAddTargetLangsToExistingDramaInput
      */
     targetLang2Subtitle?: Array<TargetLang2SubtitleForVideoProjectAddTargetLangsToExistingDramaInput>;
-
-    /**
-     * @type {string}
-     * @memberof VideoIdentifierForVideoProjectAddTargetLangsToExistingDramaInput
-     */
-    videoId?: string;
-
-    /**
-     * @type {string}
-     * @memberof VideoIdentifierForVideoProjectAddTargetLangsToExistingDramaInput
-     */
-    videoName?: string;
 }

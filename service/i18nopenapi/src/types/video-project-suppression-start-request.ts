@@ -24,7 +24,7 @@ export interface VideoProjectSuppressionStartRequest {
      * @type {number}
      * @memberof VideoProjectSuppressionStartRequest
      */
-    arrangeMent: number;
+    arrangeMent?: number;
 
     /**
      * @type {number}
@@ -61,6 +61,12 @@ export interface VideoProjectSuppressionStartRequest {
      * @memberof VideoProjectSuppressionStartRequest
      */
     projectId: string;
+
+    /**
+     * @type {string}
+     * @memberof VideoProjectSuppressionStartRequest
+     */
+    sourceManualStyle?: string;
 
     /**
      * @type {number}

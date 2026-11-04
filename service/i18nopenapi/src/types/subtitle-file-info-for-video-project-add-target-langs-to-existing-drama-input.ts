@@ -21,6 +21,18 @@
 export interface SubtitleFileInfoForVideoProjectAddTargetLangsToExistingDramaInput {
 
     /**
+     * @type {number}
+     * @memberof SubtitleFileInfoForVideoProjectAddTargetLangsToExistingDramaInput
+     */
+    arrangement?: number;
+
+    /**
+     * @type {number}
+     * @memberof SubtitleFileInfoForVideoProjectAddTargetLangsToExistingDramaInput
+     */
+    effectType?: number;
+
+    /**
      * @type {string}
      * @memberof SubtitleFileInfoForVideoProjectAddTargetLangsToExistingDramaInput
      */
@@ -37,6 +49,12 @@ export interface SubtitleFileInfoForVideoProjectAddTargetLangsToExistingDramaInp
      * @memberof SubtitleFileInfoForVideoProjectAddTargetLangsToExistingDramaInput
      */
     fileUrl?: string;
+
+    /**
+     * @type {string}
+     * @memberof SubtitleFileInfoForVideoProjectAddTargetLangsToExistingDramaInput
+     */
+    subtitleId?: string;
 
     /**
      * @type {number}
