@@ -13,6 +13,7 @@
  */
 
 import { BaseForCreateClawInput } from './base-for-create-claw-input';
+import { PersonalClawForCreateClawInput } from './personal-claw-for-create-claw-input';
  /**
  * 
  *
@@ -46,10 +47,22 @@ export interface CreateClawRequest {
     Name?: string;
 
     /**
+     * @type {PersonalClawForCreateClawInput}
+     * @memberof CreateClawRequest
+     */
+    PersonalClaw?: PersonalClawForCreateClawInput;
+
+    /**
      * @type {string}
      * @memberof CreateClawRequest
      */
     Source?: CreateClawRequestSourceEnum;
+
+    /**
+     * @type {Array<string>}
+     * @memberof CreateClawRequest
+     */
+    Tags?: Array<string>;
 }
 
 /**
@@ -65,7 +78,22 @@ export enum CreateClawRequestClawTypeEnum {
     Opencode = 'opencode',
     Codex = 'codex',
     Coco = 'coco',
-    Trae = 'trae'
+    Trae = 'trae',
+    WorkBuddy = 'work_buddy',
+    Dify = 'dify',
+    Hiagent = 'hiagent',
+    ArkclawDesktop = 'arkclaw_desktop',
+    External = 'external',
+    TraeWork = 'trae_work',
+    ClaudeCode = 'claude_code',
+    Cursor = 'cursor',
+    Zcode = 'zcode',
+    Qwenpaw = 'qwenpaw',
+    ModelRoute = 'model_route',
+    Copilot = 'copilot',
+    Qoder = 'qoder',
+    Endpoint = 'endpoint',
+    Other = 'other'
 }
 /**
  * @export
@@ -74,6 +102,11 @@ export enum CreateClawRequestClawTypeEnum {
 export enum CreateClawRequestSourceEnum {
     Arkclaw = 'arkclaw',
     ThirdParty = 'third_party',
-    Hibot = 'hibot'
+    Hibot = 'hibot',
+    Dify = 'dify',
+    Coze = 'coze',
+    Hiagent = 'hiagent',
+    Pingan = 'pingan',
+    System = 'system'
 }
 
