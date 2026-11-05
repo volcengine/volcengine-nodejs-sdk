@@ -25,12 +25,6 @@ export interface FilterRuleForListAuditLogFilterRulesOutput {
      * @type {string}
      * @memberof FilterRuleForListAuditLogFilterRulesOutput
      */
-    ClusterId?: string;
-
-    /**
-     * @type {string}
-     * @memberof FilterRuleForListAuditLogFilterRulesOutput
-     */
     CreateTime?: string;
 
     /**
@@ -43,19 +37,25 @@ export interface FilterRuleForListAuditLogFilterRulesOutput {
      * @type {string}
      * @memberof FilterRuleForListAuditLogFilterRulesOutput
      */
-    DisplayName?: string;
+    FilterRuleId?: string;
 
     /**
      * @type {string}
      * @memberof FilterRuleForListAuditLogFilterRulesOutput
      */
-    FilterRuleId?: string;
+    FilterRuleName?: string;
 
     /**
      * @type {Array<FilterForListAuditLogFilterRulesOutput>}
      * @memberof FilterRuleForListAuditLogFilterRulesOutput
      */
     Filters?: Array<FilterForListAuditLogFilterRulesOutput>;
+
+    /**
+     * @type {string}
+     * @memberof FilterRuleForListAuditLogFilterRulesOutput
+     */
+    InstanceId?: string;
 
     /**
      * @type {string}

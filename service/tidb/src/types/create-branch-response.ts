@@ -30,5 +30,5 @@ export interface CreateBranchResponse {
      * @type {string}
      * @memberof CreateBranchResponse
      */
-    ClusterId?: string;
+    InstanceId?: string;
 }

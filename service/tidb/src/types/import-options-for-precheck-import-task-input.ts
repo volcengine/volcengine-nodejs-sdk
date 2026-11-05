@@ -31,13 +31,13 @@ export interface ImportOptionsForPrecheckImportTaskInput {
      * @type {string}
      * @memberof ImportOptionsForPrecheckImportTaskInput
      */
-    DisplayName?: string;
+    FileType?: ImportOptionsForPrecheckImportTaskInputFileTypeEnum;
 
     /**
      * @type {string}
      * @memberof ImportOptionsForPrecheckImportTaskInput
      */
-    FileType?: ImportOptionsForPrecheckImportTaskInputFileTypeEnum;
+    ImportTaskName?: string;
 
     /**
      * @type {boolean}

@@ -26,12 +26,6 @@ export interface ExportForCancelExportTaskOutput {
      * @type {string}
      * @memberof ExportForCancelExportTaskOutput
      */
-    ClusterId?: string;
-
-    /**
-     * @type {string}
-     * @memberof ExportForCancelExportTaskOutput
-     */
     CompleteTime?: string;
 
     /**
@@ -63,6 +57,12 @@ export interface ExportForCancelExportTaskOutput {
      * @memberof ExportForCancelExportTaskOutput
      */
     ExportTaskName?: string;
+
+    /**
+     * @type {string}
+     * @memberof ExportForCancelExportTaskOutput
+     */
+    InstanceId?: string;
 
     /**
      * @type {string}

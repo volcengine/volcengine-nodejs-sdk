@@ -27,16 +27,16 @@ export interface DescribeSchemaTableRequest {
     CaseSensitive?: boolean;
 
     /**
-     * @type {string}
-     * @memberof DescribeSchemaTableRequest
-     */
-    ClusterId: string;
-
-    /**
      * @type {Array<string>}
      * @memberof DescribeSchemaTableRequest
      */
     FilterRules?: Array<string>;
+
+    /**
+     * @type {string}
+     * @memberof DescribeSchemaTableRequest
+     */
+    InstanceId: string;
 
     /**
      * @type {string}

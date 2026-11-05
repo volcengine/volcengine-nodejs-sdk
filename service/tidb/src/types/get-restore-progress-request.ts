@@ -24,7 +24,7 @@ export interface GetRestoreProgressRequest {
      * @type {string}
      * @memberof GetRestoreProgressRequest
      */
-    ClusterId: string;
+    InstanceId: string;
 
     /**
      * @type {string}

@@ -21,16 +21,16 @@
 export interface GetMetricsRequest {
 
     /**
-     * @type {string}
-     * @memberof GetMetricsRequest
-     */
-    ClusterId: string;
-
-    /**
      * @type {number}
      * @memberof GetMetricsRequest
      */
     End: number;
+
+    /**
+     * @type {string}
+     * @memberof GetMetricsRequest
+     */
+    InstanceId: string;
 
     /**
      * @type {string}

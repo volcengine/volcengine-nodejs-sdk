@@ -24,7 +24,7 @@ export interface ListPrivateEndpointAllowlistRequest {
      * @type {string}
      * @memberof ListPrivateEndpointAllowlistRequest
      */
-    ClusterId: string;
+    InstanceId: string;
 
     /**
      * @type {string}

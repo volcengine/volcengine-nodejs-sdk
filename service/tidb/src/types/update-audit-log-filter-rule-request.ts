@@ -22,12 +22,6 @@ import { FilterForUpdateAuditLogFilterRuleInput } from './filter-for-update-audi
 export interface UpdateAuditLogFilterRuleRequest {
 
     /**
-     * @type {string}
-     * @memberof UpdateAuditLogFilterRuleRequest
-     */
-    ClusterId: string;
-
-    /**
      * @type {boolean}
      * @memberof UpdateAuditLogFilterRuleRequest
      */
@@ -50,6 +44,12 @@ export interface UpdateAuditLogFilterRuleRequest {
      * @memberof UpdateAuditLogFilterRuleRequest
      */
     Filters?: Array<FilterForUpdateAuditLogFilterRuleInput>;
+
+    /**
+     * @type {string}
+     * @memberof UpdateAuditLogFilterRuleRequest
+     */
+    InstanceId: string;
 
     /**
      * @type {string}

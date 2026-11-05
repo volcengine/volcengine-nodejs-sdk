@@ -30,7 +30,7 @@ export interface DeleteChangefeedRequest {
      * @type {string}
      * @memberof DeleteChangefeedRequest
      */
-    ClusterId: string;
+    InstanceId: string;
 
     /**
      * @type {string}

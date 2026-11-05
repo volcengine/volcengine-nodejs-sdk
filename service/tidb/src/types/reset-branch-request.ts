@@ -30,7 +30,7 @@ export interface ResetBranchRequest {
      * @type {string}
      * @memberof ResetBranchRequest
      */
-    ClusterId: string;
+    InstanceId: string;
 
     /**
      * @type {string}

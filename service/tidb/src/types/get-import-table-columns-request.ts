@@ -24,13 +24,13 @@ export interface GetImportTableColumnsRequest {
      * @type {string}
      * @memberof GetImportTableColumnsRequest
      */
-    ProjectName?: string;
+    InstanceId: string;
 
     /**
      * @type {string}
      * @memberof GetImportTableColumnsRequest
      */
-    cluster_id: string;
+    ProjectName?: string;
 
     /**
      * @type {string}

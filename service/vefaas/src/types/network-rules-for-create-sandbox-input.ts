@@ -12,8 +12,6 @@
  * Do not edit the class manually.
  */
 
-import { AllowEgressForCreateSandboxInput } from './allow-egress-for-create-sandbox-input';
-import { DenyEgressForCreateSandboxInput } from './deny-egress-for-create-sandbox-input';
 import { EgressDomainRulesForCreateSandboxInput } from './egress-domain-rules-for-create-sandbox-input';
 import { EgressIPRulesForCreateSandboxInput } from './egress-iprules-for-create-sandbox-input';
 import { HttpProxyForCreateSandboxInput } from './http-proxy-for-create-sandbox-input';
@@ -26,22 +24,10 @@ import { HttpProxyForCreateSandboxInput } from './http-proxy-for-create-sandbox-
 export interface NetworkRulesForCreateSandboxInput {
 
     /**
-     * @type {Array<AllowEgressForCreateSandboxInput>}
-     * @memberof NetworkRulesForCreateSandboxInput
-     */
-    AllowEgress?: Array<AllowEgressForCreateSandboxInput>;
-
-    /**
      * @type {boolean}
      * @memberof NetworkRulesForCreateSandboxInput
      */
     AllowEgressAccess?: boolean;
-
-    /**
-     * @type {Array<DenyEgressForCreateSandboxInput>}
-     * @memberof NetworkRulesForCreateSandboxInput
-     */
-    DenyEgress?: Array<DenyEgressForCreateSandboxInput>;
 
     /**
      * @type {EgressDomainRulesForCreateSandboxInput}

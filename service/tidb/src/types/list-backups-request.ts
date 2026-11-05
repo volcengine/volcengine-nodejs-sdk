@@ -24,7 +24,7 @@ export interface ListBackupsRequest {
      * @type {string}
      * @memberof ListBackupsRequest
      */
-    ClusterId: string;
+    InstanceId: string;
 
     /**
      * @type {string}
