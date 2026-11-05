@@ -39,7 +39,7 @@ export interface BranchForListBranchesOutput {
      * @type {string}
      * @memberof BranchForListBranchesOutput
      */
-    ClusterId?: string;
+    BranchName?: string;
 
     /**
      * @type {string}
@@ -52,12 +52,6 @@ export interface BranchForListBranchesOutput {
      * @memberof BranchForListBranchesOutput
      */
     CreatedBy?: string;
-
-    /**
-     * @type {string}
-     * @memberof BranchForListBranchesOutput
-     */
-    DisplayName?: string;
 
     /**
      * @type {EndpointsForListBranchesOutput}
@@ -75,7 +69,13 @@ export interface BranchForListBranchesOutput {
      * @type {string}
      * @memberof BranchForListBranchesOutput
      */
-    ParentDisplayName?: string;
+    InstanceId?: string;
+
+    /**
+     * @type {string}
+     * @memberof BranchForListBranchesOutput
+     */
+    ParentBranchName?: string;
 
     /**
      * @type {string}

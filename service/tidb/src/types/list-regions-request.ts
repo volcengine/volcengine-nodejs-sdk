@@ -19,4 +19,20 @@
  * @interface ListRegionsRequest
  */
 export interface ListRegionsRequest {
+
+    /**
+     * @type {string}
+     * @memberof ListRegionsRequest
+     */
+    ServicePlan?: ListRegionsRequestServicePlanEnum;
 }
+
+/**
+ * @export
+ * @enum {string}
+ */
+export enum ListRegionsRequestServicePlanEnum {
+    Essential = 'Essential',
+    Premium = 'Premium'
+}
+

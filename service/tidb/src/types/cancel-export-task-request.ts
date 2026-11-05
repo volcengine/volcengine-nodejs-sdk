@@ -24,13 +24,13 @@ export interface CancelExportTaskRequest {
      * @type {string}
      * @memberof CancelExportTaskRequest
      */
-    ClusterId: string;
+    ExportId: string;
 
     /**
      * @type {string}
      * @memberof CancelExportTaskRequest
      */
-    ExportId: string;
+    InstanceId: string;
 
     /**
      * @type {string}

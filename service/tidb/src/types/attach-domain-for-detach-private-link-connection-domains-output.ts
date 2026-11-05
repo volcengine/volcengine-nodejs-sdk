@@ -31,12 +31,6 @@ export interface AttachDomainForDetachPrivateLinkConnectionDomainsOutput {
      * @type {string}
      * @memberof AttachDomainForDetachPrivateLinkConnectionDomainsOutput
      */
-    ClusterId?: string;
-
-    /**
-     * @type {string}
-     * @memberof AttachDomainForDetachPrivateLinkConnectionDomainsOutput
-     */
     CreateTime?: string;
 
     /**
@@ -50,6 +44,12 @@ export interface AttachDomainForDetachPrivateLinkConnectionDomainsOutput {
      * @memberof AttachDomainForDetachPrivateLinkConnectionDomainsOutput
      */
     Domains?: Array<DomainForDetachPrivateLinkConnectionDomainsOutput>;
+
+    /**
+     * @type {string}
+     * @memberof AttachDomainForDetachPrivateLinkConnectionDomainsOutput
+     */
+    InstanceId?: string;
 
     /**
      * @type {string}

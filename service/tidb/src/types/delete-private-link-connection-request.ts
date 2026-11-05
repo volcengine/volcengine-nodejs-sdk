@@ -24,7 +24,7 @@ export interface DeletePrivateLinkConnectionRequest {
      * @type {string}
      * @memberof DeletePrivateLinkConnectionRequest
      */
-    ClusterId: string;
+    InstanceId: string;
 
     /**
      * @type {string}
