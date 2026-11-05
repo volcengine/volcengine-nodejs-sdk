@@ -13,6 +13,8 @@
  */
 
 import { BaseRespForVideoProjectSerialDubTaskCreateOutput } from './base-resp-for-video-project-serial-dub-task-create-output';
+import { EffectSubtitleFileCheckReportForVideoProjectSerialDubTaskCreateOutput } from './effect-subtitle-file-check-report-for-video-project-serial-dub-task-create-output';
+import { MaterialIssueForVideoProjectSerialDubTaskCreateOutput } from './material-issue-for-video-project-serial-dub-task-create-output';
 import { SubtitleFileCheckReportForVideoProjectSerialDubTaskCreateOutput } from './subtitle-file-check-report-for-video-project-serial-dub-task-create-output';
  /**
  * 
@@ -35,10 +37,40 @@ export interface DataForVideoProjectSerialDubTaskCreateOutput {
     DubTaskIDs?: Array<string>;
 
     /**
+     * @type {Array<EffectSubtitleFileCheckReportForVideoProjectSerialDubTaskCreateOutput>}
+     * @memberof DataForVideoProjectSerialDubTaskCreateOutput
+     */
+    EffectSubtitleFileCheckReports?: Array<EffectSubtitleFileCheckReportForVideoProjectSerialDubTaskCreateOutput>;
+
+    /**
+     * @type {Array<string>}
+     * @memberof DataForVideoProjectSerialDubTaskCreateOutput
+     */
+    FailedTargetLanguages?: Array<string>;
+
+    /**
+     * @type {boolean}
+     * @memberof DataForVideoProjectSerialDubTaskCreateOutput
+     */
+    HasMaterialIssues?: boolean;
+
+    /**
+     * @type {Array<MaterialIssueForVideoProjectSerialDubTaskCreateOutput>}
+     * @memberof DataForVideoProjectSerialDubTaskCreateOutput
+     */
+    MaterialIssues?: Array<MaterialIssueForVideoProjectSerialDubTaskCreateOutput>;
+
+    /**
      * @type {Array<SubtitleFileCheckReportForVideoProjectSerialDubTaskCreateOutput>}
      * @memberof DataForVideoProjectSerialDubTaskCreateOutput
      */
     SubtitleFileCheckReports?: Array<SubtitleFileCheckReportForVideoProjectSerialDubTaskCreateOutput>;
+
+    /**
+     * @type {Array<string>}
+     * @memberof DataForVideoProjectSerialDubTaskCreateOutput
+     */
+    SuccessfulTargetLanguages?: Array<string>;
 
     /**
      * @type {Array<string>}

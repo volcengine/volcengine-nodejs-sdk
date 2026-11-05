@@ -12,6 +12,7 @@
  * Do not edit the class manually.
  */
 
+import { SourceStyleMapForVideoProjectSerialTaskCreateInput } from './source-style-map-for-video-project-serial-task-create-input';
 import { SuppressionParamsForVideoProjectSerialTaskCreateInput } from './suppression-params-for-video-project-serial-task-create-input';
 import { TargetStyleMapForVideoProjectSerialTaskCreateInput } from './target-style-map-for-video-project-serial-task-create-input';
  /**
@@ -153,6 +154,12 @@ export interface TaskInfoForVideoProjectSerialTaskCreateInput {
      * @memberof TaskInfoForVideoProjectSerialTaskCreateInput
      */
     sourceLang?: string;
+
+    /**
+     * @type {SourceStyleMapForVideoProjectSerialTaskCreateInput}
+     * @memberof TaskInfoForVideoProjectSerialTaskCreateInput
+     */
+    sourceStyleMap?: SourceStyleMapForVideoProjectSerialTaskCreateInput;
 
     /**
      * @type {SuppressionParamsForVideoProjectSerialTaskCreateInput}
