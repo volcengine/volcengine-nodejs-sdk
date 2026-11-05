@@ -70,6 +70,8 @@ import { DescribeInstancePriceInfoRequest } from './types/index';
 import { DescribeInstancePriceInfoResponse } from './types/index';
 import { DescribeInstancesRequest } from './types/index';
 import { DescribeInstancesResponse } from './types/index';
+import { DescribeOffsetCommitAuditInfoRequest } from './types/index';
+import { DescribeOffsetCommitAuditInfoResponse } from './types/index';
 import { DescribeRegionsRequest } from './types/index';
 import { DescribeRegionsResponse } from './types/index';
 import { DescribeTagsByResourceRequest } from './types/index';
@@ -126,8 +128,6 @@ import { RestartInstanceRequest } from './types/index';
 import { RestartInstanceResponse } from './types/index';
 import { VerifyImportGroupsRequest } from './types/index';
 import { VerifyImportGroupsResponse } from './types/index';
-import { VerifyMigrateSubTasksRequest } from './types/index';
-import { VerifyMigrateSubTasksResponse } from './types/index';
 
 // ============================================================================
 // Output Type Definitions
@@ -160,6 +160,7 @@ export type DescribeGroupsCommandOutput = CommandOutput<DescribeGroupsResponse>;
 export type DescribeInstanceDetailCommandOutput = CommandOutput<DescribeInstanceDetailResponse>;
 export type DescribeInstancePriceInfoCommandOutput = CommandOutput<DescribeInstancePriceInfoResponse>;
 export type DescribeInstancesCommandOutput = CommandOutput<DescribeInstancesResponse>;
+export type DescribeOffsetCommitAuditInfoCommandOutput = CommandOutput<DescribeOffsetCommitAuditInfoResponse>;
 export type DescribeRegionsCommandOutput = CommandOutput<DescribeRegionsResponse>;
 export type DescribeTagsByResourceCommandOutput = CommandOutput<DescribeTagsByResourceResponse>;
 export type DescribeTopicAccessPoliciesCommandOutput = CommandOutput<DescribeTopicAccessPoliciesResponse>;
@@ -188,7 +189,6 @@ export type RemoveTagsFromResourceCommandOutput = CommandOutput<RemoveTagsFromRe
 export type ResetConsumedOffsetsCommandOutput = CommandOutput<ResetConsumedOffsetsResponse>;
 export type RestartInstanceCommandOutput = CommandOutput<RestartInstanceResponse>;
 export type VerifyImportGroupsCommandOutput = CommandOutput<VerifyImportGroupsResponse>;
-export type VerifyMigrateSubTasksCommandOutput = CommandOutput<VerifyMigrateSubTasksResponse>;
 
 /**
  * KAFKAClient Service Client
@@ -624,6 +624,21 @@ export class DescribeInstancesCommand extends Command<
   }
 }
 /**
+ * Command to DescribeOffsetCommitAuditInfo
+ */
+export class DescribeOffsetCommitAuditInfoCommand extends Command<
+  DescribeOffsetCommitAuditInfoRequest,
+  DescribeOffsetCommitAuditInfoCommandOutput,
+  'DescribeOffsetCommitAuditInfoCommand'
+> {
+  static readonly metaPath = '/DescribeOffsetCommitAuditInfo/2022-05-01/kafka/post/application_json/';
+
+  constructor(input: DescribeOffsetCommitAuditInfoRequest) {
+    super(input);
+    this.requestConfig = buildRequestConfigFromMetaPath(DescribeOffsetCommitAuditInfoCommand.metaPath);
+  }
+}
+/**
  * Command to DescribeRegions
  */
 export class DescribeRegionsCommand extends Command<
@@ -1043,21 +1058,6 @@ export class VerifyImportGroupsCommand extends Command<
     this.requestConfig = buildRequestConfigFromMetaPath(VerifyImportGroupsCommand.metaPath);
   }
 }
-/**
- * Command to VerifyMigrateSubTasks
- */
-export class VerifyMigrateSubTasksCommand extends Command<
-  VerifyMigrateSubTasksRequest,
-  VerifyMigrateSubTasksCommandOutput,
-  'VerifyMigrateSubTasksCommand'
-> {
-  static readonly metaPath = '/VerifyMigrateSubTasks/2022-05-01/kafka/post/application_json/';
-
-  constructor(input: VerifyMigrateSubTasksRequest) {
-    super(input);
-    this.requestConfig = buildRequestConfigFromMetaPath(VerifyMigrateSubTasksCommand.metaPath);
-  }
-}
 
 export default {
   KAFKAClient,
@@ -1089,6 +1089,7 @@ export default {
   DescribeInstanceDetailCommand,
   DescribeInstancePriceInfoCommand,
   DescribeInstancesCommand,
+  DescribeOffsetCommitAuditInfoCommand,
   DescribeRegionsCommand,
   DescribeTagsByResourceCommand,
   DescribeTopicAccessPoliciesCommand,
@@ -1117,5 +1118,4 @@ export default {
   ResetConsumedOffsetsCommand,
   RestartInstanceCommand,
   VerifyImportGroupsCommand,
-  VerifyMigrateSubTasksCommand,
 };
