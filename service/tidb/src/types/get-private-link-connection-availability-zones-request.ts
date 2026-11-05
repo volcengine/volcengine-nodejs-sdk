@@ -24,7 +24,7 @@ export interface GetPrivateLinkConnectionAvailabilityZonesRequest {
      * @type {string}
      * @memberof GetPrivateLinkConnectionAvailabilityZonesRequest
      */
-    ClusterId: string;
+    InstanceId: string;
 
     /**
      * @type {string}

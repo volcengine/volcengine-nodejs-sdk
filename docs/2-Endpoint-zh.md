@@ -78,6 +78,58 @@ const client = new ECSClient({
 });
 ```
 
+##### region / service 合法性校验
+
+region 和 service 会被拼进 Endpoint 主机名并进入签名的 credential scope。为防止 Endpoint 注入（SSRF），SDK 要求它们必须是单个主机名标签：
+
+- 只能包含 ASCII 字母、数字、`-` 和 `_`；
+- 以字母开头，且不以 `-` 或 `_` 结尾（等价正则：`^[A-Za-z]([A-Za-z0-9_-]*[A-Za-z0-9])?$`）；
+- 空字符串、`undefined`、`null` 视为未设置，不做校验（客户端未配置 `region` 时使用默认值 `cn-beijing`）；
+- 非字符串值按 `String()` 转换后再校验，例如数字 `123` 会因不以字母开头被拒绝。
+
+校验时机与覆盖入口：
+
+- `Client.send` / `Client.presign`：未显式设置 `host` 时，在整个中间件栈（寻址、取凭证、签名以及自定义中间件）执行之前校验，非法值不会触发凭证解析，也不会发出请求。
+- 默认 Endpoint 解析：在判断引导区域等所有分支之前校验，非法值直接抛错，不会回退到 `open.volcengineapi.com`。
+- RDS `buildAuthToken`：无论是否设置 `host` 都会校验 `region`（该入口会把 `host` 写入 `X-HOST` 后清空 `host`、按 `region` 自动寻址），且在改写 `client.config` 之前校验。
+- CLI 配置文件的 SSO 模式：在使用 profile 内联 STS 凭证缓存、以及请求 `cloudidentity` 服务（主机名包含 region）之前，先校验 SSO region。
+
+显式设置 `host` 时（RDS `buildAuthToken` 除外），SDK 不使用 region / service 拼接主机名，因此跳过上述校验。
+
+校验失败时抛出 `EndpointValidationError`（继承自 `Error`，`name` 为 `"EndpointValidationError"`），通过 `code` 区分错误码 `ErrCodeInvalidRegion`（`"InvalidRegion"`）和 `ErrCodeInvalidService`（`"InvalidService"`）。`message` 形如：
+
+```text
+invalid region "cn-beijing@127.0.0.1": illegal character at index 10, region must start with a letter, end with a letter or digit, and contain only letters, digits, '-' and '_'
+```
+
+`EndpointValidationError`、`ErrCodeInvalidRegion`、`ErrCodeInvalidService` 以及校验函数 `validateRegion`、`validateService`、`validateServiceAndRegion` 均从 `@volcengine/sdk-core` 导出，校验函数也可用于提前校验外部输入。
+
+```typescript
+import {
+  EndpointValidationError,
+  ErrCodeInvalidRegion,
+  ErrCodeInvalidService,
+} from "@volcengine/sdk-core";
+
+try {
+  await client.send(command);
+} catch (err) {
+  if (err instanceof EndpointValidationError) {
+    if (err.code === ErrCodeInvalidRegion) {
+      // region 非法，例如 "cn-beijing@127.0.0.1" 或 "  cn-beijing  "
+    } else if (err.code === ErrCodeInvalidService) {
+      // service 非法
+    }
+  }
+  throw err;
+}
+```
+
+> **与旧版本不同**
+>
+> - 带首尾空白的 region（如 `"  cn-beijing  "`）不再被容忍，改为直接抛出 `InvalidRegion`。此前这类值仅在判断是否属于引导区域时被 trim，拼接主机名和签名 credential scope 仍使用原值。从 CLI 配置文件读取的 region 仍会先 trim，不受影响。
+> - CLI 配置 SSO 模式下，region 校验提前到使用 profile 内联 STS 临时凭证之前。此前凭证未过期时会直接返回、不校验 region，凭证过期后才因 region 非法而抛错；现在 region 非法会立即抛错。缓存命中本身不发请求，不涉及 SSRF，仅让配置错误尽早暴露。
+
 #### 双栈支持 (DualStack)
 
 ```typescript

@@ -24,7 +24,7 @@ export interface ListRecycledInstanceBackupsRequest {
      * @type {string}
      * @memberof ListRecycledInstanceBackupsRequest
      */
-    ClusterId: string;
+    InstanceId: string;
 
     /**
      * @type {string}

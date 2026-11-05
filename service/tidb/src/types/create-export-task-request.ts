@@ -23,12 +23,6 @@ import { TargetForCreateExportTaskInput } from './target-for-create-export-task-
 export interface CreateExportTaskRequest {
 
     /**
-     * @type {string}
-     * @memberof CreateExportTaskRequest
-     */
-    ClusterId: string;
-
-    /**
      * @type {ExportOptionsForCreateExportTaskInput}
      * @memberof CreateExportTaskRequest
      */
@@ -39,6 +33,12 @@ export interface CreateExportTaskRequest {
      * @memberof CreateExportTaskRequest
      */
     ExportTaskName?: string;
+
+    /**
+     * @type {string}
+     * @memberof CreateExportTaskRequest
+     */
+    InstanceId: string;
 
     /**
      * @type {string}

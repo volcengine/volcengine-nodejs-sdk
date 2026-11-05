@@ -30,7 +30,7 @@ export interface DetachPrivateLinkConnectionDomainsRequest {
      * @type {string}
      * @memberof DetachPrivateLinkConnectionDomainsRequest
      */
-    ClusterId: string;
+    InstanceId: string;
 
     /**
      * @type {string}

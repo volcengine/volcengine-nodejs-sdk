@@ -75,6 +75,58 @@ const client = new ECSClient({
 });
 ```
 
+##### Region and service validation
+
+The region and service are embedded in the endpoint host name and in the signing credential scope. To prevent endpoint injection (SSRF), the SDK requires each of them to be a single host name label:
+
+- Only ASCII letters, digits, `-` and `_` are allowed.
+- It must start with a letter and must not end with `-` or `_` (equivalent regex: `^[A-Za-z]([A-Za-z0-9_-]*[A-Za-z0-9])?$`).
+- An empty string, `undefined` or `null` is treated as unset and is not validated (when no `region` is configured, the client uses the default `cn-beijing`).
+- A non-string value is converted with `String()` before validation; for example, the number `123` is rejected because it does not start with a letter.
+
+When and where the check runs:
+
+- `Client.send` / `Client.presign`: when no explicit `host` is set, the check runs before the whole middleware stack (endpoint resolution, credential resolution, signing and any custom middleware), so an invalid value neither triggers credential resolution nor sends a request.
+- Default endpoint resolution: the check runs before every branch, including the bootstrap region check; an invalid value throws instead of falling back to `open.volcengineapi.com`.
+- RDS `buildAuthToken`: `region` is always validated, whether or not `host` is set (this entry point writes `host` into `X-HOST`, clears `host` and resolves the endpoint from `region`), and the check runs before `client.config` is modified.
+- SSO mode of the CLI config file: the SSO region (which is part of the `cloudidentity` host name) is validated before the inlined STS credential cache is used and before any request is sent.
+
+When `host` is set explicitly (except for RDS `buildAuthToken`), the SDK does not build a host name from region / service, so the check is skipped.
+
+On failure the SDK throws `EndpointValidationError` (extends `Error`, `name` is `"EndpointValidationError"`). Its `code` is either `ErrCodeInvalidRegion` (`"InvalidRegion"`) or `ErrCodeInvalidService` (`"InvalidService"`). The `message` looks like:
+
+```text
+invalid region "cn-beijing@127.0.0.1": illegal character at index 10, region must start with a letter, end with a letter or digit, and contain only letters, digits, '-' and '_'
+```
+
+`EndpointValidationError`, `ErrCodeInvalidRegion`, `ErrCodeInvalidService` and the validators `validateRegion`, `validateService` and `validateServiceAndRegion` are exported from `@volcengine/sdk-core`; the validators can also be used to check external input up front.
+
+```typescript
+import {
+  EndpointValidationError,
+  ErrCodeInvalidRegion,
+  ErrCodeInvalidService,
+} from "@volcengine/sdk-core";
+
+try {
+  await client.send(command);
+} catch (err) {
+  if (err instanceof EndpointValidationError) {
+    if (err.code === ErrCodeInvalidRegion) {
+      // Invalid region, e.g. "cn-beijing@127.0.0.1" or "  cn-beijing  "
+    } else if (err.code === ErrCodeInvalidService) {
+      // Invalid service
+    }
+  }
+  throw err;
+}
+```
+
+> **Behavior change**
+>
+> - A region with leading or trailing whitespace (e.g. `"  cn-beijing  "`) is no longer tolerated and now throws `InvalidRegion`. Previously such a value was trimmed only for the bootstrap region lookup, while the host name and the signing credential scope still used the original value. Regions read from the CLI config file are still trimmed first and are not affected.
+> - In SSO mode of the CLI config file, the region is now validated before the STS temporary credentials inlined in the profile are used. Previously, unexpired inlined credentials were returned directly without validating the region, and an invalid region only threw once they expired; now an invalid region throws immediately. A cache hit sends no request, so this is not an SSRF issue; the change only surfaces configuration errors earlier.
+
 #### DualStack Support
 
 ```typescript

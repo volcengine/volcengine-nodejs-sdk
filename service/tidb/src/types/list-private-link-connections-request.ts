@@ -24,7 +24,7 @@ export interface ListPrivateLinkConnectionsRequest {
      * @type {string}
      * @memberof ListPrivateLinkConnectionsRequest
      */
-    ClusterId: string;
+    InstanceId: string;
 
     /**
      * @type {number}

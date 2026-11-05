@@ -25,12 +25,6 @@ export interface FilterRuleForDeleteAuditLogFilterRuleOutput {
      * @type {string}
      * @memberof FilterRuleForDeleteAuditLogFilterRuleOutput
      */
-    ClusterId?: string;
-
-    /**
-     * @type {string}
-     * @memberof FilterRuleForDeleteAuditLogFilterRuleOutput
-     */
     CreateTime?: string;
 
     /**
@@ -43,19 +37,25 @@ export interface FilterRuleForDeleteAuditLogFilterRuleOutput {
      * @type {string}
      * @memberof FilterRuleForDeleteAuditLogFilterRuleOutput
      */
-    DisplayName?: string;
+    FilterRuleId?: string;
 
     /**
      * @type {string}
      * @memberof FilterRuleForDeleteAuditLogFilterRuleOutput
      */
-    FilterRuleId?: string;
+    FilterRuleName?: string;
 
     /**
      * @type {Array<FilterForDeleteAuditLogFilterRuleOutput>}
      * @memberof FilterRuleForDeleteAuditLogFilterRuleOutput
      */
     Filters?: Array<FilterForDeleteAuditLogFilterRuleOutput>;
+
+    /**
+     * @type {string}
+     * @memberof FilterRuleForDeleteAuditLogFilterRuleOutput
+     */
+    InstanceId?: string;
 
     /**
      * @type {string}
