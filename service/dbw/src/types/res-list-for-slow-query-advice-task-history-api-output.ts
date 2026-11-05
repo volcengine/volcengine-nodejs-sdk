@@ -66,7 +66,7 @@ export interface ResListForSlowQueryAdviceTaskHistoryApiOutput {
      * @type {string}
      * @memberof ResListForSlowQueryAdviceTaskHistoryApiOutput
      */
-    Status?: ResListForSlowQueryAdviceTaskHistoryApiOutputStatusEnum;
+    Status?: string;
 
     /**
      * @type {string}
@@ -74,14 +74,3 @@ export interface ResListForSlowQueryAdviceTaskHistoryApiOutput {
      */
     SummaryId?: string;
 }
-
-/**
- * @export
- * @enum {string}
- */
-export enum ResListForSlowQueryAdviceTaskHistoryApiOutputStatusEnum {
-    INIT = 'INIT',
-    SUCCESS = 'SUCCESS',
-    EXCEPTION = 'EXCEPTION'
-}
-

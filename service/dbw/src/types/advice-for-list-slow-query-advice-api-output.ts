@@ -37,7 +37,7 @@ export interface AdviceForListSlowQueryAdviceApiOutput {
      * @type {string}
      * @memberof AdviceForListSlowQueryAdviceApiOutput
      */
-    AdviceLevel?: AdviceForListSlowQueryAdviceApiOutputAdviceLevelEnum;
+    AdviceLevel?: string;
 
     /**
      * @type {number}
@@ -99,15 +99,3 @@ export interface AdviceForListSlowQueryAdviceApiOutput {
      */
     agg?: AggForListSlowQueryAdviceApiOutput;
 }
-
-/**
- * @export
- * @enum {string}
- */
-export enum AdviceForListSlowQueryAdviceApiOutputAdviceLevelEnum {
-    Low = 'Low',
-    Middle = 'Middle',
-    High = 'High',
-    VeryHigh = 'VeryHigh'
-}
-

@@ -20,10 +20,14 @@ import { CreateDdlSqlChangeTicketRequest } from './types/index';
 import { CreateDdlSqlChangeTicketResponse } from './types/index';
 import { CreateDmlSqlChangeTicketRequest } from './types/index';
 import { CreateDmlSqlChangeTicketResponse } from './types/index';
+import { DescribeAggregateSlowLogsRequest } from './types/index';
+import { DescribeAggregateSlowLogsResponse } from './types/index';
 import { DescribeAuditLogConfigRequest } from './types/index';
 import { DescribeAuditLogConfigResponse } from './types/index';
 import { DescribeAuditLogDetailRequest } from './types/index';
 import { DescribeAuditLogDetailResponse } from './types/index';
+import { DescribeInstancesRequest } from './types/index';
+import { DescribeInstancesResponse } from './types/index';
 import { DescribeSlowLogsRequest } from './types/index';
 import { DescribeSlowLogsResponse } from './types/index';
 import { DescribeTicketDetailRequest } from './types/index';
@@ -57,8 +61,10 @@ import { SlowQueryAdviceTaskHistoryApiResponse } from './types/index';
 export type AgreeUserProtocolCommandOutput = CommandOutput<AgreeUserProtocolResponse>;
 export type CreateDdlSqlChangeTicketCommandOutput = CommandOutput<CreateDdlSqlChangeTicketResponse>;
 export type CreateDmlSqlChangeTicketCommandOutput = CommandOutput<CreateDmlSqlChangeTicketResponse>;
+export type DescribeAggregateSlowLogsCommandOutput = CommandOutput<DescribeAggregateSlowLogsResponse>;
 export type DescribeAuditLogConfigCommandOutput = CommandOutput<DescribeAuditLogConfigResponse>;
 export type DescribeAuditLogDetailCommandOutput = CommandOutput<DescribeAuditLogDetailResponse>;
+export type DescribeInstancesCommandOutput = CommandOutput<DescribeInstancesResponse>;
 export type DescribeSlowLogsCommandOutput = CommandOutput<DescribeSlowLogsResponse>;
 export type DescribeTicketDetailCommandOutput = CommandOutput<DescribeTicketDetailResponse>;
 export type DescribeTicketsCommandOutput = CommandOutput<DescribeTicketsResponse>;
@@ -72,7 +78,6 @@ export type ListTablesCommandOutput = CommandOutput<ListTablesResponse>;
 export type ManualExecuteTicketCommandOutput = CommandOutput<ManualExecuteTicketResponse>;
 export type ModifyAuditLogConfigCommandOutput = CommandOutput<ModifyAuditLogConfigResponse>;
 export type SlowQueryAdviceTaskHistoryApiCommandOutput = CommandOutput<SlowQueryAdviceTaskHistoryApiResponse>;
-
 
 /**
  * DBWClient Service Client
@@ -133,6 +138,21 @@ export class CreateDmlSqlChangeTicketCommand extends Command<
   }
 }
 /**
+ * Command to DescribeAggregateSlowLogs
+ */
+export class DescribeAggregateSlowLogsCommand extends Command<
+  DescribeAggregateSlowLogsRequest,
+  DescribeAggregateSlowLogsCommandOutput,
+  'DescribeAggregateSlowLogsCommand'
+> {
+  static readonly metaPath = '/DescribeAggregateSlowLogs/2018-01-01/dbw/post/application_json/';
+
+  constructor(input: DescribeAggregateSlowLogsRequest) {
+    super(input);
+    this.requestConfig = buildRequestConfigFromMetaPath(DescribeAggregateSlowLogsCommand.metaPath);
+  }
+}
+/**
  * Command to DescribeAuditLogConfig
  */
 export class DescribeAuditLogConfigCommand extends Command<
@@ -160,6 +180,21 @@ export class DescribeAuditLogDetailCommand extends Command<
   constructor(input: DescribeAuditLogDetailRequest) {
     super(input);
     this.requestConfig = buildRequestConfigFromMetaPath(DescribeAuditLogDetailCommand.metaPath);
+  }
+}
+/**
+ * Command to DescribeInstances
+ */
+export class DescribeInstancesCommand extends Command<
+  DescribeInstancesRequest,
+  DescribeInstancesCommandOutput,
+  'DescribeInstancesCommand'
+> {
+  static readonly metaPath = '/DescribeInstances/2018-01-01/dbw/post/application_json/';
+
+  constructor(input: DescribeInstancesRequest) {
+    super(input);
+    this.requestConfig = buildRequestConfigFromMetaPath(DescribeInstancesCommand.metaPath);
   }
 }
 /**
@@ -363,8 +398,10 @@ export default {
   AgreeUserProtocolCommand,
   CreateDdlSqlChangeTicketCommand,
   CreateDmlSqlChangeTicketCommand,
+  DescribeAggregateSlowLogsCommand,
   DescribeAuditLogConfigCommand,
   DescribeAuditLogDetailCommand,
+  DescribeInstancesCommand,
   DescribeSlowLogsCommand,
   DescribeTicketDetailCommand,
   DescribeTicketsCommand,
