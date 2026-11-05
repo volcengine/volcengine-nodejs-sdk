@@ -1,11 +1,8 @@
 {
   "actions": [
-    "BatchScreenShot",
-    "ListBackupData",
-    "ListHost",
-    "SubscribeResourceAuto"
+    "StartRecording"
   ],
-  "description": "ACEP: 修改 BatchScreenShot, ListBackupData, ListHost, SubscribeResourceAuto",
+  "description": "ACEP: 修改 StartRecording",
   "modules": "service/ACEP",
   "type": "feature"
 }
