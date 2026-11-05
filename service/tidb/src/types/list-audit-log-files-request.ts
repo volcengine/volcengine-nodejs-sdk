@@ -24,13 +24,13 @@ export interface ListAuditLogFilesRequest {
      * @type {string}
      * @memberof ListAuditLogFilesRequest
      */
-    ClusterId: string;
+    Date: string;
 
     /**
      * @type {string}
      * @memberof ListAuditLogFilesRequest
      */
-    Date: string;
+    InstanceId: string;
 
     /**
      * @type {number}

@@ -25,7 +25,7 @@ export interface ValidateImportTaskRequest {
      * @type {string}
      * @memberof ValidateImportTaskRequest
      */
-    ClusterId: string;
+    InstanceId: string;
 
     /**
      * @type {string}

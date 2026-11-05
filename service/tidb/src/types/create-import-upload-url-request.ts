@@ -24,13 +24,13 @@ export interface CreateImportUploadUrlRequest {
      * @type {string}
      * @memberof CreateImportUploadUrlRequest
      */
-    ProjectName?: string;
+    InstanceId: string;
 
     /**
      * @type {string}
      * @memberof CreateImportUploadUrlRequest
      */
-    cluster_id: string;
+    ProjectName?: string;
 
     /**
      * @type {string}

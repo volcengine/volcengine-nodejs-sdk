@@ -31,7 +31,7 @@ export interface AttachPrivateLinkConnectionDomainsRequest {
      * @type {string}
      * @memberof AttachPrivateLinkConnectionDomainsRequest
      */
-    ClusterId: string;
+    InstanceId: string;
 
     /**
      * @type {string}

@@ -52,12 +52,6 @@ export interface ChangefeedForDeleteChangefeedOutput {
      * @type {string}
      * @memberof ChangefeedForDeleteChangefeedOutput
      */
-    ClusterId?: string;
-
-    /**
-     * @type {string}
-     * @memberof ChangefeedForDeleteChangefeedOutput
-     */
     CreateTime?: string;
 
     /**
@@ -71,6 +65,12 @@ export interface ChangefeedForDeleteChangefeedOutput {
      * @memberof ChangefeedForDeleteChangefeedOutput
      */
     Filter?: FilterForDeleteChangefeedOutput;
+
+    /**
+     * @type {string}
+     * @memberof ChangefeedForDeleteChangefeedOutput
+     */
+    InstanceId?: string;
 
     /**
      * @type {number}

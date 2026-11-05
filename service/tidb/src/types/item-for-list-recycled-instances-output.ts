@@ -33,12 +33,6 @@ export interface ItemForListRecycledInstancesOutput {
      * @type {string}
      * @memberof ItemForListRecycledInstancesOutput
      */
-    ClusterId?: string;
-
-    /**
-     * @type {string}
-     * @memberof ItemForListRecycledInstancesOutput
-     */
     DeleteTime?: string;
 
     /**
@@ -52,6 +46,18 @@ export interface ItemForListRecycledInstancesOutput {
      * @memberof ItemForListRecycledInstancesOutput
      */
     EnhancedEncryptionEnabled?: boolean;
+
+    /**
+     * @type {string}
+     * @memberof ItemForListRecycledInstancesOutput
+     */
+    InstanceId?: string;
+
+    /**
+     * @type {string}
+     * @memberof ItemForListRecycledInstancesOutput
+     */
+    InstanceName?: string;
 
     /**
      * @type {string}
