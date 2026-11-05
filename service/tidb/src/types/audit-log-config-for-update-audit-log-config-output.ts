@@ -28,16 +28,16 @@ export interface AuditLogConfigForUpdateAuditLogConfigOutput {
     CloudStorage?: CloudStorageForUpdateAuditLogConfigOutput;
 
     /**
-     * @type {string}
-     * @memberof AuditLogConfigForUpdateAuditLogConfigOutput
-     */
-    ClusterId?: string;
-
-    /**
      * @type {boolean}
      * @memberof AuditLogConfigForUpdateAuditLogConfigOutput
      */
     Enabled?: boolean;
+
+    /**
+     * @type {string}
+     * @memberof AuditLogConfigForUpdateAuditLogConfigOutput
+     */
+    InstanceId?: string;
 
     /**
      * @type {number}

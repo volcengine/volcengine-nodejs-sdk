@@ -30,7 +30,7 @@ export interface CreatePrivateEndpointAllowlistRuleRequest {
      * @type {string}
      * @memberof CreatePrivateEndpointAllowlistRuleRequest
      */
-    ClusterId: string;
+    InstanceId: string;
 
     /**
      * @type {string}

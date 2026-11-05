@@ -24,12 +24,6 @@ export interface DescribeSchemaTableResponse {
      * @type {string}
      * @memberof DescribeSchemaTableResponse
      */
-    ClusterId?: string;
-
-    /**
-     * @type {string}
-     * @memberof DescribeSchemaTableResponse
-     */
     GcSafePoint?: string;
 
     /**
@@ -37,6 +31,12 @@ export interface DescribeSchemaTableResponse {
      * @memberof DescribeSchemaTableResponse
      */
     HandleKeyTables?: Array<string>;
+
+    /**
+     * @type {string}
+     * @memberof DescribeSchemaTableResponse
+     */
+    InstanceId?: string;
 
     /**
      * @type {Array<string>}

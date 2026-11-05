@@ -24,7 +24,7 @@ export interface ListExportTasksRequest {
      * @type {string}
      * @memberof ListExportTasksRequest
      */
-    ClusterId: string;
+    InstanceId: string;
 
     /**
      * @type {string}

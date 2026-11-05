@@ -24,13 +24,13 @@ export interface DeleteExportTaskRequest {
      * @type {string}
      * @memberof DeleteExportTaskRequest
      */
-    ClusterId: string;
+    ExportId: string;
 
     /**
      * @type {string}
      * @memberof DeleteExportTaskRequest
      */
-    ExportId: string;
+    InstanceId: string;
 
     /**
      * @type {string}

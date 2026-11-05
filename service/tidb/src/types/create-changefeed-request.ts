@@ -36,16 +36,16 @@ export interface CreateChangefeedRequest {
     ChangefeedName?: string;
 
     /**
-     * @type {string}
-     * @memberof CreateChangefeedRequest
-     */
-    ClusterId: string;
-
-    /**
      * @type {FilterForCreateChangefeedInput}
      * @memberof CreateChangefeedRequest
      */
     Filter?: FilterForCreateChangefeedInput;
+
+    /**
+     * @type {string}
+     * @memberof CreateChangefeedRequest
+     */
+    InstanceId: string;
 
     /**
      * @type {string}

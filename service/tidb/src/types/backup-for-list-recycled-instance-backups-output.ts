@@ -30,13 +30,13 @@ export interface BackupForListRecycledInstanceBackupsOutput {
      * @type {string}
      * @memberof BackupForListRecycledInstanceBackupsOutput
      */
-    BackupTime?: string;
+    BackupName?: string;
 
     /**
      * @type {string}
      * @memberof BackupForListRecycledInstanceBackupsOutput
      */
-    ClusterId?: string;
+    BackupTime?: string;
 
     /**
      * @type {string}
@@ -54,7 +54,25 @@ export interface BackupForListRecycledInstanceBackupsOutput {
      * @type {string}
      * @memberof BackupForListRecycledInstanceBackupsOutput
      */
+    InstanceId?: string;
+
+    /**
+     * @type {number}
+     * @memberof BackupForListRecycledInstanceBackupsOutput
+     */
+    SizeBytes?: number;
+
+    /**
+     * @type {string}
+     * @memberof BackupForListRecycledInstanceBackupsOutput
+     */
     State?: BackupForListRecycledInstanceBackupsOutputStateEnum;
+
+    /**
+     * @type {string}
+     * @memberof BackupForListRecycledInstanceBackupsOutput
+     */
+    TriggerType?: string;
 
     /**
      * @type {string}
@@ -69,6 +87,9 @@ export interface BackupForListRecycledInstanceBackupsOutput {
  */
 export enum BackupForListRecycledInstanceBackupsOutputStateEnum {
     SUCCEEDED = 'SUCCEEDED',
-    FAILED = 'FAILED'
+    FAILED = 'FAILED',
+    PENDING = 'PENDING',
+    RUNNING = 'RUNNING',
+    CANCELLED = 'CANCELLED'
 }
 

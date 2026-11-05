@@ -21,16 +21,16 @@
 export interface UpdateAuditLogConfigRequest {
 
     /**
-     * @type {string}
-     * @memberof UpdateAuditLogConfigRequest
-     */
-    ClusterId: string;
-
-    /**
      * @type {boolean}
      * @memberof UpdateAuditLogConfigRequest
      */
     Enabled: boolean;
+
+    /**
+     * @type {string}
+     * @memberof UpdateAuditLogConfigRequest
+     */
+    InstanceId: string;
 
     /**
      * @type {string}

@@ -36,7 +36,7 @@ export interface UpdateBranchRequest {
      * @type {string}
      * @memberof UpdateBranchRequest
      */
-    ClusterId: string;
+    InstanceId: string;
 
     /**
      * @type {string}

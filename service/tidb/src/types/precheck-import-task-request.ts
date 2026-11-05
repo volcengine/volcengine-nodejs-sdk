@@ -14,6 +14,7 @@
 
 import { ImportOptionsForPrecheckImportTaskInput } from './import-options-for-precheck-import-task-input';
 import { SourceForPrecheckImportTaskInput } from './source-for-precheck-import-task-input';
+import { TableMetaForPrecheckImportTaskInput } from './table-meta-for-precheck-import-task-input';
  /**
  * 
  *
@@ -23,16 +24,16 @@ import { SourceForPrecheckImportTaskInput } from './source-for-precheck-import-t
 export interface PrecheckImportTaskRequest {
 
     /**
-     * @type {string}
-     * @memberof PrecheckImportTaskRequest
-     */
-    ClusterId: string;
-
-    /**
      * @type {ImportOptionsForPrecheckImportTaskInput}
      * @memberof PrecheckImportTaskRequest
      */
     ImportOptions?: ImportOptionsForPrecheckImportTaskInput;
+
+    /**
+     * @type {string}
+     * @memberof PrecheckImportTaskRequest
+     */
+    InstanceId: string;
 
     /**
      * @type {string}
@@ -45,4 +46,10 @@ export interface PrecheckImportTaskRequest {
      * @memberof PrecheckImportTaskRequest
      */
     Source?: SourceForPrecheckImportTaskInput;
+
+    /**
+     * @type {Array<TableMetaForPrecheckImportTaskInput>}
+     * @memberof PrecheckImportTaskRequest
+     */
+    TableMetas?: Array<TableMetaForPrecheckImportTaskInput>;
 }

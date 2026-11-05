@@ -25,7 +25,7 @@ export interface TestChangefeedRequest {
      * @type {string}
      * @memberof TestChangefeedRequest
      */
-    ClusterId: string;
+    InstanceId: string;
 
     /**
      * @type {string}

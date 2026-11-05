@@ -24,7 +24,7 @@ export interface GetRecycledInstanceRequest {
      * @type {string}
      * @memberof GetRecycledInstanceRequest
      */
-    ClusterId: string;
+    InstanceId: string;
 
     /**
      * @type {string}
