@@ -31,12 +31,6 @@ export interface AttachedDomainForDeletePrivateLinkConnectionOutput {
      * @type {string}
      * @memberof AttachedDomainForDeletePrivateLinkConnectionOutput
      */
-    ClusterId?: string;
-
-    /**
-     * @type {string}
-     * @memberof AttachedDomainForDeletePrivateLinkConnectionOutput
-     */
     CreateTime?: string;
 
     /**
@@ -50,6 +44,12 @@ export interface AttachedDomainForDeletePrivateLinkConnectionOutput {
      * @memberof AttachedDomainForDeletePrivateLinkConnectionOutput
      */
     Domains?: Array<DomainForDeletePrivateLinkConnectionOutput>;
+
+    /**
+     * @type {string}
+     * @memberof AttachedDomainForDeletePrivateLinkConnectionOutput
+     */
+    InstanceId?: string;
 
     /**
      * @type {string}

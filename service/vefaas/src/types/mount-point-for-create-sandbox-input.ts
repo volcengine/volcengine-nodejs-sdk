@@ -13,6 +13,7 @@
  */
 
 import { BackendForCreateSandboxInput } from './backend-for-create-sandbox-input';
+import { ConvertEncryptionConfigForCreateSandboxInput } from './convert-encryption-config-for-create-sandbox-input';
  /**
  * 
  *
@@ -26,6 +27,12 @@ export interface MountPointForCreateSandboxInput {
      * @memberof MountPointForCreateSandboxInput
      */
     Backend?: BackendForCreateSandboxInput;
+
+    /**
+     * @type {ConvertEncryptionConfigForCreateSandboxInput}
+     * @memberof MountPointForCreateSandboxInput
+     */
+    EncryptionConfig?: ConvertEncryptionConfigForCreateSandboxInput;
 
     /**
      * @type {string}

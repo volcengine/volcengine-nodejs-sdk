@@ -24,7 +24,7 @@ export interface DeletePrivateEndpointAllowlistRuleRequest {
      * @type {string}
      * @memberof DeletePrivateEndpointAllowlistRuleRequest
      */
-    ClusterId: string;
+    InstanceId: string;
 
     /**
      * @type {string}

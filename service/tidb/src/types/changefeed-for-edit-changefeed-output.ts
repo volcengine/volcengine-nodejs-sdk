@@ -52,12 +52,6 @@ export interface ChangefeedForEditChangefeedOutput {
      * @type {string}
      * @memberof ChangefeedForEditChangefeedOutput
      */
-    ClusterId?: string;
-
-    /**
-     * @type {string}
-     * @memberof ChangefeedForEditChangefeedOutput
-     */
     CreateTime?: string;
 
     /**
@@ -71,6 +65,12 @@ export interface ChangefeedForEditChangefeedOutput {
      * @memberof ChangefeedForEditChangefeedOutput
      */
     Filter?: FilterForEditChangefeedOutput;
+
+    /**
+     * @type {string}
+     * @memberof ChangefeedForEditChangefeedOutput
+     */
+    InstanceId?: string;
 
     /**
      * @type {number}

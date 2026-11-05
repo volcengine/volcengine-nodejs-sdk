@@ -12,8 +12,10 @@
  * Do not edit the class manually.
  */
 
+import { DatabaseCredentialForCreateImportTaskInput } from './database-credential-for-create-import-task-input';
 import { ImportOptionsForCreateImportTaskInput } from './import-options-for-create-import-task-input';
 import { SourceForCreateImportTaskInput } from './source-for-create-import-task-input';
+import { TableMetaForCreateImportTaskInput } from './table-meta-for-create-import-task-input';
  /**
  * 
  *
@@ -23,16 +25,22 @@ import { SourceForCreateImportTaskInput } from './source-for-create-import-task-
 export interface CreateImportTaskRequest {
 
     /**
-     * @type {string}
+     * @type {DatabaseCredentialForCreateImportTaskInput}
      * @memberof CreateImportTaskRequest
      */
-    ClusterId: string;
+    DatabaseCredential?: DatabaseCredentialForCreateImportTaskInput;
 
     /**
      * @type {ImportOptionsForCreateImportTaskInput}
      * @memberof CreateImportTaskRequest
      */
     ImportOptions?: ImportOptionsForCreateImportTaskInput;
+
+    /**
+     * @type {string}
+     * @memberof CreateImportTaskRequest
+     */
+    InstanceId: string;
 
     /**
      * @type {string}
@@ -45,4 +53,10 @@ export interface CreateImportTaskRequest {
      * @memberof CreateImportTaskRequest
      */
     Source?: SourceForCreateImportTaskInput;
+
+    /**
+     * @type {Array<TableMetaForCreateImportTaskInput>}
+     * @memberof CreateImportTaskRequest
+     */
+    TableMetas?: Array<TableMetaForCreateImportTaskInput>;
 }

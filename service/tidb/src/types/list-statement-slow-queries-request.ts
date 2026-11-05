@@ -27,12 +27,6 @@ export interface ListStatementSlowQueriesRequest {
     BeginTime?: string;
 
     /**
-     * @type {string}
-     * @memberof ListStatementSlowQueriesRequest
-     */
-    ClusterId: string;
-
-    /**
      * @type {boolean}
      * @memberof ListStatementSlowQueriesRequest
      */
@@ -55,6 +49,12 @@ export interface ListStatementSlowQueriesRequest {
      * @memberof ListStatementSlowQueriesRequest
      */
     Fields?: Array<string>;
+
+    /**
+     * @type {string}
+     * @memberof ListStatementSlowQueriesRequest
+     */
+    InstanceId: string;
 
     /**
      * @type {number}
