@@ -28,14 +28,14 @@ import { CreateBranchRequest } from './types/index';
 import { CreateBranchResponse } from './types/index';
 import { CreateChangefeedRequest } from './types/index';
 import { CreateChangefeedResponse } from './types/index';
-import { CreateClusterRequest } from './types/index';
-import { CreateClusterResponse } from './types/index';
 import { CreateExportTaskRequest } from './types/index';
 import { CreateExportTaskResponse } from './types/index';
 import { CreateImportTaskRequest } from './types/index';
 import { CreateImportTaskResponse } from './types/index';
 import { CreateImportUploadUrlRequest } from './types/index';
 import { CreateImportUploadUrlResponse } from './types/index';
+import { CreateInstanceRequest } from './types/index';
+import { CreateInstanceResponse } from './types/index';
 import { CreatePrivateEndpointAllowlistRuleRequest } from './types/index';
 import { CreatePrivateEndpointAllowlistRuleResponse } from './types/index';
 import { CreatePrivateLinkConnectionRequest } from './types/index';
@@ -46,10 +46,10 @@ import { DeleteBranchRequest } from './types/index';
 import { DeleteBranchResponse } from './types/index';
 import { DeleteChangefeedRequest } from './types/index';
 import { DeleteChangefeedResponse } from './types/index';
-import { DeleteClusterRequest } from './types/index';
-import { DeleteClusterResponse } from './types/index';
 import { DeleteExportTaskRequest } from './types/index';
 import { DeleteExportTaskResponse } from './types/index';
+import { DeleteInstanceRequest } from './types/index';
+import { DeleteInstanceResponse } from './types/index';
 import { DeletePrivateEndpointAllowlistRuleRequest } from './types/index';
 import { DeletePrivateEndpointAllowlistRuleResponse } from './types/index';
 import { DeletePrivateLinkConnectionRequest } from './types/index';
@@ -78,14 +78,14 @@ import { GetBranchDetailsRequest } from './types/index';
 import { GetBranchDetailsResponse } from './types/index';
 import { GetChangefeedRequest } from './types/index';
 import { GetChangefeedResponse } from './types/index';
-import { GetClusterDetailsRequest } from './types/index';
-import { GetClusterDetailsResponse } from './types/index';
 import { GetExportTaskDetailsRequest } from './types/index';
 import { GetExportTaskDetailsResponse } from './types/index';
 import { GetImportTableColumnsRequest } from './types/index';
 import { GetImportTableColumnsResponse } from './types/index';
 import { GetImportTaskDetailsRequest } from './types/index';
 import { GetImportTaskDetailsResponse } from './types/index';
+import { GetInstanceDetailsRequest } from './types/index';
+import { GetInstanceDetailsResponse } from './types/index';
 import { GetMetricsRequest } from './types/index';
 import { GetMetricsResponse } from './types/index';
 import { GetPrivateEndpointAllowlistRuleRequest } from './types/index';
@@ -116,10 +116,6 @@ import { ListChangefeedSpecificationsRequest } from './types/index';
 import { ListChangefeedSpecificationsResponse } from './types/index';
 import { ListChangefeedsRequest } from './types/index';
 import { ListChangefeedsResponse } from './types/index';
-import { ListClusterDatabasesRequest } from './types/index';
-import { ListClusterDatabasesResponse } from './types/index';
-import { ListClustersRequest } from './types/index';
-import { ListClustersResponse } from './types/index';
 import { ListEventsRequest } from './types/index';
 import { ListEventsResponse } from './types/index';
 import { ListExportTasksRequest } from './types/index';
@@ -130,6 +126,10 @@ import { ListImportTargetTablesRequest } from './types/index';
 import { ListImportTargetTablesResponse } from './types/index';
 import { ListImportTasksRequest } from './types/index';
 import { ListImportTasksResponse } from './types/index';
+import { ListInstanceDatabasesRequest } from './types/index';
+import { ListInstanceDatabasesResponse } from './types/index';
+import { ListInstancesRequest } from './types/index';
+import { ListInstancesResponse } from './types/index';
 import { ListPrivateEndpointAllowlistRequest } from './types/index';
 import { ListPrivateEndpointAllowlistResponse } from './types/index';
 import { ListPrivateLinkConnectionsRequest } from './types/index';
@@ -154,18 +154,18 @@ import { ListTagsForResourcesRequest } from './types/index';
 import { ListTagsForResourcesResponse } from './types/index';
 import { ListZonesRequest } from './types/index';
 import { ListZonesResponse } from './types/index';
-import { OpsListClustersRequest } from './types/index';
-import { OpsListClustersResponse } from './types/index';
+import { OpsListInstancesRequest } from './types/index';
+import { OpsListInstancesResponse } from './types/index';
 import { PrecheckImportTaskRequest } from './types/index';
 import { PrecheckImportTaskResponse } from './types/index';
 import { PreviewLocalImportRequest } from './types/index';
 import { PreviewLocalImportResponse } from './types/index';
 import { ResetBranchRequest } from './types/index';
 import { ResetBranchResponse } from './types/index';
-import { ResetClusterPasswordRequest } from './types/index';
-import { ResetClusterPasswordResponse } from './types/index';
-import { RestoreClusterRequest } from './types/index';
-import { RestoreClusterResponse } from './types/index';
+import { ResetInstancePasswordRequest } from './types/index';
+import { ResetInstancePasswordResponse } from './types/index';
+import { RestoreInstanceRequest } from './types/index';
+import { RestoreInstanceResponse } from './types/index';
 import { ScaleChangefeedRequest } from './types/index';
 import { ScaleChangefeedResponse } from './types/index';
 import { StartChangefeedRequest } from './types/index';
@@ -184,8 +184,8 @@ import { UpdateAuditLogFilterRuleRequest } from './types/index';
 import { UpdateAuditLogFilterRuleResponse } from './types/index';
 import { UpdateBranchRequest } from './types/index';
 import { UpdateBranchResponse } from './types/index';
-import { UpdateClusterRequest } from './types/index';
-import { UpdateClusterResponse } from './types/index';
+import { UpdateInstanceRequest } from './types/index';
+import { UpdateInstanceResponse } from './types/index';
 import { UpdatePrivateEndpointAllowlistRuleRequest } from './types/index';
 import { UpdatePrivateEndpointAllowlistRuleResponse } from './types/index';
 import { ValidateImportTaskRequest } from './types/index';
@@ -201,17 +201,17 @@ export type ChangeBranchPasswordCommandOutput = CommandOutput<ChangeBranchPasswo
 export type CreateAuditLogFilterRuleCommandOutput = CommandOutput<CreateAuditLogFilterRuleResponse>;
 export type CreateBranchCommandOutput = CommandOutput<CreateBranchResponse>;
 export type CreateChangefeedCommandOutput = CommandOutput<CreateChangefeedResponse>;
-export type CreateClusterCommandOutput = CommandOutput<CreateClusterResponse>;
 export type CreateExportTaskCommandOutput = CommandOutput<CreateExportTaskResponse>;
 export type CreateImportTaskCommandOutput = CommandOutput<CreateImportTaskResponse>;
 export type CreateImportUploadUrlCommandOutput = CommandOutput<CreateImportUploadUrlResponse>;
+export type CreateInstanceCommandOutput = CommandOutput<CreateInstanceResponse>;
 export type CreatePrivateEndpointAllowlistRuleCommandOutput = CommandOutput<CreatePrivateEndpointAllowlistRuleResponse>;
 export type CreatePrivateLinkConnectionCommandOutput = CommandOutput<CreatePrivateLinkConnectionResponse>;
 export type DeleteAuditLogFilterRuleCommandOutput = CommandOutput<DeleteAuditLogFilterRuleResponse>;
 export type DeleteBranchCommandOutput = CommandOutput<DeleteBranchResponse>;
 export type DeleteChangefeedCommandOutput = CommandOutput<DeleteChangefeedResponse>;
-export type DeleteClusterCommandOutput = CommandOutput<DeleteClusterResponse>;
 export type DeleteExportTaskCommandOutput = CommandOutput<DeleteExportTaskResponse>;
+export type DeleteInstanceCommandOutput = CommandOutput<DeleteInstanceResponse>;
 export type DeletePrivateEndpointAllowlistRuleCommandOutput = CommandOutput<DeletePrivateEndpointAllowlistRuleResponse>;
 export type DeletePrivateLinkConnectionCommandOutput = CommandOutput<DeletePrivateLinkConnectionResponse>;
 export type DeleteRecycledInstanceBackupCommandOutput = CommandOutput<DeleteRecycledInstanceBackupResponse>;
@@ -226,10 +226,10 @@ export type GetBackupCommandOutput = CommandOutput<GetBackupResponse>;
 export type GetBackupRetentionCommandOutput = CommandOutput<GetBackupRetentionResponse>;
 export type GetBranchDetailsCommandOutput = CommandOutput<GetBranchDetailsResponse>;
 export type GetChangefeedCommandOutput = CommandOutput<GetChangefeedResponse>;
-export type GetClusterDetailsCommandOutput = CommandOutput<GetClusterDetailsResponse>;
 export type GetExportTaskDetailsCommandOutput = CommandOutput<GetExportTaskDetailsResponse>;
 export type GetImportTableColumnsCommandOutput = CommandOutput<GetImportTableColumnsResponse>;
 export type GetImportTaskDetailsCommandOutput = CommandOutput<GetImportTaskDetailsResponse>;
+export type GetInstanceDetailsCommandOutput = CommandOutput<GetInstanceDetailsResponse>;
 export type GetMetricsCommandOutput = CommandOutput<GetMetricsResponse>;
 export type GetPrivateEndpointAllowlistRuleCommandOutput = CommandOutput<GetPrivateEndpointAllowlistRuleResponse>;
 export type GetPrivateLinkConnectionCommandOutput = CommandOutput<GetPrivateLinkConnectionResponse>;
@@ -245,13 +245,13 @@ export type ListBranchDatabasesCommandOutput = CommandOutput<ListBranchDatabases
 export type ListBranchesCommandOutput = CommandOutput<ListBranchesResponse>;
 export type ListChangefeedSpecificationsCommandOutput = CommandOutput<ListChangefeedSpecificationsResponse>;
 export type ListChangefeedsCommandOutput = CommandOutput<ListChangefeedsResponse>;
-export type ListClusterDatabasesCommandOutput = CommandOutput<ListClusterDatabasesResponse>;
-export type ListClustersCommandOutput = CommandOutput<ListClustersResponse>;
 export type ListEventsCommandOutput = CommandOutput<ListEventsResponse>;
 export type ListExportTasksCommandOutput = CommandOutput<ListExportTasksResponse>;
 export type ListImportSupportedDataTypesCommandOutput = CommandOutput<ListImportSupportedDataTypesResponse>;
 export type ListImportTargetTablesCommandOutput = CommandOutput<ListImportTargetTablesResponse>;
 export type ListImportTasksCommandOutput = CommandOutput<ListImportTasksResponse>;
+export type ListInstanceDatabasesCommandOutput = CommandOutput<ListInstanceDatabasesResponse>;
+export type ListInstancesCommandOutput = CommandOutput<ListInstancesResponse>;
 export type ListPrivateEndpointAllowlistCommandOutput = CommandOutput<ListPrivateEndpointAllowlistResponse>;
 export type ListPrivateLinkConnectionsCommandOutput = CommandOutput<ListPrivateLinkConnectionsResponse>;
 export type ListRecycledInstanceBackupsCommandOutput = CommandOutput<ListRecycledInstanceBackupsResponse>;
@@ -264,12 +264,12 @@ export type ListStatementTypesCommandOutput = CommandOutput<ListStatementTypesRe
 export type ListStatementsCommandOutput = CommandOutput<ListStatementsResponse>;
 export type ListTagsForResourcesCommandOutput = CommandOutput<ListTagsForResourcesResponse>;
 export type ListZonesCommandOutput = CommandOutput<ListZonesResponse>;
-export type OpsListClustersCommandOutput = CommandOutput<OpsListClustersResponse>;
+export type OpsListInstancesCommandOutput = CommandOutput<OpsListInstancesResponse>;
 export type PrecheckImportTaskCommandOutput = CommandOutput<PrecheckImportTaskResponse>;
 export type PreviewLocalImportCommandOutput = CommandOutput<PreviewLocalImportResponse>;
 export type ResetBranchCommandOutput = CommandOutput<ResetBranchResponse>;
-export type ResetClusterPasswordCommandOutput = CommandOutput<ResetClusterPasswordResponse>;
-export type RestoreClusterCommandOutput = CommandOutput<RestoreClusterResponse>;
+export type ResetInstancePasswordCommandOutput = CommandOutput<ResetInstancePasswordResponse>;
+export type RestoreInstanceCommandOutput = CommandOutput<RestoreInstanceResponse>;
 export type ScaleChangefeedCommandOutput = CommandOutput<ScaleChangefeedResponse>;
 export type StartChangefeedCommandOutput = CommandOutput<StartChangefeedResponse>;
 export type StopChangefeedCommandOutput = CommandOutput<StopChangefeedResponse>;
@@ -279,7 +279,7 @@ export type UntagResourcesCommandOutput = CommandOutput<UntagResourcesResponse>;
 export type UpdateAuditLogConfigCommandOutput = CommandOutput<UpdateAuditLogConfigResponse>;
 export type UpdateAuditLogFilterRuleCommandOutput = CommandOutput<UpdateAuditLogFilterRuleResponse>;
 export type UpdateBranchCommandOutput = CommandOutput<UpdateBranchResponse>;
-export type UpdateClusterCommandOutput = CommandOutput<UpdateClusterResponse>;
+export type UpdateInstanceCommandOutput = CommandOutput<UpdateInstanceResponse>;
 export type UpdatePrivateEndpointAllowlistRuleCommandOutput = CommandOutput<UpdatePrivateEndpointAllowlistRuleResponse>;
 export type ValidateImportTaskCommandOutput = CommandOutput<ValidateImportTaskResponse>;
 
@@ -402,21 +402,6 @@ export class CreateChangefeedCommand extends Command<
   }
 }
 /**
- * Command to CreateCluster
- */
-export class CreateClusterCommand extends Command<
-  CreateClusterRequest,
-  CreateClusterCommandOutput,
-  'CreateClusterCommand'
-> {
-  static readonly metaPath = '/CreateCluster/2026-06-30/tidb/post/application_json/';
-
-  constructor(input: CreateClusterRequest) {
-    super(input);
-    this.requestConfig = buildRequestConfigFromMetaPath(CreateClusterCommand.metaPath);
-  }
-}
-/**
  * Command to CreateExportTask
  */
 export class CreateExportTaskCommand extends Command<
@@ -459,6 +444,21 @@ export class CreateImportUploadUrlCommand extends Command<
   constructor(input: CreateImportUploadUrlRequest) {
     super(input);
     this.requestConfig = buildRequestConfigFromMetaPath(CreateImportUploadUrlCommand.metaPath);
+  }
+}
+/**
+ * Command to CreateInstance
+ */
+export class CreateInstanceCommand extends Command<
+  CreateInstanceRequest,
+  CreateInstanceCommandOutput,
+  'CreateInstanceCommand'
+> {
+  static readonly metaPath = '/CreateInstance/2026-06-30/tidb/post/application_json/';
+
+  constructor(input: CreateInstanceRequest) {
+    super(input);
+    this.requestConfig = buildRequestConfigFromMetaPath(CreateInstanceCommand.metaPath);
   }
 }
 /**
@@ -537,21 +537,6 @@ export class DeleteChangefeedCommand extends Command<
   }
 }
 /**
- * Command to DeleteCluster
- */
-export class DeleteClusterCommand extends Command<
-  DeleteClusterRequest,
-  DeleteClusterCommandOutput,
-  'DeleteClusterCommand'
-> {
-  static readonly metaPath = '/DeleteCluster/2026-06-30/tidb/post/application_json/';
-
-  constructor(input: DeleteClusterRequest) {
-    super(input);
-    this.requestConfig = buildRequestConfigFromMetaPath(DeleteClusterCommand.metaPath);
-  }
-}
-/**
  * Command to DeleteExportTask
  */
 export class DeleteExportTaskCommand extends Command<
@@ -564,6 +549,21 @@ export class DeleteExportTaskCommand extends Command<
   constructor(input: DeleteExportTaskRequest) {
     super(input);
     this.requestConfig = buildRequestConfigFromMetaPath(DeleteExportTaskCommand.metaPath);
+  }
+}
+/**
+ * Command to DeleteInstance
+ */
+export class DeleteInstanceCommand extends Command<
+  DeleteInstanceRequest,
+  DeleteInstanceCommandOutput,
+  'DeleteInstanceCommand'
+> {
+  static readonly metaPath = '/DeleteInstance/2026-06-30/tidb/post/application_json/';
+
+  constructor(input: DeleteInstanceRequest) {
+    super(input);
+    this.requestConfig = buildRequestConfigFromMetaPath(DeleteInstanceCommand.metaPath);
   }
 }
 /**
@@ -777,21 +777,6 @@ export class GetChangefeedCommand extends Command<
   }
 }
 /**
- * Command to GetClusterDetails
- */
-export class GetClusterDetailsCommand extends Command<
-  GetClusterDetailsRequest,
-  GetClusterDetailsCommandOutput,
-  'GetClusterDetailsCommand'
-> {
-  static readonly metaPath = '/GetClusterDetails/2026-06-30/tidb/post/application_json/';
-
-  constructor(input: GetClusterDetailsRequest) {
-    super(input);
-    this.requestConfig = buildRequestConfigFromMetaPath(GetClusterDetailsCommand.metaPath);
-  }
-}
-/**
  * Command to GetExportTaskDetails
  */
 export class GetExportTaskDetailsCommand extends Command<
@@ -834,6 +819,21 @@ export class GetImportTaskDetailsCommand extends Command<
   constructor(input: GetImportTaskDetailsRequest) {
     super(input);
     this.requestConfig = buildRequestConfigFromMetaPath(GetImportTaskDetailsCommand.metaPath);
+  }
+}
+/**
+ * Command to GetInstanceDetails
+ */
+export class GetInstanceDetailsCommand extends Command<
+  GetInstanceDetailsRequest,
+  GetInstanceDetailsCommandOutput,
+  'GetInstanceDetailsCommand'
+> {
+  static readonly metaPath = '/GetInstanceDetails/2026-06-30/tidb/post/application_json/';
+
+  constructor(input: GetInstanceDetailsRequest) {
+    super(input);
+    this.requestConfig = buildRequestConfigFromMetaPath(GetInstanceDetailsCommand.metaPath);
   }
 }
 /**
@@ -1062,36 +1062,6 @@ export class ListChangefeedsCommand extends Command<
   }
 }
 /**
- * Command to ListClusterDatabases
- */
-export class ListClusterDatabasesCommand extends Command<
-  ListClusterDatabasesRequest,
-  ListClusterDatabasesCommandOutput,
-  'ListClusterDatabasesCommand'
-> {
-  static readonly metaPath = '/ListClusterDatabases/2026-06-30/tidb/post/application_json/';
-
-  constructor(input: ListClusterDatabasesRequest) {
-    super(input);
-    this.requestConfig = buildRequestConfigFromMetaPath(ListClusterDatabasesCommand.metaPath);
-  }
-}
-/**
- * Command to ListClusters
- */
-export class ListClustersCommand extends Command<
-  ListClustersRequest,
-  ListClustersCommandOutput,
-  'ListClustersCommand'
-> {
-  static readonly metaPath = '/ListClusters/2026-06-30/tidb/post/application_json/';
-
-  constructor(input: ListClustersRequest) {
-    super(input);
-    this.requestConfig = buildRequestConfigFromMetaPath(ListClustersCommand.metaPath);
-  }
-}
-/**
  * Command to ListEvents
  */
 export class ListEventsCommand extends Command<
@@ -1164,6 +1134,36 @@ export class ListImportTasksCommand extends Command<
   constructor(input: ListImportTasksRequest) {
     super(input);
     this.requestConfig = buildRequestConfigFromMetaPath(ListImportTasksCommand.metaPath);
+  }
+}
+/**
+ * Command to ListInstanceDatabases
+ */
+export class ListInstanceDatabasesCommand extends Command<
+  ListInstanceDatabasesRequest,
+  ListInstanceDatabasesCommandOutput,
+  'ListInstanceDatabasesCommand'
+> {
+  static readonly metaPath = '/ListInstanceDatabases/2026-06-30/tidb/post/application_json/';
+
+  constructor(input: ListInstanceDatabasesRequest) {
+    super(input);
+    this.requestConfig = buildRequestConfigFromMetaPath(ListInstanceDatabasesCommand.metaPath);
+  }
+}
+/**
+ * Command to ListInstances
+ */
+export class ListInstancesCommand extends Command<
+  ListInstancesRequest,
+  ListInstancesCommandOutput,
+  'ListInstancesCommand'
+> {
+  static readonly metaPath = '/ListInstances/2026-06-30/tidb/post/application_json/';
+
+  constructor(input: ListInstancesRequest) {
+    super(input);
+    this.requestConfig = buildRequestConfigFromMetaPath(ListInstancesCommand.metaPath);
   }
 }
 /**
@@ -1347,18 +1347,18 @@ export class ListZonesCommand extends Command<
   }
 }
 /**
- * Command to OpsListClusters
+ * Command to OpsListInstances
  */
-export class OpsListClustersCommand extends Command<
-  OpsListClustersRequest,
-  OpsListClustersCommandOutput,
-  'OpsListClustersCommand'
+export class OpsListInstancesCommand extends Command<
+  OpsListInstancesRequest,
+  OpsListInstancesCommandOutput,
+  'OpsListInstancesCommand'
 > {
-  static readonly metaPath = '/OpsListClusters/2026-06-30/tidb/post/application_json/';
+  static readonly metaPath = '/OpsListInstances/2026-06-30/tidb/post/application_json/';
 
-  constructor(input: OpsListClustersRequest) {
+  constructor(input: OpsListInstancesRequest) {
     super(input);
-    this.requestConfig = buildRequestConfigFromMetaPath(OpsListClustersCommand.metaPath);
+    this.requestConfig = buildRequestConfigFromMetaPath(OpsListInstancesCommand.metaPath);
   }
 }
 /**
@@ -1407,33 +1407,33 @@ export class ResetBranchCommand extends Command<
   }
 }
 /**
- * Command to ResetClusterPassword
+ * Command to ResetInstancePassword
  */
-export class ResetClusterPasswordCommand extends Command<
-  ResetClusterPasswordRequest,
-  ResetClusterPasswordCommandOutput,
-  'ResetClusterPasswordCommand'
+export class ResetInstancePasswordCommand extends Command<
+  ResetInstancePasswordRequest,
+  ResetInstancePasswordCommandOutput,
+  'ResetInstancePasswordCommand'
 > {
-  static readonly metaPath = '/ResetClusterPassword/2026-06-30/tidb/post/application_json/';
+  static readonly metaPath = '/ResetInstancePassword/2026-06-30/tidb/post/application_json/';
 
-  constructor(input: ResetClusterPasswordRequest) {
+  constructor(input: ResetInstancePasswordRequest) {
     super(input);
-    this.requestConfig = buildRequestConfigFromMetaPath(ResetClusterPasswordCommand.metaPath);
+    this.requestConfig = buildRequestConfigFromMetaPath(ResetInstancePasswordCommand.metaPath);
   }
 }
 /**
- * Command to RestoreCluster
+ * Command to RestoreInstance
  */
-export class RestoreClusterCommand extends Command<
-  RestoreClusterRequest,
-  RestoreClusterCommandOutput,
-  'RestoreClusterCommand'
+export class RestoreInstanceCommand extends Command<
+  RestoreInstanceRequest,
+  RestoreInstanceCommandOutput,
+  'RestoreInstanceCommand'
 > {
-  static readonly metaPath = '/RestoreCluster/2026-06-30/tidb/post/application_json/';
+  static readonly metaPath = '/RestoreInstance/2026-06-30/tidb/post/application_json/';
 
-  constructor(input: RestoreClusterRequest) {
+  constructor(input: RestoreInstanceRequest) {
     super(input);
-    this.requestConfig = buildRequestConfigFromMetaPath(RestoreClusterCommand.metaPath);
+    this.requestConfig = buildRequestConfigFromMetaPath(RestoreInstanceCommand.metaPath);
   }
 }
 /**
@@ -1572,18 +1572,18 @@ export class UpdateBranchCommand extends Command<
   }
 }
 /**
- * Command to UpdateCluster
+ * Command to UpdateInstance
  */
-export class UpdateClusterCommand extends Command<
-  UpdateClusterRequest,
-  UpdateClusterCommandOutput,
-  'UpdateClusterCommand'
+export class UpdateInstanceCommand extends Command<
+  UpdateInstanceRequest,
+  UpdateInstanceCommandOutput,
+  'UpdateInstanceCommand'
 > {
-  static readonly metaPath = '/UpdateCluster/2026-06-30/tidb/post/application_json/';
+  static readonly metaPath = '/UpdateInstance/2026-06-30/tidb/post/application_json/';
 
-  constructor(input: UpdateClusterRequest) {
+  constructor(input: UpdateInstanceRequest) {
     super(input);
-    this.requestConfig = buildRequestConfigFromMetaPath(UpdateClusterCommand.metaPath);
+    this.requestConfig = buildRequestConfigFromMetaPath(UpdateInstanceCommand.metaPath);
   }
 }
 /**
@@ -1626,17 +1626,17 @@ export default {
   CreateAuditLogFilterRuleCommand,
   CreateBranchCommand,
   CreateChangefeedCommand,
-  CreateClusterCommand,
   CreateExportTaskCommand,
   CreateImportTaskCommand,
   CreateImportUploadUrlCommand,
+  CreateInstanceCommand,
   CreatePrivateEndpointAllowlistRuleCommand,
   CreatePrivateLinkConnectionCommand,
   DeleteAuditLogFilterRuleCommand,
   DeleteBranchCommand,
   DeleteChangefeedCommand,
-  DeleteClusterCommand,
   DeleteExportTaskCommand,
+  DeleteInstanceCommand,
   DeletePrivateEndpointAllowlistRuleCommand,
   DeletePrivateLinkConnectionCommand,
   DeleteRecycledInstanceBackupCommand,
@@ -1651,10 +1651,10 @@ export default {
   GetBackupRetentionCommand,
   GetBranchDetailsCommand,
   GetChangefeedCommand,
-  GetClusterDetailsCommand,
   GetExportTaskDetailsCommand,
   GetImportTableColumnsCommand,
   GetImportTaskDetailsCommand,
+  GetInstanceDetailsCommand,
   GetMetricsCommand,
   GetPrivateEndpointAllowlistRuleCommand,
   GetPrivateLinkConnectionCommand,
@@ -1670,13 +1670,13 @@ export default {
   ListBranchesCommand,
   ListChangefeedSpecificationsCommand,
   ListChangefeedsCommand,
-  ListClusterDatabasesCommand,
-  ListClustersCommand,
   ListEventsCommand,
   ListExportTasksCommand,
   ListImportSupportedDataTypesCommand,
   ListImportTargetTablesCommand,
   ListImportTasksCommand,
+  ListInstanceDatabasesCommand,
+  ListInstancesCommand,
   ListPrivateEndpointAllowlistCommand,
   ListPrivateLinkConnectionsCommand,
   ListRecycledInstanceBackupsCommand,
@@ -1689,12 +1689,12 @@ export default {
   ListStatementsCommand,
   ListTagsForResourcesCommand,
   ListZonesCommand,
-  OpsListClustersCommand,
+  OpsListInstancesCommand,
   PrecheckImportTaskCommand,
   PreviewLocalImportCommand,
   ResetBranchCommand,
-  ResetClusterPasswordCommand,
-  RestoreClusterCommand,
+  ResetInstancePasswordCommand,
+  RestoreInstanceCommand,
   ScaleChangefeedCommand,
   StartChangefeedCommand,
   StopChangefeedCommand,
@@ -1704,7 +1704,7 @@ export default {
   UpdateAuditLogConfigCommand,
   UpdateAuditLogFilterRuleCommand,
   UpdateBranchCommand,
-  UpdateClusterCommand,
+  UpdateInstanceCommand,
   UpdatePrivateEndpointAllowlistRuleCommand,
   ValidateImportTaskCommand,
 };

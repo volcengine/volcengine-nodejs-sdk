@@ -24,7 +24,7 @@ export interface ListChangefeedSpecificationsRequest {
      * @type {string}
      * @memberof ListChangefeedSpecificationsRequest
      */
-    ClusterId: string;
+    InstanceId: string;
 
     /**
      * @type {string}

@@ -36,13 +36,13 @@ export interface ListEventsRequest {
      * @type {string}
      * @memberof ListEventsRequest
      */
-    ClusterId?: string;
+    EndTime?: string;
 
     /**
      * @type {string}
      * @memberof ListEventsRequest
      */
-    EndTime?: string;
+    InstanceId?: string;
 
     /**
      * @type {number}

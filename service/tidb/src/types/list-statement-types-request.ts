@@ -24,7 +24,7 @@ export interface ListStatementTypesRequest {
      * @type {string}
      * @memberof ListStatementTypesRequest
      */
-    ClusterId: string;
+    InstanceId: string;
 
     /**
      * @type {string}

@@ -30,13 +30,13 @@ export interface UpdatePrivateEndpointAllowlistRuleRequest {
      * @type {string}
      * @memberof UpdatePrivateEndpointAllowlistRuleRequest
      */
-    ClusterId: string;
+    CurrentVpcEndpointId: string;
 
     /**
      * @type {string}
      * @memberof UpdatePrivateEndpointAllowlistRuleRequest
      */
-    CurrentVpcEndpointId: string;
+    InstanceId: string;
 
     /**
      * @type {string}
