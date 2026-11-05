@@ -30,12 +30,6 @@ export interface GetSlowQueryDetailsRequest {
      * @type {string}
      * @memberof GetSlowQueryDetailsRequest
      */
-    ClusterId: string;
-
-    /**
-     * @type {string}
-     * @memberof GetSlowQueryDetailsRequest
-     */
     ConnectionId?: string;
 
     /**
@@ -49,6 +43,12 @@ export interface GetSlowQueryDetailsRequest {
      * @memberof GetSlowQueryDetailsRequest
      */
     EndTime?: string;
+
+    /**
+     * @type {string}
+     * @memberof GetSlowQueryDetailsRequest
+     */
+    InstanceId: string;
 
     /**
      * @type {string}

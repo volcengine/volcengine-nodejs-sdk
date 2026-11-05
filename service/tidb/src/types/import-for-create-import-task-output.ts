@@ -14,6 +14,7 @@
 
 import { AllCompletedTableForCreateImportTaskOutput } from './all-completed-table-for-create-import-task-output';
 import { CreationDetailsForCreateImportTaskOutput } from './creation-details-for-create-import-task-output';
+import { SubtaskForCreateImportTaskOutput } from './subtask-for-create-import-task-output';
  /**
  * 
  *
@@ -27,12 +28,6 @@ export interface ImportForCreateImportTaskOutput {
      * @memberof ImportForCreateImportTaskOutput
      */
     AllCompletedTables?: Array<AllCompletedTableForCreateImportTaskOutput>;
-
-    /**
-     * @type {string}
-     * @memberof ImportForCreateImportTaskOutput
-     */
-    ClusterId?: string;
 
     /**
      * @type {string}
@@ -68,13 +63,19 @@ export interface ImportForCreateImportTaskOutput {
      * @type {string}
      * @memberof ImportForCreateImportTaskOutput
      */
-    Id?: string;
+    ImportId?: string;
 
     /**
      * @type {string}
      * @memberof ImportForCreateImportTaskOutput
      */
-    ImportId?: string;
+    ImportTaskName?: string;
+
+    /**
+     * @type {string}
+     * @memberof ImportForCreateImportTaskOutput
+     */
+    InstanceId?: string;
 
     /**
      * @type {string}
@@ -99,6 +100,12 @@ export interface ImportForCreateImportTaskOutput {
      * @memberof ImportForCreateImportTaskOutput
      */
     State?: ImportForCreateImportTaskOutputStateEnum;
+
+    /**
+     * @type {Array<SubtaskForCreateImportTaskOutput>}
+     * @memberof ImportForCreateImportTaskOutput
+     */
+    Subtasks?: Array<SubtaskForCreateImportTaskOutput>;
 
     /**
      * @type {string}

@@ -30,7 +30,7 @@ export interface GetBackupRequest {
      * @type {string}
      * @memberof GetBackupRequest
      */
-    ClusterId: string;
+    InstanceId: string;
 
     /**
      * @type {string}

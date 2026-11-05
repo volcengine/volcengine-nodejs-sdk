@@ -32,12 +32,6 @@ export interface PrivateLinkConnectionForCreatePrivateLinkConnectionInput {
      * @type {string}
      * @memberof PrivateLinkConnectionForCreatePrivateLinkConnectionInput
      */
-    ClusterId?: string;
-
-    /**
-     * @type {string}
-     * @memberof PrivateLinkConnectionForCreatePrivateLinkConnectionInput
-     */
     CreateTime?: string;
 
     /**
@@ -45,6 +39,12 @@ export interface PrivateLinkConnectionForCreatePrivateLinkConnectionInput {
      * @memberof PrivateLinkConnectionForCreatePrivateLinkConnectionInput
      */
     CreatedBy?: string;
+
+    /**
+     * @type {string}
+     * @memberof PrivateLinkConnectionForCreatePrivateLinkConnectionInput
+     */
+    InstanceId?: string;
 
     /**
      * @type {string}
