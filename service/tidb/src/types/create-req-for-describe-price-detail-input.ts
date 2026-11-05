@@ -31,12 +31,6 @@ export interface CreateReqForDescribePriceDetailInput {
     AutoScaling?: AutoScalingForDescribePriceDetailInput;
 
     /**
-     * @type {string}
-     * @memberof CreateReqForDescribePriceDetailInput
-     */
-    ClusterName?: string;
-
-    /**
      * @type {EncryptionConfigForDescribePriceDetailInput}
      * @memberof CreateReqForDescribePriceDetailInput
      */
@@ -47,6 +41,12 @@ export interface CreateReqForDescribePriceDetailInput {
      * @memberof CreateReqForDescribePriceDetailInput
      */
     HighAvailabilityType?: CreateReqForDescribePriceDetailInputHighAvailabilityTypeEnum;
+
+    /**
+     * @type {string}
+     * @memberof CreateReqForDescribePriceDetailInput
+     */
+    InstanceName?: string;
 
     /**
      * @type {string}

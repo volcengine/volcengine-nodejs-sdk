@@ -13,6 +13,7 @@
  */
 
 import { ConvertTargetTableForPrecheckImportTaskOutput } from './convert-target-table-for-precheck-import-task-output';
+import { TableMetaForPrecheckImportTaskOutput } from './table-meta-for-precheck-import-task-output';
  /**
  * 
  *
@@ -34,6 +35,18 @@ export interface PrecheckImportTaskResponse {
     Status?: string;
 
     /**
+     * @type {boolean}
+     * @memberof PrecheckImportTaskResponse
+     */
+    Success?: boolean;
+
+    /**
+     * @type {Array<TableMetaForPrecheckImportTaskOutput>}
+     * @memberof PrecheckImportTaskResponse
+     */
+    TableMetas?: Array<TableMetaForPrecheckImportTaskOutput>;
+
+    /**
      * @type {Array<ConvertTargetTableForPrecheckImportTaskOutput>}
      * @memberof PrecheckImportTaskResponse
      */
@@ -44,6 +57,12 @@ export interface PrecheckImportTaskResponse {
      * @memberof PrecheckImportTaskResponse
      */
     TotalDataFilesCount?: string;
+
+    /**
+     * @type {number}
+     * @memberof PrecheckImportTaskResponse
+     */
+    TotalScannedObjects?: number;
 
     /**
      * @type {string}

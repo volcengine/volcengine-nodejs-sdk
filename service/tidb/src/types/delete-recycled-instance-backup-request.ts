@@ -30,7 +30,7 @@ export interface DeleteRecycledInstanceBackupRequest {
      * @type {string}
      * @memberof DeleteRecycledInstanceBackupRequest
      */
-    ClusterId: string;
+    InstanceId: string;
 
     /**
      * @type {string}

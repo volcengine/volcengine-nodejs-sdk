@@ -30,7 +30,7 @@ export interface DeleteBranchRequest {
      * @type {string}
      * @memberof DeleteBranchRequest
      */
-    ClusterId: string;
+    InstanceId: string;
 
     /**
      * @type {string}
