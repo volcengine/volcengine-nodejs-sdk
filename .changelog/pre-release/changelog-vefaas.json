@@ -1,15 +1,8 @@
 {
   "actions": [
-    "ListRevisions",
-    "UpdateFunction",
-    "CreateFunction",
-    "CreateSandbox",
-    "DescribeSandbox",
-    "GetFunction",
-    "GetRevision",
-    "ListFunctions"
+    "ResumeSandbox"
   ],
-  "description": "VEFAAS: 修改 ListFunctions, ListRevisions, UpdateFunction, CreateFunction, CreateSandbox, DescribeSandbox, GetFunction, GetRevision",
+  "description": "VEFAAS: 修改 ResumeSandbox",
   "modules": "service/vefaas",
-  "type": "breaking-change"
+  "type": "feature"
 }
