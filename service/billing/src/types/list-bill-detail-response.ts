@@ -34,6 +34,12 @@ export interface ListBillDetailResponse {
     List?: Array<ListForListBillDetailOutput>;
 
     /**
+     * @type {string}
+     * @memberof ListBillDetailResponse
+     */
+    NextToken?: string;
+
+    /**
      * @type {number}
      * @memberof ListBillDetailResponse
      */

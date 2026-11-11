@@ -34,6 +34,12 @@ export interface ListSplitBillDetailResponse {
     List?: Array<ListForListSplitBillDetailOutput>;
 
     /**
+     * @type {string}
+     * @memberof ListSplitBillDetailResponse
+     */
+    NextToken?: string;
+
+    /**
      * @type {number}
      * @memberof ListSplitBillDetailResponse
      */

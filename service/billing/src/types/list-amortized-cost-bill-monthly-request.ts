@@ -73,7 +73,19 @@ export interface ListAmortizedCostBillMonthlyRequest {
      * @type {number}
      * @memberof ListAmortizedCostBillMonthlyRequest
      */
+    MaxResults?: number;
+
+    /**
+     * @type {number}
+     * @memberof ListAmortizedCostBillMonthlyRequest
+     */
     NeedRecordNum?: number;
+
+    /**
+     * @type {string}
+     * @memberof ListAmortizedCostBillMonthlyRequest
+     */
+    NextToken?: string;
 
     /**
      * @type {number}
