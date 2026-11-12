@@ -69,6 +69,8 @@ export interface GrantPermissionRequest {
  */
 export enum GrantPermissionRequestGranteeTypeEnum {
     User = 'User',
-    Role = 'Role'
+    Role = 'Role',
+    Account = 'Account',
+    All = 'All'
 }
 
