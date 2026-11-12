@@ -39,6 +39,12 @@ export interface ResumeSandboxRequest {
     SandboxId: string;
 
     /**
+     * @type {string}
+     * @memberof ResumeSandboxRequest
+     */
+    SnapshotId?: string;
+
+    /**
      * @type {number}
      * @memberof ResumeSandboxRequest
      */
