@@ -30,7 +30,7 @@ export interface ScaleChangefeedRequest {
      * @type {string}
      * @memberof ScaleChangefeedRequest
      */
-    ClusterId: string;
+    InstanceId: string;
 
     /**
      * @type {string}

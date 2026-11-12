@@ -30,7 +30,7 @@ export interface GetBranchDetailsRequest {
      * @type {string}
      * @memberof GetBranchDetailsRequest
      */
-    ClusterId: string;
+    InstanceId: string;
 
     /**
      * @type {string}

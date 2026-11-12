@@ -24,6 +24,8 @@ import { CreateRepositoryRequest } from './types/index';
 import { CreateRepositoryResponse } from './types/index';
 import { CreateRobotAccountRequest } from './types/index';
 import { CreateRobotAccountResponse } from './types/index';
+import { CreateTagRequest } from './types/index';
+import { CreateTagResponse } from './types/index';
 import { DeleteEndpointAclPoliciesRequest } from './types/index';
 import { DeleteEndpointAclPoliciesResponse } from './types/index';
 import { DeleteNamespaceRequest } from './types/index';
@@ -83,6 +85,7 @@ export type CreateNamespaceCommandOutput = CommandOutput<CreateNamespaceResponse
 export type CreateRegistryCommandOutput = CommandOutput<CreateRegistryResponse>;
 export type CreateRepositoryCommandOutput = CommandOutput<CreateRepositoryResponse>;
 export type CreateRobotAccountCommandOutput = CommandOutput<CreateRobotAccountResponse>;
+export type CreateTagCommandOutput = CommandOutput<CreateTagResponse>;
 export type DeleteEndpointAclPoliciesCommandOutput = CommandOutput<DeleteEndpointAclPoliciesResponse>;
 export type DeleteNamespaceCommandOutput = CommandOutput<DeleteNamespaceResponse>;
 export type DeleteRegistryCommandOutput = CommandOutput<DeleteRegistryResponse>;
@@ -195,6 +198,21 @@ export class CreateRobotAccountCommand extends Command<
   constructor(input: CreateRobotAccountRequest) {
     super(input);
     this.requestConfig = buildRequestConfigFromMetaPath(CreateRobotAccountCommand.metaPath);
+  }
+}
+/**
+ * Command to CreateTag
+ */
+export class CreateTagCommand extends Command<
+  CreateTagRequest,
+  CreateTagCommandOutput,
+  'CreateTagCommand'
+> {
+  static readonly metaPath = '/CreateTag/2022-05-12/cr/post/application_json/';
+
+  constructor(input: CreateTagRequest) {
+    super(input);
+    this.requestConfig = buildRequestConfigFromMetaPath(CreateTagCommand.metaPath);
   }
 }
 /**
@@ -580,6 +598,7 @@ export default {
   CreateRegistryCommand,
   CreateRepositoryCommand,
   CreateRobotAccountCommand,
+  CreateTagCommand,
   DeleteEndpointAclPoliciesCommand,
   DeleteNamespaceCommand,
   DeleteRegistryCommand,

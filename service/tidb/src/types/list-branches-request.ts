@@ -24,7 +24,7 @@ export interface ListBranchesRequest {
      * @type {string}
      * @memberof ListBranchesRequest
      */
-    ClusterId: string;
+    InstanceId: string;
 
     /**
      * @type {number}

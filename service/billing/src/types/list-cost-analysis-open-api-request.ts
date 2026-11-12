@@ -12,6 +12,7 @@
  * Do not edit the class manually.
  */
 
+import { ClassifyDimensionForListCostAnalysisOpenApiInput } from './classify-dimension-for-list-cost-analysis-open-api-input';
 import { FilterForListCostAnalysisOpenApiInput } from './filter-for-list-cost-analysis-open-api-input';
  /**
  * 
@@ -31,13 +32,19 @@ export interface ListCostAnalysisOpenApiRequest {
      * @type {number}
      * @memberof ListCostAnalysisOpenApiRequest
      */
-    ClassifyDimension: number;
+    ClassifyDimension?: number;
 
     /**
      * @type {string}
      * @memberof ListCostAnalysisOpenApiRequest
      */
     ClassifyDimensionValue?: string;
+
+    /**
+     * @type {Array<ClassifyDimensionForListCostAnalysisOpenApiInput>}
+     * @memberof ListCostAnalysisOpenApiRequest
+     */
+    ClassifyDimensions?: Array<ClassifyDimensionForListCostAnalysisOpenApiInput>;
 
     /**
      * @type {number}

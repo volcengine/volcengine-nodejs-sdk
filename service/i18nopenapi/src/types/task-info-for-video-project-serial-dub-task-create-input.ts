@@ -12,6 +12,7 @@
  * Do not edit the class manually.
  */
 
+import { SourceStyleMapForVideoProjectSerialDubTaskCreateInput } from './source-style-map-for-video-project-serial-dub-task-create-input';
 import { SuppressionParamsForVideoProjectSerialDubTaskCreateInput } from './suppression-params-for-video-project-serial-dub-task-create-input';
 import { TargetStyleMapForVideoProjectSerialDubTaskCreateInput } from './target-style-map-for-video-project-serial-dub-task-create-input';
  /**
@@ -153,6 +154,12 @@ export interface TaskInfoForVideoProjectSerialDubTaskCreateInput {
      * @memberof TaskInfoForVideoProjectSerialDubTaskCreateInput
      */
     sourceLang?: string;
+
+    /**
+     * @type {SourceStyleMapForVideoProjectSerialDubTaskCreateInput}
+     * @memberof TaskInfoForVideoProjectSerialDubTaskCreateInput
+     */
+    sourceStyleMap?: SourceStyleMapForVideoProjectSerialDubTaskCreateInput;
 
     /**
      * @type {SuppressionParamsForVideoProjectSerialDubTaskCreateInput}

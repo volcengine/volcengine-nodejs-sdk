@@ -30,13 +30,13 @@ export interface BackupForGetBackupOutput {
      * @type {string}
      * @memberof BackupForGetBackupOutput
      */
-    BackupTime?: string;
+    BackupName?: string;
 
     /**
      * @type {string}
      * @memberof BackupForGetBackupOutput
      */
-    ClusterId?: string;
+    BackupTime?: string;
 
     /**
      * @type {string}
@@ -54,7 +54,25 @@ export interface BackupForGetBackupOutput {
      * @type {string}
      * @memberof BackupForGetBackupOutput
      */
+    InstanceId?: string;
+
+    /**
+     * @type {number}
+     * @memberof BackupForGetBackupOutput
+     */
+    SizeBytes?: number;
+
+    /**
+     * @type {string}
+     * @memberof BackupForGetBackupOutput
+     */
     State?: BackupForGetBackupOutputStateEnum;
+
+    /**
+     * @type {string}
+     * @memberof BackupForGetBackupOutput
+     */
+    TriggerType?: string;
 
     /**
      * @type {string}
@@ -69,6 +87,9 @@ export interface BackupForGetBackupOutput {
  */
 export enum BackupForGetBackupOutputStateEnum {
     SUCCEEDED = 'SUCCEEDED',
-    FAILED = 'FAILED'
+    FAILED = 'FAILED',
+    PENDING = 'PENDING',
+    RUNNING = 'RUNNING',
+    CANCELLED = 'CANCELLED'
 }
 

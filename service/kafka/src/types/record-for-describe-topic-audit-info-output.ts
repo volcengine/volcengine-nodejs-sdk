@@ -24,13 +24,13 @@ export interface RecordForDescribeTopicAuditInfoOutput {
      * @type {string}
      * @memberof RecordForDescribeTopicAuditInfoOutput
      */
-    CreateTime?: string;
+    CloseTime?: string;
 
     /**
      * @type {string}
      * @memberof RecordForDescribeTopicAuditInfoOutput
      */
-    DeleteTime?: string;
+    CreateTime?: string;
 
     /**
      * @type {string}

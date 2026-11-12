@@ -24,7 +24,7 @@ export interface ListAuditLogFilterRulesRequest {
      * @type {string}
      * @memberof ListAuditLogFilterRulesRequest
      */
-    ClusterId: string;
+    InstanceId: string;
 
     /**
      * @type {number}

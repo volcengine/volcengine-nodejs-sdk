@@ -24,7 +24,7 @@ export interface ListImportTargetTablesRequest {
      * @type {string}
      * @memberof ListImportTargetTablesRequest
      */
-    ClusterId: string;
+    InstanceId: string;
 
     /**
      * @type {string}

@@ -24,13 +24,13 @@ export interface DeleteAuditLogFilterRuleRequest {
      * @type {string}
      * @memberof DeleteAuditLogFilterRuleRequest
      */
-    ClusterId: string;
+    FilterRuleId: string;
 
     /**
      * @type {string}
      * @memberof DeleteAuditLogFilterRuleRequest
      */
-    FilterRuleId: string;
+    InstanceId: string;
 
     /**
      * @type {string}

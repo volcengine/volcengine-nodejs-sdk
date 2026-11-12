@@ -1,24 +1,9 @@
 {
   "actions": [
-    "RestartInstance",
-    "ModifyInstanceReadWriteRatio",
-    "CreateTopic",
-    "DescribeAllowLists",
-    "DescribeTopicAuditInfo",
-    "DescribeInstances",
-    "DescribeAllowListDetail",
-    "DescribeConsumedTopics",
-    "VerifyImportGroups",
-    "DescribeGroups",
-    "CreateAllowList",
-    "DeleteConsumedTopicOffsets",
-    "ProhibitAutoUseTopic",
-    "AllowAutoUseTopic",
-    "DescribeInstancePriceInfo",
-    "ImportGroups",
-    "DescribeInstanceDetail"
+    "DescribeOffsetCommitAuditInfo",
+    "DescribeTopicAuditInfo"
   ],
-  "description": "KAFKA: 新增 DeleteConsumedTopicOffsets, DescribeTopicAuditInfo, RestartInstance, VerifyImportGroups, ProhibitAutoUseTopic, AllowAutoUseTopic, DescribeInstancePriceInfo, ImportGroups, ModifyInstanceReadWriteRatio；删除 CreateMigrateSubTasks, DeletePrivateDomainFromPublic, ModifyTopicAccessPolicies, QueryMessageByOffsets, UpdateMigrateTaskStatus；修改 DescribeInstanceDetail, DescribeInstances, CreateTopic, CreateAllowList, DescribeAllowListDetail, DescribeAllowLists, DescribeConsumedTopics, DescribeGroups",
+  "description": "KAFKA: 新增 DescribeOffsetCommitAuditInfo；删除 VerifyMigrateSubTasks；修改 DescribeTopicAuditInfo",
   "modules": "service/Kafka",
   "type": "breaking-change"
 }

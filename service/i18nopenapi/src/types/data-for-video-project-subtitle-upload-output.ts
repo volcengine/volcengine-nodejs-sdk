@@ -12,6 +12,7 @@
  * Do not edit the class manually.
  */
 
+import { MaterialIssueForVideoProjectSubtitleUploadOutput } from './material-issue-for-video-project-subtitle-upload-output';
  /**
  * 
  *
@@ -25,4 +26,16 @@ export interface DataForVideoProjectSubtitleUploadOutput {
      * @memberof DataForVideoProjectSubtitleUploadOutput
      */
     batchId?: string;
+
+    /**
+     * @type {boolean}
+     * @memberof DataForVideoProjectSubtitleUploadOutput
+     */
+    hasMaterialIssues?: boolean;
+
+    /**
+     * @type {Array<MaterialIssueForVideoProjectSubtitleUploadOutput>}
+     * @memberof DataForVideoProjectSubtitleUploadOutput
+     */
+    materialIssues?: Array<MaterialIssueForVideoProjectSubtitleUploadOutput>;
 }

@@ -30,7 +30,7 @@ export interface ListBranchDatabasesRequest {
      * @type {string}
      * @memberof ListBranchDatabasesRequest
      */
-    ClusterId: string;
+    InstanceId: string;
 
     /**
      * @type {string}

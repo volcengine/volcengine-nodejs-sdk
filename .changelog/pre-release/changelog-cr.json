@@ -1,13 +1,8 @@
 {
   "actions": [
-    "UpdatePublicEndpoint",
-    "UpdateVpcEndpoint",
-    "CreateNamespace",
-    "CreateRegistry",
-    "GetAuthorizationToken",
-    "ListRegistries"
+    "CreateTag"
   ],
-  "description": "CR: 修改 CreateNamespace, CreateRegistry, GetAuthorizationToken, ListRegistries, UpdatePublicEndpoint, UpdateVpcEndpoint",
+  "description": "CR: 新增 CreateTag",
   "modules": "service/cr",
   "type": "feature"
 }
