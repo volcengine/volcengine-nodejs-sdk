@@ -1,15 +1,8 @@
 {
   "actions": [
-    "CreateDefaultNodePool",
-    "CreateNodePool",
-    "CreateKubernetesObservability",
-    "ListKubernetesObservability",
-    "ListNodePools",
-    "UpdateNodePoolConfig",
-    "GrantPermission",
-    "ListPermissions"
+    "GrantPermission"
   ],
-  "description": "VKE: 新增 CreateKubernetesObservability, ListKubernetesObservability；修改 ListNodePools, UpdateNodePoolConfig, GrantPermission, ListPermissions, CreateDefaultNodePool, CreateNodePool",
+  "description": "VKE: 修改 GrantPermission",
   "modules": "service/vke",
-  "type": "breaking-change"
+  "type": "feature"
 }
