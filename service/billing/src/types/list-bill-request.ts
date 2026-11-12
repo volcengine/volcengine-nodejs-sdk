@@ -54,7 +54,19 @@ export interface ListBillRequest {
      * @type {number}
      * @memberof ListBillRequest
      */
+    MaxResults?: number;
+
+    /**
+     * @type {number}
+     * @memberof ListBillRequest
+     */
     NeedRecordNum?: number;
+
+    /**
+     * @type {string}
+     * @memberof ListBillRequest
+     */
+    NextToken?: string;
 
     /**
      * @type {number}

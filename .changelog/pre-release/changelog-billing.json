@@ -1,14 +1,14 @@
 {
   "actions": [
-    "ListElement",
-    "ListProduct",
-    "ListProductStructure",
-    "ListCostAnalysisOpenApi",
-    "SetRenewalType",
-    "QueryBalanceAcct",
-    "GetPaymentQualification"
+    "ListBillDetail",
+    "ListBillOverviewByProd",
+    "ListSplitBillDetail",
+    "ListAmortizedCostBillDaily",
+    "ListAmortizedCostBillDetail",
+    "ListAmortizedCostBillMonthly",
+    "ListBill"
   ],
-  "description": "BILLING: 新增 GetPaymentQualification, ListElement, ListProduct, ListProductStructure；修改 ListCostAnalysisOpenApi, SetRenewalType, QueryBalanceAcct",
+  "description": "BILLING: 修改 ListBillDetail, ListBillOverviewByProd, ListSplitBillDetail, ListAmortizedCostBillDaily, ListAmortizedCostBillDetail, ListAmortizedCostBillMonthly, ListBill",
   "modules": "service/billing",
-  "type": "breaking-change"
+  "type": "feature"
 }

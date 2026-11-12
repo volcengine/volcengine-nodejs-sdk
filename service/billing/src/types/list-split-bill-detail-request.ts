@@ -40,6 +40,12 @@ export interface ListSplitBillDetailRequest {
     BillingMode?: Array<string>;
 
     /**
+     * @type {Array<string>}
+     * @memberof ListSplitBillDetailRequest
+     */
+    CostUnit?: Array<string>;
+
+    /**
      * @type {string}
      * @memberof ListSplitBillDetailRequest
      */
@@ -73,7 +79,19 @@ export interface ListSplitBillDetailRequest {
      * @type {number}
      * @memberof ListSplitBillDetailRequest
      */
+    MaxResults?: number;
+
+    /**
+     * @type {number}
+     * @memberof ListSplitBillDetailRequest
+     */
     NeedRecordNum?: number;
+
+    /**
+     * @type {string}
+     * @memberof ListSplitBillDetailRequest
+     */
+    NextToken?: string;
 
     /**
      * @type {number}

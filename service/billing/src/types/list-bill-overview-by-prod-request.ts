@@ -54,7 +54,19 @@ export interface ListBillOverviewByProdRequest {
      * @type {number}
      * @memberof ListBillOverviewByProdRequest
      */
+    MaxResults?: number;
+
+    /**
+     * @type {number}
+     * @memberof ListBillOverviewByProdRequest
+     */
     NeedRecordNum?: number;
+
+    /**
+     * @type {string}
+     * @memberof ListBillOverviewByProdRequest
+     */
+    NextToken?: string;
 
     /**
      * @type {number}

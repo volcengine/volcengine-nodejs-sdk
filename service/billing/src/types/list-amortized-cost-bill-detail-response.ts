@@ -34,6 +34,12 @@ export interface ListAmortizedCostBillDetailResponse {
     List?: Array<ListForListAmortizedCostBillDetailOutput>;
 
     /**
+     * @type {string}
+     * @memberof ListAmortizedCostBillDetailResponse
+     */
+    NextToken?: string;
+
+    /**
      * @type {number}
      * @memberof ListAmortizedCostBillDetailResponse
      */
