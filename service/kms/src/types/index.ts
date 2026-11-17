@@ -45,6 +45,8 @@ export * from './delete-key-material-request';
 export * from './delete-key-material-response';
 export * from './delete-keyring-request';
 export * from './delete-keyring-response';
+export * from './derive-shared-secret-request';
+export * from './derive-shared-secret-response';
 export * from './describe-custom-key-stores-request';
 export * from './describe-custom-key-stores-response';
 export * from './describe-key-request';
