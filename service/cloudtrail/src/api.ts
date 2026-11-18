@@ -30,6 +30,8 @@ import { ListSearchTemplatesRequest } from './types/index';
 import { ListSearchTemplatesResponse } from './types/index';
 import { LookupEventsRequest } from './types/index';
 import { LookupEventsResponse } from './types/index';
+import { PutEventSelectorsRequest } from './types/index';
+import { PutEventSelectorsResponse } from './types/index';
 import { StartLoggingRequest } from './types/index';
 import { StartLoggingResponse } from './types/index';
 import { StopBackfillDeliveryTaskRequest } from './types/index';
@@ -50,6 +52,7 @@ export type GetEventSelectorsCommandOutput = CommandOutput<GetEventSelectorsResp
 export type ListBackfillDeliveryTasksCommandOutput = CommandOutput<ListBackfillDeliveryTasksResponse>;
 export type ListSearchTemplatesCommandOutput = CommandOutput<ListSearchTemplatesResponse>;
 export type LookupEventsCommandOutput = CommandOutput<LookupEventsResponse>;
+export type PutEventSelectorsCommandOutput = CommandOutput<PutEventSelectorsResponse>;
 export type StartLoggingCommandOutput = CommandOutput<StartLoggingResponse>;
 export type StopBackfillDeliveryTaskCommandOutput = CommandOutput<StopBackfillDeliveryTaskResponse>;
 export type StopLoggingCommandOutput = CommandOutput<StopLoggingResponse>;
@@ -189,6 +192,21 @@ export class LookupEventsCommand extends Command<
   }
 }
 /**
+ * Command to PutEventSelectors
+ */
+export class PutEventSelectorsCommand extends Command<
+  PutEventSelectorsRequest,
+  PutEventSelectorsCommandOutput,
+  'PutEventSelectorsCommand'
+> {
+  static readonly metaPath = '/PutEventSelectors/2021-09-01/cloud_trail/post/application_json/';
+
+  constructor(input: PutEventSelectorsRequest) {
+    super(input);
+    this.requestConfig = buildRequestConfigFromMetaPath(PutEventSelectorsCommand.metaPath);
+  }
+}
+/**
  * Command to StartLogging
  */
 export class StartLoggingCommand extends Command<
@@ -259,6 +277,7 @@ export default {
   ListBackfillDeliveryTasksCommand,
   ListSearchTemplatesCommand,
   LookupEventsCommand,
+  PutEventSelectorsCommand,
   StartLoggingCommand,
   StopBackfillDeliveryTaskCommand,
   StopLoggingCommand,
