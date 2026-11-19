@@ -30,7 +30,7 @@ export interface ChangeBranchPasswordRequest {
      * @type {string}
      * @memberof ChangeBranchPasswordRequest
      */
-    ClusterId: string;
+    InstanceId: string;
 
     /**
      * @type {string}

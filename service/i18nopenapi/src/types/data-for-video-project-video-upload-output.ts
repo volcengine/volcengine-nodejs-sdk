@@ -12,6 +12,7 @@
  * Do not edit the class manually.
  */
 
+import { MaterialIssueForVideoProjectVideoUploadOutput } from './material-issue-for-video-project-video-upload-output';
  /**
  * 
  *
@@ -25,4 +26,16 @@ export interface DataForVideoProjectVideoUploadOutput {
      * @memberof DataForVideoProjectVideoUploadOutput
      */
     batchId?: string;
+
+    /**
+     * @type {boolean}
+     * @memberof DataForVideoProjectVideoUploadOutput
+     */
+    hasMaterialIssues?: boolean;
+
+    /**
+     * @type {Array<MaterialIssueForVideoProjectVideoUploadOutput>}
+     * @memberof DataForVideoProjectVideoUploadOutput
+     */
+    materialIssues?: Array<MaterialIssueForVideoProjectVideoUploadOutput>;
 }

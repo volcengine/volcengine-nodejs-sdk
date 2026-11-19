@@ -34,6 +34,12 @@ export interface ListAmortizedCostBillMonthlyResponse {
     List?: Array<ListForListAmortizedCostBillMonthlyOutput>;
 
     /**
+     * @type {string}
+     * @memberof ListAmortizedCostBillMonthlyResponse
+     */
+    NextToken?: string;
+
+    /**
      * @type {number}
      * @memberof ListAmortizedCostBillMonthlyResponse
      */

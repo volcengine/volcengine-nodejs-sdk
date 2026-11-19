@@ -1,8 +1,14 @@
 {
   "actions": [
-    "GetDropShippingOrder"
+    "ListBillDetail",
+    "ListBillOverviewByProd",
+    "ListSplitBillDetail",
+    "ListAmortizedCostBillDaily",
+    "ListAmortizedCostBillDetail",
+    "ListAmortizedCostBillMonthly",
+    "ListBill"
   ],
-  "description": "BILLING: 修改 GetDropShippingOrder",
+  "description": "BILLING: 修改 ListBillDetail, ListBillOverviewByProd, ListSplitBillDetail, ListAmortizedCostBillDaily, ListAmortizedCostBillDetail, ListAmortizedCostBillMonthly, ListBill",
   "modules": "service/billing",
   "type": "feature"
 }

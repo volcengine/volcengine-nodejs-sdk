@@ -12,6 +12,7 @@
  * Do not edit the class manually.
  */
 
+import { MaterialIssueForVideoProjectAddTargetLangsToExistingDramaOutput } from './material-issue-for-video-project-add-target-langs-to-existing-drama-output';
  /**
  * 
  *
@@ -25,6 +26,30 @@ export interface DataForVideoProjectAddTargetLangsToExistingDramaOutput {
      * @memberof DataForVideoProjectAddTargetLangsToExistingDramaOutput
      */
     dubTaskIDs?: Array<string>;
+
+    /**
+     * @type {Array<string>}
+     * @memberof DataForVideoProjectAddTargetLangsToExistingDramaOutput
+     */
+    failedTargetLanguages?: Array<string>;
+
+    /**
+     * @type {boolean}
+     * @memberof DataForVideoProjectAddTargetLangsToExistingDramaOutput
+     */
+    hasMaterialIssues?: boolean;
+
+    /**
+     * @type {Array<MaterialIssueForVideoProjectAddTargetLangsToExistingDramaOutput>}
+     * @memberof DataForVideoProjectAddTargetLangsToExistingDramaOutput
+     */
+    materialIssues?: Array<MaterialIssueForVideoProjectAddTargetLangsToExistingDramaOutput>;
+
+    /**
+     * @type {Array<string>}
+     * @memberof DataForVideoProjectAddTargetLangsToExistingDramaOutput
+     */
+    successfulTargetLanguages?: Array<string>;
 
     /**
      * @type {Array<string>}

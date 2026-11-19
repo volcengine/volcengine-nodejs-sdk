@@ -30,7 +30,7 @@ export interface DownloadAuditLogFilesRequest {
      * @type {string}
      * @memberof DownloadAuditLogFilesRequest
      */
-    ClusterId: string;
+    InstanceId: string;
 
     /**
      * @type {string}

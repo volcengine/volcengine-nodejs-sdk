@@ -12,7 +12,7 @@
  * Do not edit the class manually.
  */
 
-import { ConvertadviceForListSlowQueryAdviceApiOutput } from './convertadvice-for-list-slow-query-advice-api-output';
+import { AdviceForListSlowQueryAdviceApiOutput } from './advice-for-list-slow-query-advice-api-output';
  /**
  * 
  *
@@ -28,8 +28,8 @@ export interface AdvicesByGroupForListSlowQueryAdviceApiOutput {
     Advice?: string;
 
     /**
-     * @type {Array<ConvertadviceForListSlowQueryAdviceApiOutput>}
+     * @type {Array<AdviceForListSlowQueryAdviceApiOutput>}
      * @memberof AdvicesByGroupForListSlowQueryAdviceApiOutput
      */
-    advices?: Array<ConvertadviceForListSlowQueryAdviceApiOutput>;
+    Advices?: Array<AdviceForListSlowQueryAdviceApiOutput>;
 }

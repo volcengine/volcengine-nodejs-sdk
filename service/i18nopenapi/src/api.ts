@@ -24,6 +24,8 @@ import { DocumentTaskDetailRequest } from './types/index';
 import { DocumentTaskDetailResponse } from './types/index';
 import { DocumentTaskStopRequest } from './types/index';
 import { DocumentTaskStopResponse } from './types/index';
+import { ImportGetBytedUploaderTokenRequest } from './types/index';
+import { ImportGetBytedUploaderTokenResponse } from './types/index';
 import { LanguagesRequest } from './types/index';
 import { LanguagesResponse } from './types/index';
 import { MtSupportLangRequest } from './types/index';
@@ -34,6 +36,8 @@ import { ProjectDownloadProgressQueryRequest } from './types/index';
 import { ProjectDownloadProgressQueryResponse } from './types/index';
 import { ProjectDownloadTaskDeleteRequest } from './types/index';
 import { ProjectDownloadTaskDeleteResponse } from './types/index';
+import { ProjectDownloadTaskQueryRequest } from './types/index';
+import { ProjectDownloadTaskQueryResponse } from './types/index';
 import { ProjectMtDetectRequest } from './types/index';
 import { ProjectMtDetectResponse } from './types/index';
 import { ProjectMtTranslateRequest } from './types/index';
@@ -68,6 +72,8 @@ import { ProjectNamespaceTargetUpdateRequest } from './types/index';
 import { ProjectNamespaceTargetUpdateResponse } from './types/index';
 import { ProjectNamespaceTargetsRequest } from './types/index';
 import { ProjectNamespaceTargetsResponse } from './types/index';
+import { ProjectNamespaceTextDownloadRequest } from './types/index';
+import { ProjectNamespaceTextDownloadResponse } from './types/index';
 import { ProjectNamespaceTextImportRequest } from './types/index';
 import { ProjectNamespaceTextImportResponse } from './types/index';
 import { ProjectNamespaceUpdateRequest } from './types/index';
@@ -112,6 +118,8 @@ import { ProjectTaskTargetDeleteByIdsRequest } from './types/index';
 import { ProjectTaskTargetDeleteByIdsResponse } from './types/index';
 import { ProjectTaskTargetDeleteByKeysRequest } from './types/index';
 import { ProjectTaskTargetDeleteByKeysResponse } from './types/index';
+import { ProjectTaskTargetDownloadRequest } from './types/index';
+import { ProjectTaskTargetDownloadResponse } from './types/index';
 import { ProjectTaskTargetUpdateRequest } from './types/index';
 import { ProjectTaskTargetUpdateResponse } from './types/index';
 import { ProjectTaskTargetsRequest } from './types/index';
@@ -126,6 +134,8 @@ import { ProjectTasksRequest } from './types/index';
 import { ProjectTasksResponse } from './types/index';
 import { ProjectTermDetailRequest } from './types/index';
 import { ProjectTermDetailResponse } from './types/index';
+import { ProjectTermSourceAddRequest } from './types/index';
+import { ProjectTermSourceAddResponse } from './types/index';
 import { ProjectTermSourceDeleteRequest } from './types/index';
 import { ProjectTermSourceDeleteResponse } from './types/index';
 import { ProjectTermSourceUpdateRequest } from './types/index';
@@ -204,6 +214,12 @@ import { VideoEditorUpdateSpeakerRequest } from './types/index';
 import { VideoEditorUpdateSpeakerResponse } from './types/index';
 import { VideoProjectAddTargetLangsToExistingDramaRequest } from './types/index';
 import { VideoProjectAddTargetLangsToExistingDramaResponse } from './types/index';
+import { VideoProjectBatchMaterialQualityCheckRequest } from './types/index';
+import { VideoProjectBatchMaterialQualityCheckResponse } from './types/index';
+import { VideoProjectBatchReuploadForSubtasksRequest } from './types/index';
+import { VideoProjectBatchReuploadForSubtasksResponse } from './types/index';
+import { VideoProjectBatchUploadForSubtasksV2Request } from './types/index';
+import { VideoProjectBatchUploadForSubtasksV2Response } from './types/index';
 import { VideoProjectCreateRequest } from './types/index';
 import { VideoProjectCreateResponse } from './types/index';
 import { VideoProjectCreateToolTaskRequest } from './types/index';
@@ -226,6 +242,10 @@ import { VideoProjectListToolTaskByResourceIDsRequest } from './types/index';
 import { VideoProjectListToolTaskByResourceIDsResponse } from './types/index';
 import { VideoProjectListVideoDramaRequest } from './types/index';
 import { VideoProjectListVideoDramaResponse } from './types/index';
+import { VideoProjectMaterialQualityIssuesRequest } from './types/index';
+import { VideoProjectMaterialQualityIssuesResponse } from './types/index';
+import { VideoProjectSerialDubTaskCreateFromTranslationRequest } from './types/index';
+import { VideoProjectSerialDubTaskCreateFromTranslationResponse } from './types/index';
 import { VideoProjectSerialDubTaskCreateRequest } from './types/index';
 import { VideoProjectSerialDubTaskCreateResponse } from './types/index';
 import { VideoProjectSerialTaskCreateRequest } from './types/index';
@@ -263,11 +283,13 @@ export type DocumentTaskCreateCommandOutput = CommandOutput<DocumentTaskCreateRe
 export type DocumentTaskDeleteCommandOutput = CommandOutput<DocumentTaskDeleteResponse>;
 export type DocumentTaskDetailCommandOutput = CommandOutput<DocumentTaskDetailResponse>;
 export type DocumentTaskStopCommandOutput = CommandOutput<DocumentTaskStopResponse>;
+export type ImportGetBytedUploaderTokenCommandOutput = CommandOutput<ImportGetBytedUploaderTokenResponse>;
 export type LanguagesCommandOutput = CommandOutput<LanguagesResponse>;
 export type MtSupportLangCommandOutput = CommandOutput<MtSupportLangResponse>;
 export type ProjectDetailCommandOutput = CommandOutput<ProjectDetailResponse>;
 export type ProjectDownloadProgressQueryCommandOutput = CommandOutput<ProjectDownloadProgressQueryResponse>;
 export type ProjectDownloadTaskDeleteCommandOutput = CommandOutput<ProjectDownloadTaskDeleteResponse>;
+export type ProjectDownloadTaskQueryCommandOutput = CommandOutput<ProjectDownloadTaskQueryResponse>;
 export type ProjectMtDetectCommandOutput = CommandOutput<ProjectMtDetectResponse>;
 export type ProjectMtTranslateCommandOutput = CommandOutput<ProjectMtTranslateResponse>;
 export type ProjectNamespaceCreateCommandOutput = CommandOutput<ProjectNamespaceCreateResponse>;
@@ -285,6 +307,7 @@ export type ProjectNamespaceTargetDeleteByKeysCommandOutput = CommandOutput<Proj
 export type ProjectNamespaceTargetDownloadCommandOutput = CommandOutput<ProjectNamespaceTargetDownloadResponse>;
 export type ProjectNamespaceTargetUpdateCommandOutput = CommandOutput<ProjectNamespaceTargetUpdateResponse>;
 export type ProjectNamespaceTargetsCommandOutput = CommandOutput<ProjectNamespaceTargetsResponse>;
+export type ProjectNamespaceTextDownloadCommandOutput = CommandOutput<ProjectNamespaceTextDownloadResponse>;
 export type ProjectNamespaceTextImportCommandOutput = CommandOutput<ProjectNamespaceTextImportResponse>;
 export type ProjectNamespaceUpdateCommandOutput = CommandOutput<ProjectNamespaceUpdateResponse>;
 export type ProjectNamespacesCommandOutput = CommandOutput<ProjectNamespacesResponse>;
@@ -307,6 +330,7 @@ export type ProjectTaskSourcesCommandOutput = CommandOutput<ProjectTaskSourcesRe
 export type ProjectTaskTargetDeleteByIdCommandOutput = CommandOutput<ProjectTaskTargetDeleteByIdResponse>;
 export type ProjectTaskTargetDeleteByIdsCommandOutput = CommandOutput<ProjectTaskTargetDeleteByIdsResponse>;
 export type ProjectTaskTargetDeleteByKeysCommandOutput = CommandOutput<ProjectTaskTargetDeleteByKeysResponse>;
+export type ProjectTaskTargetDownloadCommandOutput = CommandOutput<ProjectTaskTargetDownloadResponse>;
 export type ProjectTaskTargetUpdateCommandOutput = CommandOutput<ProjectTaskTargetUpdateResponse>;
 export type ProjectTaskTargetsCommandOutput = CommandOutput<ProjectTaskTargetsResponse>;
 export type ProjectTaskTextCountCommandOutput = CommandOutput<ProjectTaskTextCountResponse>;
@@ -314,6 +338,7 @@ export type ProjectTaskTextDownloadCommandOutput = CommandOutput<ProjectTaskText
 export type ProjectTaskTextImportCommandOutput = CommandOutput<ProjectTaskTextImportResponse>;
 export type ProjectTasksCommandOutput = CommandOutput<ProjectTasksResponse>;
 export type ProjectTermDetailCommandOutput = CommandOutput<ProjectTermDetailResponse>;
+export type ProjectTermSourceAddCommandOutput = CommandOutput<ProjectTermSourceAddResponse>;
 export type ProjectTermSourceDeleteCommandOutput = CommandOutput<ProjectTermSourceDeleteResponse>;
 export type ProjectTermSourceUpdateCommandOutput = CommandOutput<ProjectTermSourceUpdateResponse>;
 export type ProjectTermTargetAddCommandOutput = CommandOutput<ProjectTermTargetAddResponse>;
@@ -353,6 +378,9 @@ export type VideoEditorSyncSpeakerToSubTaskCommandOutput = CommandOutput<VideoEd
 export type VideoEditorUpdateGlobalStyleCommandOutput = CommandOutput<VideoEditorUpdateGlobalStyleResponse>;
 export type VideoEditorUpdateSpeakerCommandOutput = CommandOutput<VideoEditorUpdateSpeakerResponse>;
 export type VideoProjectAddTargetLangsToExistingDramaCommandOutput = CommandOutput<VideoProjectAddTargetLangsToExistingDramaResponse>;
+export type VideoProjectBatchMaterialQualityCheckCommandOutput = CommandOutput<VideoProjectBatchMaterialQualityCheckResponse>;
+export type VideoProjectBatchReuploadForSubtasksCommandOutput = CommandOutput<VideoProjectBatchReuploadForSubtasksResponse>;
+export type VideoProjectBatchUploadForSubtasksV2CommandOutput = CommandOutput<VideoProjectBatchUploadForSubtasksV2Response>;
 export type VideoProjectCreateCommandOutput = CommandOutput<VideoProjectCreateResponse>;
 export type VideoProjectCreateToolTaskCommandOutput = CommandOutput<VideoProjectCreateToolTaskResponse>;
 export type VideoProjectDeleteVideoDramaCommandOutput = CommandOutput<VideoProjectDeleteVideoDramaResponse>;
@@ -364,7 +392,9 @@ export type VideoProjectListCommandOutput = CommandOutput<VideoProjectListRespon
 export type VideoProjectListToolProjectResourcesCommandOutput = CommandOutput<VideoProjectListToolProjectResourcesResponse>;
 export type VideoProjectListToolTaskByResourceIDsCommandOutput = CommandOutput<VideoProjectListToolTaskByResourceIDsResponse>;
 export type VideoProjectListVideoDramaCommandOutput = CommandOutput<VideoProjectListVideoDramaResponse>;
+export type VideoProjectMaterialQualityIssuesCommandOutput = CommandOutput<VideoProjectMaterialQualityIssuesResponse>;
 export type VideoProjectSerialDubTaskCreateCommandOutput = CommandOutput<VideoProjectSerialDubTaskCreateResponse>;
+export type VideoProjectSerialDubTaskCreateFromTranslationCommandOutput = CommandOutput<VideoProjectSerialDubTaskCreateFromTranslationResponse>;
 export type VideoProjectSerialTaskCreateCommandOutput = CommandOutput<VideoProjectSerialTaskCreateResponse>;
 export type VideoProjectSubmitTermValidationCommandOutput = CommandOutput<VideoProjectSubmitTermValidationResponse>;
 export type VideoProjectSubtitleDeleteCommandOutput = CommandOutput<VideoProjectSubtitleDeleteResponse>;
@@ -468,6 +498,21 @@ export class DocumentTaskStopCommand extends Command<
   }
 }
 /**
+ * Command to ImportGetBytedUploaderToken
+ */
+export class ImportGetBytedUploaderTokenCommand extends Command<
+  ImportGetBytedUploaderTokenRequest,
+  ImportGetBytedUploaderTokenCommandOutput,
+  'ImportGetBytedUploaderTokenCommand'
+> {
+  static readonly metaPath = '/ImportGetBytedUploaderToken/2021-05-21/i18n_openapi/get/text_plain/';
+
+  constructor(input: ImportGetBytedUploaderTokenRequest) {
+    super(input);
+    this.requestConfig = buildRequestConfigFromMetaPath(ImportGetBytedUploaderTokenCommand.metaPath);
+  }
+}
+/**
  * Command to Languages
  */
 export class LanguagesCommand extends Command<
@@ -540,6 +585,21 @@ export class ProjectDownloadTaskDeleteCommand extends Command<
   constructor(input: ProjectDownloadTaskDeleteRequest) {
     super(input);
     this.requestConfig = buildRequestConfigFromMetaPath(ProjectDownloadTaskDeleteCommand.metaPath);
+  }
+}
+/**
+ * Command to ProjectDownloadTaskQuery
+ */
+export class ProjectDownloadTaskQueryCommand extends Command<
+  ProjectDownloadTaskQueryRequest,
+  ProjectDownloadTaskQueryCommandOutput,
+  'ProjectDownloadTaskQueryCommand'
+> {
+  static readonly metaPath = '/ProjectDownloadTaskQuery/2021-05-21/i18n_openapi/get/text_plain/';
+
+  constructor(input: ProjectDownloadTaskQueryRequest) {
+    super(input);
+    this.requestConfig = buildRequestConfigFromMetaPath(ProjectDownloadTaskQueryCommand.metaPath);
   }
 }
 /**
@@ -795,6 +855,21 @@ export class ProjectNamespaceTargetsCommand extends Command<
   constructor(input: ProjectNamespaceTargetsRequest) {
     super(input);
     this.requestConfig = buildRequestConfigFromMetaPath(ProjectNamespaceTargetsCommand.metaPath);
+  }
+}
+/**
+ * Command to ProjectNamespaceTextDownload
+ */
+export class ProjectNamespaceTextDownloadCommand extends Command<
+  ProjectNamespaceTextDownloadRequest,
+  ProjectNamespaceTextDownloadCommandOutput,
+  'ProjectNamespaceTextDownloadCommand'
+> {
+  static readonly metaPath = '/ProjectNamespaceTextDownload/2021-05-21/i18n_openapi/get/text_plain/';
+
+  constructor(input: ProjectNamespaceTextDownloadRequest) {
+    super(input);
+    this.requestConfig = buildRequestConfigFromMetaPath(ProjectNamespaceTextDownloadCommand.metaPath);
   }
 }
 /**
@@ -1128,6 +1203,21 @@ export class ProjectTaskTargetDeleteByKeysCommand extends Command<
   }
 }
 /**
+ * Command to ProjectTaskTargetDownload
+ */
+export class ProjectTaskTargetDownloadCommand extends Command<
+  ProjectTaskTargetDownloadRequest,
+  ProjectTaskTargetDownloadCommandOutput,
+  'ProjectTaskTargetDownloadCommand'
+> {
+  static readonly metaPath = '/ProjectTaskTargetDownload/2021-05-21/i18n_openapi/get/text_plain/';
+
+  constructor(input: ProjectTaskTargetDownloadRequest) {
+    super(input);
+    this.requestConfig = buildRequestConfigFromMetaPath(ProjectTaskTargetDownloadCommand.metaPath);
+  }
+}
+/**
  * Command to ProjectTaskTargetUpdate
  */
 export class ProjectTaskTargetUpdateCommand extends Command<
@@ -1230,6 +1320,21 @@ export class ProjectTermDetailCommand extends Command<
   constructor(input: ProjectTermDetailRequest) {
     super(input);
     this.requestConfig = buildRequestConfigFromMetaPath(ProjectTermDetailCommand.metaPath);
+  }
+}
+/**
+ * Command to ProjectTermSourceAdd
+ */
+export class ProjectTermSourceAddCommand extends Command<
+  ProjectTermSourceAddRequest,
+  ProjectTermSourceAddCommandOutput,
+  'ProjectTermSourceAddCommand'
+> {
+  static readonly metaPath = '/ProjectTermSourceAdd/2021-05-21/i18n_openapi/get/text_plain/';
+
+  constructor(input: ProjectTermSourceAddRequest) {
+    super(input);
+    this.requestConfig = buildRequestConfigFromMetaPath(ProjectTermSourceAddCommand.metaPath);
   }
 }
 /**
@@ -1818,6 +1923,51 @@ export class VideoProjectAddTargetLangsToExistingDramaCommand extends Command<
   }
 }
 /**
+ * Command to VideoProjectBatchMaterialQualityCheck
+ */
+export class VideoProjectBatchMaterialQualityCheckCommand extends Command<
+  VideoProjectBatchMaterialQualityCheckRequest,
+  VideoProjectBatchMaterialQualityCheckCommandOutput,
+  'VideoProjectBatchMaterialQualityCheckCommand'
+> {
+  static readonly metaPath = '/VideoProjectBatchMaterialQualityCheck/2021-05-21/i18n_openapi/post/application_json/';
+
+  constructor(input: VideoProjectBatchMaterialQualityCheckRequest) {
+    super(input);
+    this.requestConfig = buildRequestConfigFromMetaPath(VideoProjectBatchMaterialQualityCheckCommand.metaPath);
+  }
+}
+/**
+ * Command to VideoProjectBatchReuploadForSubtasks
+ */
+export class VideoProjectBatchReuploadForSubtasksCommand extends Command<
+  VideoProjectBatchReuploadForSubtasksRequest,
+  VideoProjectBatchReuploadForSubtasksCommandOutput,
+  'VideoProjectBatchReuploadForSubtasksCommand'
+> {
+  static readonly metaPath = '/VideoProjectBatchReuploadForSubtasks/2021-05-21/i18n_openapi/post/application_json/';
+
+  constructor(input: VideoProjectBatchReuploadForSubtasksRequest) {
+    super(input);
+    this.requestConfig = buildRequestConfigFromMetaPath(VideoProjectBatchReuploadForSubtasksCommand.metaPath);
+  }
+}
+/**
+ * Command to VideoProjectBatchUploadForSubtasksV2
+ */
+export class VideoProjectBatchUploadForSubtasksV2Command extends Command<
+  VideoProjectBatchUploadForSubtasksV2Request,
+  VideoProjectBatchUploadForSubtasksV2CommandOutput,
+  'VideoProjectBatchUploadForSubtasksV2Command'
+> {
+  static readonly metaPath = '/VideoProjectBatchUploadForSubtasksV2/2021-05-21/i18n_openapi/post/application_json/';
+
+  constructor(input: VideoProjectBatchUploadForSubtasksV2Request) {
+    super(input);
+    this.requestConfig = buildRequestConfigFromMetaPath(VideoProjectBatchUploadForSubtasksV2Command.metaPath);
+  }
+}
+/**
  * Command to VideoProjectCreate
  */
 export class VideoProjectCreateCommand extends Command<
@@ -1983,6 +2133,21 @@ export class VideoProjectListVideoDramaCommand extends Command<
   }
 }
 /**
+ * Command to VideoProjectMaterialQualityIssues
+ */
+export class VideoProjectMaterialQualityIssuesCommand extends Command<
+  VideoProjectMaterialQualityIssuesRequest,
+  VideoProjectMaterialQualityIssuesCommandOutput,
+  'VideoProjectMaterialQualityIssuesCommand'
+> {
+  static readonly metaPath = '/VideoProjectMaterialQualityIssues/2021-05-21/i18n_openapi/get/text_plain/';
+
+  constructor(input: VideoProjectMaterialQualityIssuesRequest) {
+    super(input);
+    this.requestConfig = buildRequestConfigFromMetaPath(VideoProjectMaterialQualityIssuesCommand.metaPath);
+  }
+}
+/**
  * Command to VideoProjectSerialDubTaskCreate
  */
 export class VideoProjectSerialDubTaskCreateCommand extends Command<
@@ -1995,6 +2160,21 @@ export class VideoProjectSerialDubTaskCreateCommand extends Command<
   constructor(input: VideoProjectSerialDubTaskCreateRequest) {
     super(input);
     this.requestConfig = buildRequestConfigFromMetaPath(VideoProjectSerialDubTaskCreateCommand.metaPath);
+  }
+}
+/**
+ * Command to VideoProjectSerialDubTaskCreateFromTranslation
+ */
+export class VideoProjectSerialDubTaskCreateFromTranslationCommand extends Command<
+  VideoProjectSerialDubTaskCreateFromTranslationRequest,
+  VideoProjectSerialDubTaskCreateFromTranslationCommandOutput,
+  'VideoProjectSerialDubTaskCreateFromTranslationCommand'
+> {
+  static readonly metaPath = '/VideoProjectSerialDubTaskCreateFromTranslation/2021-05-21/i18n_openapi/post/application_json/';
+
+  constructor(input: VideoProjectSerialDubTaskCreateFromTranslationRequest) {
+    super(input);
+    this.requestConfig = buildRequestConfigFromMetaPath(VideoProjectSerialDubTaskCreateFromTranslationCommand.metaPath);
   }
 }
 /**
@@ -2200,11 +2380,13 @@ export default {
   DocumentTaskDeleteCommand,
   DocumentTaskDetailCommand,
   DocumentTaskStopCommand,
+  ImportGetBytedUploaderTokenCommand,
   LanguagesCommand,
   MtSupportLangCommand,
   ProjectDetailCommand,
   ProjectDownloadProgressQueryCommand,
   ProjectDownloadTaskDeleteCommand,
+  ProjectDownloadTaskQueryCommand,
   ProjectMtDetectCommand,
   ProjectMtTranslateCommand,
   ProjectNamespaceCreateCommand,
@@ -2222,6 +2404,7 @@ export default {
   ProjectNamespaceTargetDownloadCommand,
   ProjectNamespaceTargetUpdateCommand,
   ProjectNamespaceTargetsCommand,
+  ProjectNamespaceTextDownloadCommand,
   ProjectNamespaceTextImportCommand,
   ProjectNamespaceUpdateCommand,
   ProjectNamespacesCommand,
@@ -2244,6 +2427,7 @@ export default {
   ProjectTaskTargetDeleteByIdCommand,
   ProjectTaskTargetDeleteByIdsCommand,
   ProjectTaskTargetDeleteByKeysCommand,
+  ProjectTaskTargetDownloadCommand,
   ProjectTaskTargetUpdateCommand,
   ProjectTaskTargetsCommand,
   ProjectTaskTextCountCommand,
@@ -2251,6 +2435,7 @@ export default {
   ProjectTaskTextImportCommand,
   ProjectTasksCommand,
   ProjectTermDetailCommand,
+  ProjectTermSourceAddCommand,
   ProjectTermSourceDeleteCommand,
   ProjectTermSourceUpdateCommand,
   ProjectTermTargetAddCommand,
@@ -2290,6 +2475,9 @@ export default {
   VideoEditorUpdateGlobalStyleCommand,
   VideoEditorUpdateSpeakerCommand,
   VideoProjectAddTargetLangsToExistingDramaCommand,
+  VideoProjectBatchMaterialQualityCheckCommand,
+  VideoProjectBatchReuploadForSubtasksCommand,
+  VideoProjectBatchUploadForSubtasksV2Command,
   VideoProjectCreateCommand,
   VideoProjectCreateToolTaskCommand,
   VideoProjectDeleteVideoDramaCommand,
@@ -2301,7 +2489,9 @@ export default {
   VideoProjectListToolProjectResourcesCommand,
   VideoProjectListToolTaskByResourceIDsCommand,
   VideoProjectListVideoDramaCommand,
+  VideoProjectMaterialQualityIssuesCommand,
   VideoProjectSerialDubTaskCreateCommand,
+  VideoProjectSerialDubTaskCreateFromTranslationCommand,
   VideoProjectSerialTaskCreateCommand,
   VideoProjectSubmitTermValidationCommand,
   VideoProjectSubtitleDeleteCommand,

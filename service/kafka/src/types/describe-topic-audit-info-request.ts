@@ -21,6 +21,12 @@
 export interface DescribeTopicAuditInfoRequest {
 
     /**
+     * @type {boolean}
+     * @memberof DescribeTopicAuditInfoRequest
+     */
+    AggregateBySourceIp?: boolean;
+
+    /**
      * @type {string}
      * @memberof DescribeTopicAuditInfoRequest
      */

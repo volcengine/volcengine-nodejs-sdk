@@ -34,6 +34,12 @@ export interface ListBillOverviewByProdResponse {
     List?: Array<ListForListBillOverviewByProdOutput>;
 
     /**
+     * @type {string}
+     * @memberof ListBillOverviewByProdResponse
+     */
+    NextToken?: string;
+
+    /**
      * @type {number}
      * @memberof ListBillOverviewByProdResponse
      */

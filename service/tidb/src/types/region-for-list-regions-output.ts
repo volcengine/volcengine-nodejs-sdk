@@ -37,12 +37,6 @@ export interface RegionForListRegionsOutput {
      * @memberof RegionForListRegionsOutput
      */
     ServicePlans?: Array<RegionForListRegionsOutputServicePlansEnum>;
-
-    /**
-     * @type {Array<string>}
-     * @memberof RegionForListRegionsOutput
-     */
-    ZoneId?: Array<string>;
 }
 
 /**

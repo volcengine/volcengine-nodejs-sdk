@@ -19,4 +19,10 @@
  * @interface ResumeSandboxResponse
  */
 export interface ResumeSandboxResponse {
+
+    /**
+     * @type {string}
+     * @memberof ResumeSandboxResponse
+     */
+    Status?: string;
 }

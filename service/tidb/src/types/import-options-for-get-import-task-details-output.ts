@@ -31,13 +31,13 @@ export interface ImportOptionsForGetImportTaskDetailsOutput {
      * @type {string}
      * @memberof ImportOptionsForGetImportTaskDetailsOutput
      */
-    DisplayName?: string;
+    FileType?: ImportOptionsForGetImportTaskDetailsOutputFileTypeEnum;
 
     /**
      * @type {string}
      * @memberof ImportOptionsForGetImportTaskDetailsOutput
      */
-    FileType?: ImportOptionsForGetImportTaskDetailsOutputFileTypeEnum;
+    ImportTaskName?: string;
 
     /**
      * @type {boolean}

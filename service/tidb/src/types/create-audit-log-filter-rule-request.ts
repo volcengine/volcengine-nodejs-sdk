@@ -25,12 +25,6 @@ export interface CreateAuditLogFilterRuleRequest {
      * @type {string}
      * @memberof CreateAuditLogFilterRuleRequest
      */
-    ClusterId: string;
-
-    /**
-     * @type {string}
-     * @memberof CreateAuditLogFilterRuleRequest
-     */
     FilterRuleName: string;
 
     /**
@@ -38,6 +32,12 @@ export interface CreateAuditLogFilterRuleRequest {
      * @memberof CreateAuditLogFilterRuleRequest
      */
     Filters?: Array<FilterForCreateAuditLogFilterRuleInput>;
+
+    /**
+     * @type {string}
+     * @memberof CreateAuditLogFilterRuleRequest
+     */
+    InstanceId: string;
 
     /**
      * @type {string}

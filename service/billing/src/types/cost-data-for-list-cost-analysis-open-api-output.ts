@@ -13,6 +13,7 @@
  */
 
 import { CostForListCostAnalysisOpenApiOutput } from './cost-for-list-cost-analysis-open-api-output';
+import { DimensionForListCostAnalysisOpenApiOutput } from './dimension-for-list-cost-analysis-open-api-output';
  /**
  * 
  *
@@ -38,4 +39,10 @@ export interface CostDataForListCostAnalysisOpenApiOutput {
      * @memberof CostDataForListCostAnalysisOpenApiOutput
      */
     Costs?: Array<CostForListCostAnalysisOpenApiOutput>;
+
+    /**
+     * @type {Array<DimensionForListCostAnalysisOpenApiOutput>}
+     * @memberof CostDataForListCostAnalysisOpenApiOutput
+     */
+    Dimensions?: Array<DimensionForListCostAnalysisOpenApiOutput>;
 }

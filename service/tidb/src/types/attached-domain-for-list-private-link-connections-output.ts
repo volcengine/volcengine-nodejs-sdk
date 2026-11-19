@@ -31,12 +31,6 @@ export interface AttachedDomainForListPrivateLinkConnectionsOutput {
      * @type {string}
      * @memberof AttachedDomainForListPrivateLinkConnectionsOutput
      */
-    ClusterId?: string;
-
-    /**
-     * @type {string}
-     * @memberof AttachedDomainForListPrivateLinkConnectionsOutput
-     */
     CreateTime?: string;
 
     /**
@@ -50,6 +44,12 @@ export interface AttachedDomainForListPrivateLinkConnectionsOutput {
      * @memberof AttachedDomainForListPrivateLinkConnectionsOutput
      */
     Domains?: Array<DomainForListPrivateLinkConnectionsOutput>;
+
+    /**
+     * @type {string}
+     * @memberof AttachedDomainForListPrivateLinkConnectionsOutput
+     */
+    InstanceId?: string;
 
     /**
      * @type {string}

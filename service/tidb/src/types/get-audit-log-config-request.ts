@@ -24,7 +24,7 @@ export interface GetAuditLogConfigRequest {
      * @type {string}
      * @memberof GetAuditLogConfigRequest
      */
-    ClusterId: string;
+    InstanceId: string;
 
     /**
      * @type {string}

@@ -24,7 +24,7 @@ export interface GetBackupRetentionRequest {
      * @type {string}
      * @memberof GetBackupRetentionRequest
      */
-    ClusterId: string;
+    InstanceId: string;
 
     /**
      * @type {string}

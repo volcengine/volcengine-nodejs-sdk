@@ -30,7 +30,7 @@ export interface GetChangefeedRequest {
      * @type {string}
      * @memberof GetChangefeedRequest
      */
-    ClusterId: string;
+    InstanceId: string;
 
     /**
      * @type {string}

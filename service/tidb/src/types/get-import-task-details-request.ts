@@ -24,13 +24,13 @@ export interface GetImportTaskDetailsRequest {
      * @type {string}
      * @memberof GetImportTaskDetailsRequest
      */
-    ClusterId: string;
+    ImportId: string;
 
     /**
      * @type {string}
      * @memberof GetImportTaskDetailsRequest
      */
-    Id: string;
+    InstanceId: string;
 
     /**
      * @type {string}

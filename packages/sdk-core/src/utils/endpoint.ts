@@ -5,6 +5,7 @@ import * as fs from "fs";
 import * as path from "path";
 import * as os from "os";
 import { loadEnv } from "./env";
+import { validateServiceAndRegion } from "./endpoint-validation";
 
 interface ServiceEndpointInfo {
   Service: string;
@@ -165,6 +166,7 @@ const defaultEndpoint: Record<string, ServiceEndpointInfo> = {
   pca: { Service: "pca", IsGlobal: true },
   efs: { Service: "efs", IsGlobal: false },
   inframanager: { Service: "inframanager", IsGlobal: false },
+  mse: { Service: "mse", IsGlobal: false },
 };
 
 const bootstrapRegion: Record<string, unknown> = {
@@ -226,6 +228,9 @@ export function getDefaultEndpointByServiceInfo(
   customBootstrapRegion?: Record<string, unknown>,
   useDualStack?: boolean
 ): string | null {
+  // service/region 会被拼进主机名，在所有分支之前拒绝非法值，不回退到默认 endpoint。
+  validateServiceAndRegion(service, regionCode);
+
   let resultEndpoint = endpoint;
 
   // 非引导区域，返回默认 endpoint

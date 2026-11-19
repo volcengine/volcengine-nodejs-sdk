@@ -79,7 +79,19 @@ export interface ListAmortizedCostBillDailyRequest {
      * @type {number}
      * @memberof ListAmortizedCostBillDailyRequest
      */
+    MaxResults?: number;
+
+    /**
+     * @type {number}
+     * @memberof ListAmortizedCostBillDailyRequest
+     */
     NeedRecordNum?: number;
+
+    /**
+     * @type {string}
+     * @memberof ListAmortizedCostBillDailyRequest
+     */
+    NextToken?: string;
 
     /**
      * @type {number}

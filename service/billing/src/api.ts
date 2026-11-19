@@ -38,6 +38,8 @@ import { GetFilterInfoForCostAnalysisRequest } from './types/index';
 import { GetFilterInfoForCostAnalysisResponse } from './types/index';
 import { GetOrderRequest } from './types/index';
 import { GetOrderResponse } from './types/index';
+import { GetPaymentQualificationRequest } from './types/index';
+import { GetPaymentQualificationResponse } from './types/index';
 import { HandleInvitationRequest } from './types/index';
 import { HandleInvitationResponse } from './types/index';
 import { ListAmortizedCostBillDailyRequest } from './types/index';
@@ -88,6 +90,8 @@ import { ListCouponUsageRecordsRequest } from './types/index';
 import { ListCouponUsageRecordsResponse } from './types/index';
 import { ListCouponsRequest } from './types/index';
 import { ListCouponsResponse } from './types/index';
+import { ListElementRequest } from './types/index';
+import { ListElementResponse } from './types/index';
 import { ListFinancialRelationRequest } from './types/index';
 import { ListFinancialRelationResponse } from './types/index';
 import { ListInvitationRequest } from './types/index';
@@ -98,6 +102,10 @@ import { ListOrdersRequest } from './types/index';
 import { ListOrdersResponse } from './types/index';
 import { ListPackageUsageDetailsRequest } from './types/index';
 import { ListPackageUsageDetailsResponse } from './types/index';
+import { ListProductRequest } from './types/index';
+import { ListProductResponse } from './types/index';
+import { ListProductStructureRequest } from './types/index';
+import { ListProductStructureResponse } from './types/index';
 import { ListRecipientInformationRequest } from './types/index';
 import { ListRecipientInformationResponse } from './types/index';
 import { ListResourcePackagesRequest } from './types/index';
@@ -150,6 +158,7 @@ export type DeleteFinancialRelationCommandOutput = CommandOutput<DeleteFinancial
 export type GetDropShippingOrderCommandOutput = CommandOutput<GetDropShippingOrderResponse>;
 export type GetFilterInfoForCostAnalysisCommandOutput = CommandOutput<GetFilterInfoForCostAnalysisResponse>;
 export type GetOrderCommandOutput = CommandOutput<GetOrderResponse>;
+export type GetPaymentQualificationCommandOutput = CommandOutput<GetPaymentQualificationResponse>;
 export type HandleInvitationCommandOutput = CommandOutput<HandleInvitationResponse>;
 export type ListAmortizedCostBillDailyCommandOutput = CommandOutput<ListAmortizedCostBillDailyResponse>;
 export type ListAmortizedCostBillDetailCommandOutput = CommandOutput<ListAmortizedCostBillDetailResponse>;
@@ -175,11 +184,14 @@ export type ListBudgetFilterZoneCodeCommandOutput = CommandOutput<ListBudgetFilt
 export type ListCostAnalysisOpenApiCommandOutput = CommandOutput<ListCostAnalysisOpenApiResponse>;
 export type ListCouponUsageRecordsCommandOutput = CommandOutput<ListCouponUsageRecordsResponse>;
 export type ListCouponsCommandOutput = CommandOutput<ListCouponsResponse>;
+export type ListElementCommandOutput = CommandOutput<ListElementResponse>;
 export type ListFinancialRelationCommandOutput = CommandOutput<ListFinancialRelationResponse>;
 export type ListInvitationCommandOutput = CommandOutput<ListInvitationResponse>;
 export type ListOrderProductDetailsCommandOutput = CommandOutput<ListOrderProductDetailsResponse>;
 export type ListOrdersCommandOutput = CommandOutput<ListOrdersResponse>;
 export type ListPackageUsageDetailsCommandOutput = CommandOutput<ListPackageUsageDetailsResponse>;
+export type ListProductCommandOutput = CommandOutput<ListProductResponse>;
+export type ListProductStructureCommandOutput = CommandOutput<ListProductStructureResponse>;
 export type ListRecipientInformationCommandOutput = CommandOutput<ListRecipientInformationResponse>;
 export type ListResourcePackagesCommandOutput = CommandOutput<ListResourcePackagesResponse>;
 export type ListSplitBillDetailCommandOutput = CommandOutput<ListSplitBillDetailResponse>;
@@ -390,6 +402,21 @@ export class GetOrderCommand extends Command<
   constructor(input: GetOrderRequest) {
     super(input);
     this.requestConfig = buildRequestConfigFromMetaPath(GetOrderCommand.metaPath);
+  }
+}
+/**
+ * Command to GetPaymentQualification
+ */
+export class GetPaymentQualificationCommand extends Command<
+  GetPaymentQualificationRequest,
+  GetPaymentQualificationCommandOutput,
+  'GetPaymentQualificationCommand'
+> {
+  static readonly metaPath = '/GetPaymentQualification/2022-01-01/billing/get/text_plain/';
+
+  constructor(input: GetPaymentQualificationRequest) {
+    super(input);
+    this.requestConfig = buildRequestConfigFromMetaPath(GetPaymentQualificationCommand.metaPath);
   }
 }
 /**
@@ -768,6 +795,21 @@ export class ListCouponsCommand extends Command<
   }
 }
 /**
+ * Command to ListElement
+ */
+export class ListElementCommand extends Command<
+  ListElementRequest,
+  ListElementCommandOutput,
+  'ListElementCommand'
+> {
+  static readonly metaPath = '/ListElement/2022-01-01/billing/post/application_json/';
+
+  constructor(input: ListElementRequest) {
+    super(input);
+    this.requestConfig = buildRequestConfigFromMetaPath(ListElementCommand.metaPath);
+  }
+}
+/**
  * Command to ListFinancialRelation
  */
 export class ListFinancialRelationCommand extends Command<
@@ -840,6 +882,36 @@ export class ListPackageUsageDetailsCommand extends Command<
   constructor(input: ListPackageUsageDetailsRequest) {
     super(input);
     this.requestConfig = buildRequestConfigFromMetaPath(ListPackageUsageDetailsCommand.metaPath);
+  }
+}
+/**
+ * Command to ListProduct
+ */
+export class ListProductCommand extends Command<
+  ListProductRequest,
+  ListProductCommandOutput,
+  'ListProductCommand'
+> {
+  static readonly metaPath = '/ListProduct/2022-01-01/billing/post/application_json/';
+
+  constructor(input: ListProductRequest) {
+    super(input);
+    this.requestConfig = buildRequestConfigFromMetaPath(ListProductCommand.metaPath);
+  }
+}
+/**
+ * Command to ListProductStructure
+ */
+export class ListProductStructureCommand extends Command<
+  ListProductStructureRequest,
+  ListProductStructureCommandOutput,
+  'ListProductStructureCommand'
+> {
+  static readonly metaPath = '/ListProductStructure/2022-01-01/billing/post/application_json/';
+
+  constructor(input: ListProductStructureRequest) {
+    super(input);
+    this.requestConfig = buildRequestConfigFromMetaPath(ListProductStructureCommand.metaPath);
   }
 }
 /**
@@ -1127,6 +1199,7 @@ export default {
   GetDropShippingOrderCommand,
   GetFilterInfoForCostAnalysisCommand,
   GetOrderCommand,
+  GetPaymentQualificationCommand,
   HandleInvitationCommand,
   ListAmortizedCostBillDailyCommand,
   ListAmortizedCostBillDetailCommand,
@@ -1152,11 +1225,14 @@ export default {
   ListCostAnalysisOpenApiCommand,
   ListCouponUsageRecordsCommand,
   ListCouponsCommand,
+  ListElementCommand,
   ListFinancialRelationCommand,
   ListInvitationCommand,
   ListOrderProductDetailsCommand,
   ListOrdersCommand,
   ListPackageUsageDetailsCommand,
+  ListProductCommand,
+  ListProductStructureCommand,
   ListRecipientInformationCommand,
   ListResourcePackagesCommand,
   ListSplitBillDetailCommand,

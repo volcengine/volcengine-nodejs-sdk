@@ -1,0 +1,14 @@
+{
+  "actions": [
+    "SubmitVodUrlBlockTask",
+    "SubmitVodUrlUnblockTask",
+    "DescribeVodContentQuota",
+    "DescribeVodContentTasks",
+    "GetContentBlockTasks",
+    "SubmitVodPreloadTask",
+    "SubmitVodRefreshTask"
+  ],
+  "description": "VOD: 新增 SubmitVodUrlBlockTask, SubmitVodUrlUnblockTask, DescribeVodContentQuota, DescribeVodContentTasks, GetContentBlockTasks, SubmitVodPreloadTask, SubmitVodRefreshTask",
+  "modules": "service/vod",
+  "type": "feature"
+}

@@ -26,12 +26,6 @@ export interface ExportForListExportTasksOutput {
      * @type {string}
      * @memberof ExportForListExportTasksOutput
      */
-    ClusterId?: string;
-
-    /**
-     * @type {string}
-     * @memberof ExportForListExportTasksOutput
-     */
     CompleteTime?: string;
 
     /**
@@ -63,6 +57,12 @@ export interface ExportForListExportTasksOutput {
      * @memberof ExportForListExportTasksOutput
      */
     ExportTaskName?: string;
+
+    /**
+     * @type {string}
+     * @memberof ExportForListExportTasksOutput
+     */
+    InstanceId?: string;
 
     /**
      * @type {string}
