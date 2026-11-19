@@ -44,12 +44,6 @@ export interface AutoEvictRuleForUpdateDataFlowPolicyInput {
      * @memberof AutoEvictRuleForUpdateDataFlowPolicyInput
      */
     LogicOperator?: AutoEvictRuleForUpdateDataFlowPolicyInputLogicOperatorEnum;
-
-    /**
-     * @type {string}
-     * @memberof AutoEvictRuleForUpdateDataFlowPolicyInput
-     */
-    Status?: AutoEvictRuleForUpdateDataFlowPolicyInputStatusEnum;
 }
 
 /**
@@ -66,15 +60,5 @@ export enum AutoEvictRuleForUpdateDataFlowPolicyInputDataTypeEnum {
 export enum AutoEvictRuleForUpdateDataFlowPolicyInputLogicOperatorEnum {
     And = 'And',
     Or = 'Or'
-}
-/**
- * @export
- * @enum {string}
- */
-export enum AutoEvictRuleForUpdateDataFlowPolicyInputStatusEnum {
-    Stopped = 'Stopped',
-    Starting = 'Starting',
-    Running = 'Running',
-    Stopping = 'Stopping'
 }
 

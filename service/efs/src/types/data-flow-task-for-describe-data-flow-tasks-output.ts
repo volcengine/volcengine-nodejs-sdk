@@ -16,8 +16,6 @@ import { BucketForDescribeDataFlowTasksOutput } from './bucket-for-describe-data
 import { DeleteRuleForDescribeDataFlowTasksOutput } from './delete-rule-for-describe-data-flow-tasks-output';
 import { EvictRuleForDescribeDataFlowTasksOutput } from './evict-rule-for-describe-data-flow-tasks-output';
 import { ExportRuleForDescribeDataFlowTasksOutput } from './export-rule-for-describe-data-flow-tasks-output';
-import { FileDiffResultForDescribeDataFlowTasksOutput } from './file-diff-result-for-describe-data-flow-tasks-output';
-import { FileDiffRuleForDescribeDataFlowTasksOutput } from './file-diff-rule-for-describe-data-flow-tasks-output';
 import { ImportRuleForDescribeDataFlowTasksOutput } from './import-rule-for-describe-data-flow-tasks-output';
 import { QueueForDescribeDataFlowTasksOutput } from './queue-for-describe-data-flow-tasks-output';
 import { TlsForDescribeDataFlowTasksOutput } from './tls-for-describe-data-flow-tasks-output';
@@ -102,18 +100,6 @@ export interface DataFlowTaskForDescribeDataFlowTasksOutput {
     ExportRule?: ExportRuleForDescribeDataFlowTasksOutput;
 
     /**
-     * @type {FileDiffResultForDescribeDataFlowTasksOutput}
-     * @memberof DataFlowTaskForDescribeDataFlowTasksOutput
-     */
-    FileDiffResult?: FileDiffResultForDescribeDataFlowTasksOutput;
-
-    /**
-     * @type {FileDiffRuleForDescribeDataFlowTasksOutput}
-     * @memberof DataFlowTaskForDescribeDataFlowTasksOutput
-     */
-    FileDiffRule?: FileDiffRuleForDescribeDataFlowTasksOutput;
-
-    /**
      * @type {string}
      * @memberof DataFlowTaskForDescribeDataFlowTasksOutput
      */
@@ -191,8 +177,7 @@ export enum DataFlowTaskForDescribeDataFlowTasksOutputDataFlowTaskTypeEnum {
     Import = 'Import',
     Export = 'Export',
     Evict = 'Evict',
-    Delete = 'Delete',
-    FileDiff = 'FileDiff'
+    Delete = 'Delete'
 }
 /**
  * @export

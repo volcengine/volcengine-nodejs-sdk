@@ -26,8 +26,6 @@ import { CreateDataFlowTaskRequest } from './types/index';
 import { CreateDataFlowTaskResponse } from './types/index';
 import { CreateDirRequest } from './types/index';
 import { CreateDirResponse } from './types/index';
-import { CreateFilePreSignedUrlRequest } from './types/index';
-import { CreateFilePreSignedUrlResponse } from './types/index';
 import { CreateFileSystemRequest } from './types/index';
 import { CreateFileSystemResponse } from './types/index';
 import { CreateMountPointRequest } from './types/index';
@@ -116,7 +114,6 @@ export type CreateAccessPointCommandOutput = CommandOutput<CreateAccessPointResp
 export type CreateDataFlowPolicyCommandOutput = CommandOutput<CreateDataFlowPolicyResponse>;
 export type CreateDataFlowTaskCommandOutput = CommandOutput<CreateDataFlowTaskResponse>;
 export type CreateDirCommandOutput = CommandOutput<CreateDirResponse>;
-export type CreateFilePreSignedUrlCommandOutput = CommandOutput<CreateFilePreSignedUrlResponse>;
 export type CreateFileSystemCommandOutput = CommandOutput<CreateFileSystemResponse>;
 export type CreateMountPointCommandOutput = CommandOutput<CreateMountPointResponse>;
 export type CreatePermissionGroupCommandOutput = CommandOutput<CreatePermissionGroupResponse>;
@@ -258,21 +255,6 @@ export class CreateDirCommand extends Command<
   constructor(input: CreateDirRequest) {
     super(input);
     this.requestConfig = buildRequestConfigFromMetaPath(CreateDirCommand.metaPath);
-  }
-}
-/**
- * Command to CreateFilePreSignedUrl
- */
-export class CreateFilePreSignedUrlCommand extends Command<
-  CreateFilePreSignedUrlRequest,
-  CreateFilePreSignedUrlCommandOutput,
-  'CreateFilePreSignedUrlCommand'
-> {
-  static readonly metaPath = '/CreateFilePreSignedUrl/2025-01-01/efs/post/application_json/';
-
-  constructor(input: CreateFilePreSignedUrlRequest) {
-    super(input);
-    this.requestConfig = buildRequestConfigFromMetaPath(CreateFilePreSignedUrlCommand.metaPath);
   }
 }
 /**
@@ -763,7 +745,7 @@ export class UpdateDataFlowTaskCommand extends Command<
   UpdateDataFlowTaskCommandOutput,
   'UpdateDataFlowTaskCommand'
 > {
-  static readonly metaPath = '/UpdateDataFlowTask/2025-01-01/efs/get/text_plain/';
+  static readonly metaPath = '/UpdateDataFlowTask/2025-01-01/efs/post/application_json/';
 
   constructor(input: UpdateDataFlowTaskRequest) {
     super(input);
@@ -869,7 +851,6 @@ export default {
   CreateDataFlowPolicyCommand,
   CreateDataFlowTaskCommand,
   CreateDirCommand,
-  CreateFilePreSignedUrlCommand,
   CreateFileSystemCommand,
   CreateMountPointCommand,
   CreatePermissionGroupCommand,

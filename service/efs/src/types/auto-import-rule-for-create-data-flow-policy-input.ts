@@ -43,12 +43,6 @@ export interface AutoImportRuleForCreateDataFlowPolicyInput {
      * @memberof AutoImportRuleForCreateDataFlowPolicyInput
      */
     ImmediateImport?: boolean;
-
-    /**
-     * @type {string}
-     * @memberof AutoImportRuleForCreateDataFlowPolicyInput
-     */
-    Status?: AutoImportRuleForCreateDataFlowPolicyInputStatusEnum;
 }
 
 /**
@@ -74,15 +68,5 @@ export enum AutoImportRuleForCreateDataFlowPolicyInputDataTypeEnum {
 export enum AutoImportRuleForCreateDataFlowPolicyInputFileSystemDeletePolicyEnum {
     AllFiles = 'AllFiles',
     CorruptedFiles = 'CorruptedFiles'
-}
-/**
- * @export
- * @enum {string}
- */
-export enum AutoImportRuleForCreateDataFlowPolicyInputStatusEnum {
-    Stopped = 'Stopped',
-    Starting = 'Starting',
-    Running = 'Running',
-    Stopping = 'Stopping'
 }
 

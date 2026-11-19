@@ -19,28 +19,4 @@
  * @interface EntryListFileForDescribeDataFlowTasksOutput
  */
 export interface EntryListFileForDescribeDataFlowTasksOutput {
-
-    /**
-     * @type {string}
-     * @memberof EntryListFileForDescribeDataFlowTasksOutput
-     */
-    DownloadUrl?: string;
-
-    /**
-     * @type {string}
-     * @memberof EntryListFileForDescribeDataFlowTasksOutput
-     */
-    FileBucket?: string;
-
-    /**
-     * @type {string}
-     * @memberof EntryListFileForDescribeDataFlowTasksOutput
-     */
-    FileKey?: string;
-
-    /**
-     * @type {string}
-     * @memberof EntryListFileForDescribeDataFlowTasksOutput
-     */
-    FileName?: string;
 }

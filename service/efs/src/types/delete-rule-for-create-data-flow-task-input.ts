@@ -12,6 +12,7 @@
  * Do not edit the class manually.
  */
 
+import { EntryListFileForCreateDataFlowTaskInput } from './entry-list-file-for-create-data-flow-task-input';
  /**
  * 
  *
@@ -31,6 +32,12 @@ export interface DeleteRuleForCreateDataFlowTaskInput {
      * @memberof DeleteRuleForCreateDataFlowTaskInput
      */
     DataLocation?: DeleteRuleForCreateDataFlowTaskInputDataLocationEnum;
+
+    /**
+     * @type {EntryListFileForCreateDataFlowTaskInput}
+     * @memberof DeleteRuleForCreateDataFlowTaskInput
+     */
+    EntryListFile?: EntryListFileForCreateDataFlowTaskInput;
 
     /**
      * @type {Array<string>}
@@ -67,6 +74,7 @@ export enum DeleteRuleForCreateDataFlowTaskInputBucketDeletePolicyEnum {
  */
 export enum DeleteRuleForCreateDataFlowTaskInputDataLocationEnum {
     FileSystem = 'FileSystem',
-    All = 'All'
+    All = 'All',
+    FileSystemCorruptedFiles = 'FileSystemCorruptedFiles'
 }
 

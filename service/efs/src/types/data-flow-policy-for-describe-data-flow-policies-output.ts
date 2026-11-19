@@ -16,7 +16,6 @@ import { AutoEvictRuleForDescribeDataFlowPoliciesOutput } from './auto-evict-rul
 import { AutoExportRuleForDescribeDataFlowPoliciesOutput } from './auto-export-rule-for-describe-data-flow-policies-output';
 import { AutoImportRuleForDescribeDataFlowPoliciesOutput } from './auto-import-rule-for-describe-data-flow-policies-output';
 import { BucketForDescribeDataFlowPoliciesOutput } from './bucket-for-describe-data-flow-policies-output';
-import { LazyloadRuleForDescribeDataFlowPoliciesOutput } from './lazyload-rule-for-describe-data-flow-policies-output';
 import { TlsForDescribeDataFlowPoliciesOutput } from './tls-for-describe-data-flow-policies-output';
  /**
  * 
@@ -97,12 +96,6 @@ export interface DataFlowPolicyForDescribeDataFlowPoliciesOutput {
      * @memberof DataFlowPolicyForDescribeDataFlowPoliciesOutput
      */
     FileSystemPath?: string;
-
-    /**
-     * @type {LazyloadRuleForDescribeDataFlowPoliciesOutput}
-     * @memberof DataFlowPolicyForDescribeDataFlowPoliciesOutput
-     */
-    LazyloadRule?: LazyloadRuleForDescribeDataFlowPoliciesOutput;
 
     /**
      * @type {number}
