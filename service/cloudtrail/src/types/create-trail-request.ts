@@ -36,7 +36,7 @@ export interface CreateTrailRequest {
      * @type {boolean}
      * @memberof CreateTrailRequest
      */
-    IncludeAllEventSources: boolean;
+    IncludeAllEventSources?: boolean;
 
     /**
      * @type {number}
