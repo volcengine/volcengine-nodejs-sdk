@@ -18,22 +18,32 @@ import { CreateDnatEntryRequest } from './types/index';
 import { CreateDnatEntryResponse } from './types/index';
 import { CreateNatGatewayRequest } from './types/index';
 import { CreateNatGatewayResponse } from './types/index';
+import { CreateNatIpLimitRuleRequest } from './types/index';
+import { CreateNatIpLimitRuleResponse } from './types/index';
 import { CreateNatIpRequest } from './types/index';
 import { CreateNatIpResponse } from './types/index';
+import { CreateSessionLogRequest } from './types/index';
+import { CreateSessionLogResponse } from './types/index';
 import { CreateSnatEntryRequest } from './types/index';
 import { CreateSnatEntryResponse } from './types/index';
 import { DeleteDnatEntryRequest } from './types/index';
 import { DeleteDnatEntryResponse } from './types/index';
 import { DeleteNatGatewayRequest } from './types/index';
 import { DeleteNatGatewayResponse } from './types/index';
+import { DeleteNatIpLimitRuleRequest } from './types/index';
+import { DeleteNatIpLimitRuleResponse } from './types/index';
 import { DeleteNatIpRequest } from './types/index';
 import { DeleteNatIpResponse } from './types/index';
+import { DeleteSessionLogRequest } from './types/index';
+import { DeleteSessionLogResponse } from './types/index';
 import { DeleteSnatEntryRequest } from './types/index';
 import { DeleteSnatEntryResponse } from './types/index';
 import { DescribeDnatEntriesRequest } from './types/index';
 import { DescribeDnatEntriesResponse } from './types/index';
 import { DescribeDnatEntryAttributesRequest } from './types/index';
 import { DescribeDnatEntryAttributesResponse } from './types/index';
+import { DescribeNatGatewayAttributesRequest } from './types/index';
+import { DescribeNatGatewayAttributesResponse } from './types/index';
 import { DescribeNatGatewaysRequest } from './types/index';
 import { DescribeNatGatewaysResponse } from './types/index';
 import { DescribeNatIpAttributesRequest } from './types/index';
@@ -42,10 +52,16 @@ import { DescribeNatIpLimitRulesRequest } from './types/index';
 import { DescribeNatIpLimitRulesResponse } from './types/index';
 import { DescribeNatIpsRequest } from './types/index';
 import { DescribeNatIpsResponse } from './types/index';
+import { DescribeSessionLogsRequest } from './types/index';
+import { DescribeSessionLogsResponse } from './types/index';
 import { DescribeSnatEntriesRequest } from './types/index';
 import { DescribeSnatEntriesResponse } from './types/index';
 import { DescribeSnatEntryAttributesRequest } from './types/index';
 import { DescribeSnatEntryAttributesResponse } from './types/index';
+import { DisableSessionLogRequest } from './types/index';
+import { DisableSessionLogResponse } from './types/index';
+import { EnableSessionLogRequest } from './types/index';
+import { EnableSessionLogResponse } from './types/index';
 import { ListNatGatewayAvailableZonesRequest } from './types/index';
 import { ListNatGatewayAvailableZonesResponse } from './types/index';
 import { ListTagsForResourcesRequest } from './types/index';
@@ -56,6 +72,10 @@ import { ModifyNatGatewayAttributesRequest } from './types/index';
 import { ModifyNatGatewayAttributesResponse } from './types/index';
 import { ModifyNatIpAttributesRequest } from './types/index';
 import { ModifyNatIpAttributesResponse } from './types/index';
+import { ModifyNatIpLimitRuleAttributesRequest } from './types/index';
+import { ModifyNatIpLimitRuleAttributesResponse } from './types/index';
+import { ModifySessionLogRequest } from './types/index';
+import { ModifySessionLogResponse } from './types/index';
 import { ModifySnatEntryAttributesRequest } from './types/index';
 import { ModifySnatEntryAttributesResponse } from './types/index';
 import { TagResourcesRequest } from './types/index';
@@ -69,28 +89,37 @@ import { UntagResourcesResponse } from './types/index';
 export type CreateDnatEntryCommandOutput = CommandOutput<CreateDnatEntryResponse>;
 export type CreateNatGatewayCommandOutput = CommandOutput<CreateNatGatewayResponse>;
 export type CreateNatIpCommandOutput = CommandOutput<CreateNatIpResponse>;
+export type CreateNatIpLimitRuleCommandOutput = CommandOutput<CreateNatIpLimitRuleResponse>;
+export type CreateSessionLogCommandOutput = CommandOutput<CreateSessionLogResponse>;
 export type CreateSnatEntryCommandOutput = CommandOutput<CreateSnatEntryResponse>;
 export type DeleteDnatEntryCommandOutput = CommandOutput<DeleteDnatEntryResponse>;
 export type DeleteNatGatewayCommandOutput = CommandOutput<DeleteNatGatewayResponse>;
 export type DeleteNatIpCommandOutput = CommandOutput<DeleteNatIpResponse>;
+export type DeleteNatIpLimitRuleCommandOutput = CommandOutput<DeleteNatIpLimitRuleResponse>;
+export type DeleteSessionLogCommandOutput = CommandOutput<DeleteSessionLogResponse>;
 export type DeleteSnatEntryCommandOutput = CommandOutput<DeleteSnatEntryResponse>;
 export type DescribeDnatEntriesCommandOutput = CommandOutput<DescribeDnatEntriesResponse>;
 export type DescribeDnatEntryAttributesCommandOutput = CommandOutput<DescribeDnatEntryAttributesResponse>;
+export type DescribeNatGatewayAttributesCommandOutput = CommandOutput<DescribeNatGatewayAttributesResponse>;
 export type DescribeNatGatewaysCommandOutput = CommandOutput<DescribeNatGatewaysResponse>;
 export type DescribeNatIpAttributesCommandOutput = CommandOutput<DescribeNatIpAttributesResponse>;
 export type DescribeNatIpLimitRulesCommandOutput = CommandOutput<DescribeNatIpLimitRulesResponse>;
 export type DescribeNatIpsCommandOutput = CommandOutput<DescribeNatIpsResponse>;
+export type DescribeSessionLogsCommandOutput = CommandOutput<DescribeSessionLogsResponse>;
 export type DescribeSnatEntriesCommandOutput = CommandOutput<DescribeSnatEntriesResponse>;
 export type DescribeSnatEntryAttributesCommandOutput = CommandOutput<DescribeSnatEntryAttributesResponse>;
+export type DisableSessionLogCommandOutput = CommandOutput<DisableSessionLogResponse>;
+export type EnableSessionLogCommandOutput = CommandOutput<EnableSessionLogResponse>;
 export type ListNatGatewayAvailableZonesCommandOutput = CommandOutput<ListNatGatewayAvailableZonesResponse>;
 export type ListTagsForResourcesCommandOutput = CommandOutput<ListTagsForResourcesResponse>;
 export type ModifyDnatEntryAttributesCommandOutput = CommandOutput<ModifyDnatEntryAttributesResponse>;
 export type ModifyNatGatewayAttributesCommandOutput = CommandOutput<ModifyNatGatewayAttributesResponse>;
 export type ModifyNatIpAttributesCommandOutput = CommandOutput<ModifyNatIpAttributesResponse>;
+export type ModifyNatIpLimitRuleAttributesCommandOutput = CommandOutput<ModifyNatIpLimitRuleAttributesResponse>;
+export type ModifySessionLogCommandOutput = CommandOutput<ModifySessionLogResponse>;
 export type ModifySnatEntryAttributesCommandOutput = CommandOutput<ModifySnatEntryAttributesResponse>;
 export type TagResourcesCommandOutput = CommandOutput<TagResourcesResponse>;
 export type UntagResourcesCommandOutput = CommandOutput<UntagResourcesResponse>;
-
 
 /**
  * NATGATEWAYClient Service Client
@@ -148,6 +177,36 @@ export class CreateNatIpCommand extends Command<
   constructor(input: CreateNatIpRequest) {
     super(input);
     this.requestConfig = buildRequestConfigFromMetaPath(CreateNatIpCommand.metaPath);
+  }
+}
+/**
+ * Command to CreateNatIpLimitRule
+ */
+export class CreateNatIpLimitRuleCommand extends Command<
+  CreateNatIpLimitRuleRequest,
+  CreateNatIpLimitRuleCommandOutput,
+  'CreateNatIpLimitRuleCommand'
+> {
+  static readonly metaPath = '/CreateNatIpLimitRule/2020-04-01/natgateway/get/text_plain/';
+
+  constructor(input: CreateNatIpLimitRuleRequest) {
+    super(input);
+    this.requestConfig = buildRequestConfigFromMetaPath(CreateNatIpLimitRuleCommand.metaPath);
+  }
+}
+/**
+ * Command to CreateSessionLog
+ */
+export class CreateSessionLogCommand extends Command<
+  CreateSessionLogRequest,
+  CreateSessionLogCommandOutput,
+  'CreateSessionLogCommand'
+> {
+  static readonly metaPath = '/CreateSessionLog/2020-04-01/natgateway/get/text_plain/';
+
+  constructor(input: CreateSessionLogRequest) {
+    super(input);
+    this.requestConfig = buildRequestConfigFromMetaPath(CreateSessionLogCommand.metaPath);
   }
 }
 /**
@@ -211,6 +270,36 @@ export class DeleteNatIpCommand extends Command<
   }
 }
 /**
+ * Command to DeleteNatIpLimitRule
+ */
+export class DeleteNatIpLimitRuleCommand extends Command<
+  DeleteNatIpLimitRuleRequest,
+  DeleteNatIpLimitRuleCommandOutput,
+  'DeleteNatIpLimitRuleCommand'
+> {
+  static readonly metaPath = '/DeleteNatIpLimitRule/2020-04-01/natgateway/get/text_plain/';
+
+  constructor(input: DeleteNatIpLimitRuleRequest) {
+    super(input);
+    this.requestConfig = buildRequestConfigFromMetaPath(DeleteNatIpLimitRuleCommand.metaPath);
+  }
+}
+/**
+ * Command to DeleteSessionLog
+ */
+export class DeleteSessionLogCommand extends Command<
+  DeleteSessionLogRequest,
+  DeleteSessionLogCommandOutput,
+  'DeleteSessionLogCommand'
+> {
+  static readonly metaPath = '/DeleteSessionLog/2020-04-01/natgateway/get/text_plain/';
+
+  constructor(input: DeleteSessionLogRequest) {
+    super(input);
+    this.requestConfig = buildRequestConfigFromMetaPath(DeleteSessionLogCommand.metaPath);
+  }
+}
+/**
  * Command to DeleteSnatEntry
  */
 export class DeleteSnatEntryCommand extends Command<
@@ -253,6 +342,21 @@ export class DescribeDnatEntryAttributesCommand extends Command<
   constructor(input: DescribeDnatEntryAttributesRequest) {
     super(input);
     this.requestConfig = buildRequestConfigFromMetaPath(DescribeDnatEntryAttributesCommand.metaPath);
+  }
+}
+/**
+ * Command to DescribeNatGatewayAttributes
+ */
+export class DescribeNatGatewayAttributesCommand extends Command<
+  DescribeNatGatewayAttributesRequest,
+  DescribeNatGatewayAttributesCommandOutput,
+  'DescribeNatGatewayAttributesCommand'
+> {
+  static readonly metaPath = '/DescribeNatGatewayAttributes/2020-04-01/natgateway/get/text_plain/';
+
+  constructor(input: DescribeNatGatewayAttributesRequest) {
+    super(input);
+    this.requestConfig = buildRequestConfigFromMetaPath(DescribeNatGatewayAttributesCommand.metaPath);
   }
 }
 /**
@@ -316,6 +420,21 @@ export class DescribeNatIpsCommand extends Command<
   }
 }
 /**
+ * Command to DescribeSessionLogs
+ */
+export class DescribeSessionLogsCommand extends Command<
+  DescribeSessionLogsRequest,
+  DescribeSessionLogsCommandOutput,
+  'DescribeSessionLogsCommand'
+> {
+  static readonly metaPath = '/DescribeSessionLogs/2020-04-01/natgateway/get/text_plain/';
+
+  constructor(input: DescribeSessionLogsRequest) {
+    super(input);
+    this.requestConfig = buildRequestConfigFromMetaPath(DescribeSessionLogsCommand.metaPath);
+  }
+}
+/**
  * Command to DescribeSnatEntries
  */
 export class DescribeSnatEntriesCommand extends Command<
@@ -343,6 +462,36 @@ export class DescribeSnatEntryAttributesCommand extends Command<
   constructor(input: DescribeSnatEntryAttributesRequest) {
     super(input);
     this.requestConfig = buildRequestConfigFromMetaPath(DescribeSnatEntryAttributesCommand.metaPath);
+  }
+}
+/**
+ * Command to DisableSessionLog
+ */
+export class DisableSessionLogCommand extends Command<
+  DisableSessionLogRequest,
+  DisableSessionLogCommandOutput,
+  'DisableSessionLogCommand'
+> {
+  static readonly metaPath = '/DisableSessionLog/2020-04-01/natgateway/get/text_plain/';
+
+  constructor(input: DisableSessionLogRequest) {
+    super(input);
+    this.requestConfig = buildRequestConfigFromMetaPath(DisableSessionLogCommand.metaPath);
+  }
+}
+/**
+ * Command to EnableSessionLog
+ */
+export class EnableSessionLogCommand extends Command<
+  EnableSessionLogRequest,
+  EnableSessionLogCommandOutput,
+  'EnableSessionLogCommand'
+> {
+  static readonly metaPath = '/EnableSessionLog/2020-04-01/natgateway/get/text_plain/';
+
+  constructor(input: EnableSessionLogRequest) {
+    super(input);
+    this.requestConfig = buildRequestConfigFromMetaPath(EnableSessionLogCommand.metaPath);
   }
 }
 /**
@@ -421,6 +570,36 @@ export class ModifyNatIpAttributesCommand extends Command<
   }
 }
 /**
+ * Command to ModifyNatIpLimitRuleAttributes
+ */
+export class ModifyNatIpLimitRuleAttributesCommand extends Command<
+  ModifyNatIpLimitRuleAttributesRequest,
+  ModifyNatIpLimitRuleAttributesCommandOutput,
+  'ModifyNatIpLimitRuleAttributesCommand'
+> {
+  static readonly metaPath = '/ModifyNatIpLimitRuleAttributes/2020-04-01/natgateway/get/text_plain/';
+
+  constructor(input: ModifyNatIpLimitRuleAttributesRequest) {
+    super(input);
+    this.requestConfig = buildRequestConfigFromMetaPath(ModifyNatIpLimitRuleAttributesCommand.metaPath);
+  }
+}
+/**
+ * Command to ModifySessionLog
+ */
+export class ModifySessionLogCommand extends Command<
+  ModifySessionLogRequest,
+  ModifySessionLogCommandOutput,
+  'ModifySessionLogCommand'
+> {
+  static readonly metaPath = '/ModifySessionLog/2020-04-01/natgateway/get/text_plain/';
+
+  constructor(input: ModifySessionLogRequest) {
+    super(input);
+    this.requestConfig = buildRequestConfigFromMetaPath(ModifySessionLogCommand.metaPath);
+  }
+}
+/**
  * Command to ModifySnatEntryAttributes
  */
 export class ModifySnatEntryAttributesCommand extends Command<
@@ -471,24 +650,34 @@ export default {
   CreateDnatEntryCommand,
   CreateNatGatewayCommand,
   CreateNatIpCommand,
+  CreateNatIpLimitRuleCommand,
+  CreateSessionLogCommand,
   CreateSnatEntryCommand,
   DeleteDnatEntryCommand,
   DeleteNatGatewayCommand,
   DeleteNatIpCommand,
+  DeleteNatIpLimitRuleCommand,
+  DeleteSessionLogCommand,
   DeleteSnatEntryCommand,
   DescribeDnatEntriesCommand,
   DescribeDnatEntryAttributesCommand,
+  DescribeNatGatewayAttributesCommand,
   DescribeNatGatewaysCommand,
   DescribeNatIpAttributesCommand,
   DescribeNatIpLimitRulesCommand,
   DescribeNatIpsCommand,
+  DescribeSessionLogsCommand,
   DescribeSnatEntriesCommand,
   DescribeSnatEntryAttributesCommand,
+  DisableSessionLogCommand,
+  EnableSessionLogCommand,
   ListNatGatewayAvailableZonesCommand,
   ListTagsForResourcesCommand,
   ModifyDnatEntryAttributesCommand,
   ModifyNatGatewayAttributesCommand,
   ModifyNatIpAttributesCommand,
+  ModifyNatIpLimitRuleAttributesCommand,
+  ModifySessionLogCommand,
   ModifySnatEntryAttributesCommand,
   TagResourcesCommand,
   UntagResourcesCommand,

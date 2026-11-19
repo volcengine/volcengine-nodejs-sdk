@@ -66,17 +66,5 @@ export interface NatIpForDescribeNatIpsOutput {
      * @type {string}
      * @memberof NatIpForDescribeNatIpsOutput
      */
-    UsingStatus?: NatIpForDescribeNatIpsOutputUsingStatusEnum;
+    UsingStatus?: string;
 }
-
-/**
- * @export
- * @enum {string}
- */
-export enum NatIpForDescribeNatIpsOutputUsingStatusEnum {
-    Idle = 'Idle',
-    UsedBySnat = 'UsedBySnat',
-    UsedByDnat = 'UsedByDnat',
-    UsedByNat = 'UsedByNat'
-}
-
