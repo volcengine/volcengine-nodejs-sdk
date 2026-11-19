@@ -61,4 +61,10 @@ export interface UpdateVoicePrintRequest {
      * @memberof UpdateVoicePrintRequest
      */
     VoicePrintId: string;
+
+    /**
+     * @type {string}
+     * @memberof UpdateVoicePrintRequest
+     */
+    audioBase64?: string;
 }
