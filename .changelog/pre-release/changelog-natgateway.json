@@ -1,20 +1,13 @@
 {
   "actions": [
-    "ModifySessionLog",
-    "DeleteSessionLog",
-    "DescribeNatIpLimitRules",
-    "DescribeNatIps",
-    "DescribeNatGatewayAttributes",
-    "DescribeNatGateways",
-    "ModifyNatIpLimitRuleAttributes",
-    "CreateNatGateway",
-    "EnableSessionLog",
-    "CreateSessionLog",
-    "DescribeSessionLogs",
-    "DisableSessionLog",
-    "CreateNatIpLimitRule"
+    "ModifyNatProxyRuleAttributes",
+    "BatchDeleteNatProxyRules",
+    "CreateNatProxyRule",
+    "DescribeNatProxyRules",
+    "DisableNatProxy",
+    "EnableNatProxy"
   ],
-  "description": "NATGATEWAY: 新增 EnableSessionLog, ModifySessionLog, CreateSessionLog, DeleteSessionLog, DescribeSessionLogs, DisableSessionLog；修改 DescribeNatGatewayAttributes, DescribeNatGateways, DescribeNatIpLimitRules, DescribeNatIps, ModifyNatIpLimitRuleAttributes, CreateNatGateway, CreateNatIpLimitRule",
+  "description": "NATGATEWAY: 新增 ModifyNatProxyRuleAttributes, BatchDeleteNatProxyRules, CreateNatProxyRule, DescribeNatProxyRules, DisableNatProxy, EnableNatProxy",
   "modules": "service/natgateway",
   "type": "feature"
 }
