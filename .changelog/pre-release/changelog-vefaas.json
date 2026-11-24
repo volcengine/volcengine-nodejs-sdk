@@ -1,8 +1,9 @@
 {
   "actions": [
-    "ResumeSandbox"
+    "GetFunction",
+    "GetRevision"
   ],
-  "description": "VEFAAS: 修改 ResumeSandbox",
+  "description": "VEFAAS: 修改 GetFunction, GetRevision",
   "modules": "service/vefaas",
   "type": "feature"
 }

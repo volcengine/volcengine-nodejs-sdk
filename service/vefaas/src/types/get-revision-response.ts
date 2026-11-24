@@ -77,6 +77,12 @@ export interface GetRevisionResponse {
     ExclusiveMode?: boolean;
 
     /**
+     * @type {string}
+     * @memberof GetRevisionResponse
+     */
+    FunctionType?: string;
+
+    /**
      * @type {HealthCheckConfigForGetRevisionOutput}
      * @memberof GetRevisionResponse
      */

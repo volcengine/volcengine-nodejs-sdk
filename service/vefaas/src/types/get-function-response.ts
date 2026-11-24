@@ -103,6 +103,12 @@ export interface GetFunctionResponse {
      * @type {string}
      * @memberof GetFunctionResponse
      */
+    FunctionType?: string;
+
+    /**
+     * @type {string}
+     * @memberof GetFunctionResponse
+     */
     Id?: string;
 
     /**
