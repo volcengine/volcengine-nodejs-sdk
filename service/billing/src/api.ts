@@ -50,6 +50,8 @@ import { ListAmortizedCostBillMonthlyRequest } from './types/index';
 import { ListAmortizedCostBillMonthlyResponse } from './types/index';
 import { ListAvailableInstancesRequest } from './types/index';
 import { ListAvailableInstancesResponse } from './types/index';
+import { ListBcFocusBillRequest } from './types/index';
+import { ListBcFocusBillResponse } from './types/index';
 import { ListBillDetailRequest } from './types/index';
 import { ListBillDetailResponse } from './types/index';
 import { ListBillOverviewByCategoryRequest } from './types/index';
@@ -164,6 +166,7 @@ export type ListAmortizedCostBillDailyCommandOutput = CommandOutput<ListAmortize
 export type ListAmortizedCostBillDetailCommandOutput = CommandOutput<ListAmortizedCostBillDetailResponse>;
 export type ListAmortizedCostBillMonthlyCommandOutput = CommandOutput<ListAmortizedCostBillMonthlyResponse>;
 export type ListAvailableInstancesCommandOutput = CommandOutput<ListAvailableInstancesResponse>;
+export type ListBcFocusBillCommandOutput = CommandOutput<ListBcFocusBillResponse>;
 export type ListBillCommandOutput = CommandOutput<ListBillResponse>;
 export type ListBillDetailCommandOutput = CommandOutput<ListBillDetailResponse>;
 export type ListBillOverviewByCategoryCommandOutput = CommandOutput<ListBillOverviewByCategoryResponse>;
@@ -492,6 +495,21 @@ export class ListAvailableInstancesCommand extends Command<
   constructor(input: ListAvailableInstancesRequest) {
     super(input);
     this.requestConfig = buildRequestConfigFromMetaPath(ListAvailableInstancesCommand.metaPath);
+  }
+}
+/**
+ * Command to ListBcFocusBill
+ */
+export class ListBcFocusBillCommand extends Command<
+  ListBcFocusBillRequest,
+  ListBcFocusBillCommandOutput,
+  'ListBcFocusBillCommand'
+> {
+  static readonly metaPath = '/ListBcFocusBill/2022-01-01/billing/post/application_json/';
+
+  constructor(input: ListBcFocusBillRequest) {
+    super(input);
+    this.requestConfig = buildRequestConfigFromMetaPath(ListBcFocusBillCommand.metaPath);
   }
 }
 /**
@@ -1205,6 +1223,7 @@ export default {
   ListAmortizedCostBillDetailCommand,
   ListAmortizedCostBillMonthlyCommand,
   ListAvailableInstancesCommand,
+  ListBcFocusBillCommand,
   ListBillCommand,
   ListBillDetailCommand,
   ListBillOverviewByCategoryCommand,
