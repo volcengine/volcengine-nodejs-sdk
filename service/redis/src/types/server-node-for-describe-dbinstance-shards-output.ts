@@ -21,10 +21,34 @@
 export interface ServerNodeForDescribeDBInstanceShardsOutput {
 
     /**
+     * @type {number}
+     * @memberof ServerNodeForDescribeDBInstanceShardsOutput
+     */
+    ConnectionCount?: number;
+
+    /**
+     * @type {string}
+     * @memberof ServerNodeForDescribeDBInstanceShardsOutput
+     */
+    CreationTime?: string;
+
+    /**
      * @type {string}
      * @memberof ServerNodeForDescribeDBInstanceShardsOutput
      */
     CurrentRole?: string;
+
+    /**
+     * @type {number}
+     * @memberof ServerNodeForDescribeDBInstanceShardsOutput
+     */
+    KeyCount?: number;
+
+    /**
+     * @type {number}
+     * @memberof ServerNodeForDescribeDBInstanceShardsOutput
+     */
+    MaxMemory?: number;
 
     /**
      * @type {string}
@@ -37,6 +61,12 @@ export interface ServerNodeForDescribeDBInstanceShardsOutput {
      * @memberof ServerNodeForDescribeDBInstanceShardsOutput
      */
     Status?: string;
+
+    /**
+     * @type {number}
+     * @memberof ServerNodeForDescribeDBInstanceShardsOutput
+     */
+    UsedMemory?: number;
 
     /**
      * @type {string}

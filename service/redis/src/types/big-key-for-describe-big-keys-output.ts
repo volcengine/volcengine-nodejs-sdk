@@ -24,6 +24,12 @@ export interface BigKeyForDescribeBigKeysOutput {
      * @type {string}
      * @memberof BigKeyForDescribeBigKeysOutput
      */
+    CreateTime?: string;
+
+    /**
+     * @type {string}
+     * @memberof BigKeyForDescribeBigKeysOutput
+     */
     DBName?: string;
 
     /**
@@ -37,6 +43,12 @@ export interface BigKeyForDescribeBigKeysOutput {
      * @memberof BigKeyForDescribeBigKeysOutput
      */
     KeyType?: string;
+
+    /**
+     * @type {string}
+     * @memberof BigKeyForDescribeBigKeysOutput
+     */
+    ShardId?: string;
 
     /**
      * @type {string}
