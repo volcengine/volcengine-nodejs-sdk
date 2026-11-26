@@ -1,4 +1,8 @@
 export { Client } from "./client/Client";
+export { getErrorDetails, printError } from "./utils/error-details";
+export type { ErrorDetails } from "./utils/error-details";
+export type { ResponseDetails } from "./types/response-details";
+export { isErrorRetryable, isErrorThrottle, isErrorExpiredCreds } from "./utils/retry";
 export { HttpRequestError, LogLevel, StrategyName } from "./types/types";
 export type {
   ClientConfig,

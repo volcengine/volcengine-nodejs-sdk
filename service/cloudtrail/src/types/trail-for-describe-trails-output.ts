@@ -165,6 +165,12 @@ export interface TrailForDescribeTrailsOutput {
     TrailName?: string;
 
     /**
+     * @type {string}
+     * @memberof TrailForDescribeTrailsOutput
+     */
+    TrailRegion?: string;
+
+    /**
      * @type {number}
      * @memberof TrailForDescribeTrailsOutput
      */

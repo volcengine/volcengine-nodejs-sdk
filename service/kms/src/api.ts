@@ -58,6 +58,8 @@ import { DeleteKeyMaterialRequest } from './types/index';
 import { DeleteKeyMaterialResponse } from './types/index';
 import { DeleteKeyringRequest } from './types/index';
 import { DeleteKeyringResponse } from './types/index';
+import { DeriveSharedSecretRequest } from './types/index';
+import { DeriveSharedSecretResponse } from './types/index';
 import { DescribeCustomKeyStoresRequest } from './types/index';
 import { DescribeCustomKeyStoresResponse } from './types/index';
 import { DescribeKeyRequest } from './types/index';
@@ -168,6 +170,7 @@ export type DecryptCommandOutput = CommandOutput<DecryptResponse>;
 export type DeleteCustomKeyStoreCommandOutput = CommandOutput<DeleteCustomKeyStoreResponse>;
 export type DeleteKeyMaterialCommandOutput = CommandOutput<DeleteKeyMaterialResponse>;
 export type DeleteKeyringCommandOutput = CommandOutput<DeleteKeyringResponse>;
+export type DeriveSharedSecretCommandOutput = CommandOutput<DeriveSharedSecretResponse>;
 export type DescribeCustomKeyStoresCommandOutput = CommandOutput<DescribeCustomKeyStoresResponse>;
 export type DescribeKeyCommandOutput = CommandOutput<DescribeKeyResponse>;
 export type DescribeKeyringsCommandOutput = CommandOutput<DescribeKeyringsResponse>;
@@ -552,6 +555,21 @@ export class DeleteKeyringCommand extends Command<
   constructor(input: DeleteKeyringRequest) {
     super(input);
     this.requestConfig = buildRequestConfigFromMetaPath(DeleteKeyringCommand.metaPath);
+  }
+}
+/**
+ * Command to DeriveSharedSecret
+ */
+export class DeriveSharedSecretCommand extends Command<
+  DeriveSharedSecretRequest,
+  DeriveSharedSecretCommandOutput,
+  'DeriveSharedSecretCommand'
+> {
+  static readonly metaPath = '/DeriveSharedSecret/2021-02-18/kms/post/application_json/';
+
+  constructor(input: DeriveSharedSecretRequest) {
+    super(input);
+    this.requestConfig = buildRequestConfigFromMetaPath(DeriveSharedSecretCommand.metaPath);
   }
 }
 /**
@@ -1209,6 +1227,7 @@ export default {
   DeleteCustomKeyStoreCommand,
   DeleteKeyMaterialCommand,
   DeleteKeyringCommand,
+  DeriveSharedSecretCommand,
   DescribeCustomKeyStoresCommand,
   DescribeKeyCommand,
   DescribeKeyringsCommand,
