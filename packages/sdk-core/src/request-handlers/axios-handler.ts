@@ -17,8 +17,12 @@ import tls from "tls";
 import { HttpOptions } from "../types/types";
 import { parseProxyUrl } from "../utils/proxy";
 import { SDK_NAME, SDK_VERSION } from "../version";
+import { captureResponseDetails } from "../types/response-details";
 
 export type AxiosRequestHandlerOptions = HttpOptions;
+
+export const decompressionFailures = new WeakSet<object>();
+const DECOMPRESSION_ERROR_CODES = new Set(["Z_DATA_ERROR", "Z_BUF_ERROR", "Z_NEED_DICT"]);
 
 /**
  * 默认 User-Agent，格式为 <SDK 名称>/<版本>
@@ -273,6 +277,8 @@ export class AxiosRequestHandler implements RequestHandler {
       abortController.abort((config.signal as any).reason);
     }
 
+    let rawBody: string | Buffer | undefined;
+    const transforms = this.client.defaults?.transformResponse ?? axios.defaults.transformResponse;
     const axiosConfig: AxiosRequestConfig = {
       url: config.url,
       method: config.method as any,
@@ -282,6 +288,18 @@ export class AxiosRequestHandler implements RequestHandler {
       proxy: config.proxy,
       httpsAgent: config.httpsAgent,
       signal: abortController?.signal ?? config.signal,
+      responseType: "arraybuffer",
+      transformResponse: [function (this: any, data, headers, status) {
+        if (typeof data === "string" || Buffer.isBuffer(data)) {
+          rawBody = Buffer.isBuffer(data) ? Buffer.from(data) : data;
+        }
+        let value = Buffer.isBuffer(data) ? data.toString("utf8") : data;
+        if (typeof value === "string" && value.charCodeAt(0) === 0xfeff) value = value.slice(1);
+        for (const transform of Array.isArray(transforms) ? transforms : transforms ? [transforms] : []) {
+          value = transform.call({ ...this, responseType: undefined }, value, headers, status);
+        }
+        return value;
+      }],
     };
 
     let timeoutId: ReturnType<typeof setTimeout> | undefined;
@@ -302,6 +320,28 @@ export class AxiosRequestHandler implements RequestHandler {
         clearTimeout(timeoutId);
       }
       removeAbortListener();
+    }).catch(error => {
+      const received = error?.response;
+      const decompressionFailed = DECOMPRESSION_ERROR_CODES.has(error?.code);
+      if (received) {
+        received.responseDetails = captureResponseDetails({
+          status: received.status, statusText: received.statusText,
+          headers: this.normalizeHeaders(received.headers), data: received.data,
+        }, rawBody, !decompressionFailed, received.request?.res?.httpVersion
+          ? `HTTP/${received.request.res.httpVersion}` : undefined,
+          received.request?.res?.trailers);
+        received.dataDecoded = true;
+      } else if (error?.request?.res?.statusCode) {
+        const res = error.request.res;
+        error.responseDetails = captureResponseDetails({
+          status: res.statusCode, statusText: res.statusMessage,
+          headers: this.normalizeHeaders(res.headers), data: undefined,
+        }, rawBody, false, res.httpVersion ? `HTTP/${res.httpVersion}` : undefined, res.trailers);
+      }
+      if (decompressionFailed && (received?.responseDetails || error?.responseDetails)) {
+        decompressionFailures.add(error);
+      }
+      throw error;
     });
 
     // 转换为标准 HttpResponse 格式
@@ -310,6 +350,13 @@ export class AxiosRequestHandler implements RequestHandler {
       statusText: response.statusText,
       headers: this.normalizeHeaders(response.headers),
       data: response.data,
+      dataDecoded: true,
+      responseDetails: captureResponseDetails({
+        status: response.status, statusText: response.statusText,
+        headers: this.normalizeHeaders(response.headers), data: response.data,
+      }, rawBody, true, response.request?.res?.httpVersion
+        ? `HTTP/${response.request.res.httpVersion}` : undefined,
+        response.request?.res?.trailers),
     };
   }
 

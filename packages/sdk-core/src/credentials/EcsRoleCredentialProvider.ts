@@ -93,6 +93,11 @@ export class EcsRoleCredentialProvider implements Provider {
     return this.credentials;
   }
 
+  async invalidateCredentials(): Promise<void> {
+    await this.pendingRefresh?.catch(() => {});
+    this.expiredTime = 0;
+  }
+
   /** 判断凭证是否已过期或即将过期 */
   isExpired(): boolean {
     return (
