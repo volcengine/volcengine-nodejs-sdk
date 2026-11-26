@@ -77,6 +77,13 @@ export class CLIConfigCredentialProvider implements Provider {
   readonly providerName = "CLIConfigCredentialProvider";
 
   private delegate?: Provider;
+  private forceCredentialRefresh = false;
+  async invalidateCredentials(): Promise<void> {
+    const delegate = this.delegate as (Provider & { invalidateCredentials?(): Promise<void> | void }) | undefined;
+    await delegate?.invalidateCredentials?.();
+    this.delegate = undefined;
+    this.forceCredentialRefresh = true;
+  }
   private profileName = "default";
   private readonly consoleLoginTokenCaches = new Map<string, any>();
   private readonly ssoTokenCaches = new Map<string, any>();
@@ -311,7 +318,7 @@ export class CLIConfigCredentialProvider implements Provider {
       DEFAULT_REGION;
     validateRegion(region);
 
-    const cached = this.tryResolveSsoCachedStsToken(profile);
+    const cached = this.forceCredentialRefresh ? undefined : this.tryResolveSsoCachedStsToken(profile);
     if (cached) {
       this.delegate = new ExpiringCredentialDelegate(
         cached.credentials,
@@ -370,7 +377,9 @@ export class CLIConfigCredentialProvider implements Provider {
       );
     }
 
-    return this.getSsoRoleCredentials(accessToken, profile, region);
+    const credentials = await this.getSsoRoleCredentials(accessToken, profile, region);
+    this.forceCredentialRefresh = false;
+    return credentials;
   }
 
   /**
@@ -440,7 +449,7 @@ export class CLIConfigCredentialProvider implements Provider {
       this.consoleLoginTokenCaches.set(cachePath, tokenCache);
     }
 
-    const cached = this.tryApplyConsoleLoginCache(tokenCache, cachePath);
+    const cached = this.forceCredentialRefresh ? undefined : this.tryApplyConsoleLoginCache(tokenCache, cachePath);
     if (cached) {
       this.delegate = new ExpiringCredentialDelegate(
         cached.credentials,
@@ -451,7 +460,9 @@ export class CLIConfigCredentialProvider implements Provider {
     }
 
     try {
-      return await this.refreshConsoleLoginWithOAuth(tokenCache, cachePath);
+      const credentials = await this.refreshConsoleLoginWithOAuth(tokenCache, cachePath);
+      this.forceCredentialRefresh = false;
+      return credentials;
     } catch (err: any) {
       if (!this.isInvalidGrantError(err)) {
         throw err;
@@ -466,7 +477,7 @@ export class CLIConfigCredentialProvider implements Provider {
 
       tokenCache = diskCache;
       this.consoleLoginTokenCaches.set(cachePath, tokenCache);
-      const diskCached = this.tryApplyConsoleLoginCache(tokenCache, cachePath);
+      const diskCached = this.forceCredentialRefresh ? undefined : this.tryApplyConsoleLoginCache(tokenCache, cachePath);
       if (diskCached) {
         this.delegate = new ExpiringCredentialDelegate(
           diskCached.credentials,
@@ -475,7 +486,9 @@ export class CLIConfigCredentialProvider implements Provider {
         );
         return diskCached.credentials;
       }
-      return this.refreshConsoleLoginWithOAuth(tokenCache, cachePath);
+      const credentials = await this.refreshConsoleLoginWithOAuth(tokenCache, cachePath);
+      this.forceCredentialRefresh = false;
+      return credentials;
     }
   }
 
