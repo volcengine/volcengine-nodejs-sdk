@@ -67,7 +67,7 @@ export interface ListAmortizedCostBillMonthlyRequest {
      * @type {number}
      * @memberof ListAmortizedCostBillMonthlyRequest
      */
-    Limit: number;
+    Limit?: number;
 
     /**
      * @type {number}
