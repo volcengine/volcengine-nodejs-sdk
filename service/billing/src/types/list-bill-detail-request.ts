@@ -73,7 +73,7 @@ export interface ListBillDetailRequest {
      * @type {number}
      * @memberof ListBillDetailRequest
      */
-    Limit: number;
+    Limit?: number;
 
     /**
      * @type {number}
