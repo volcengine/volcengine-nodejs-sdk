@@ -14,6 +14,8 @@
 
 import { Client, ClientConfig, Command, buildRequestConfigFromMetaPath, CommandOutput } from '@volcengine/sdk-core';
 
+import { BatchDeleteNatProxyRulesRequest } from './types/index';
+import { BatchDeleteNatProxyRulesResponse } from './types/index';
 import { CreateDnatEntryRequest } from './types/index';
 import { CreateDnatEntryResponse } from './types/index';
 import { CreateNatGatewayRequest } from './types/index';
@@ -22,6 +24,8 @@ import { CreateNatIpLimitRuleRequest } from './types/index';
 import { CreateNatIpLimitRuleResponse } from './types/index';
 import { CreateNatIpRequest } from './types/index';
 import { CreateNatIpResponse } from './types/index';
+import { CreateNatProxyRuleRequest } from './types/index';
+import { CreateNatProxyRuleResponse } from './types/index';
 import { CreateSessionLogRequest } from './types/index';
 import { CreateSessionLogResponse } from './types/index';
 import { CreateSnatEntryRequest } from './types/index';
@@ -52,14 +56,20 @@ import { DescribeNatIpLimitRulesRequest } from './types/index';
 import { DescribeNatIpLimitRulesResponse } from './types/index';
 import { DescribeNatIpsRequest } from './types/index';
 import { DescribeNatIpsResponse } from './types/index';
+import { DescribeNatProxyRulesRequest } from './types/index';
+import { DescribeNatProxyRulesResponse } from './types/index';
 import { DescribeSessionLogsRequest } from './types/index';
 import { DescribeSessionLogsResponse } from './types/index';
 import { DescribeSnatEntriesRequest } from './types/index';
 import { DescribeSnatEntriesResponse } from './types/index';
 import { DescribeSnatEntryAttributesRequest } from './types/index';
 import { DescribeSnatEntryAttributesResponse } from './types/index';
+import { DisableNatProxyRequest } from './types/index';
+import { DisableNatProxyResponse } from './types/index';
 import { DisableSessionLogRequest } from './types/index';
 import { DisableSessionLogResponse } from './types/index';
+import { EnableNatProxyRequest } from './types/index';
+import { EnableNatProxyResponse } from './types/index';
 import { EnableSessionLogRequest } from './types/index';
 import { EnableSessionLogResponse } from './types/index';
 import { ListNatGatewayAvailableZonesRequest } from './types/index';
@@ -74,6 +84,8 @@ import { ModifyNatIpAttributesRequest } from './types/index';
 import { ModifyNatIpAttributesResponse } from './types/index';
 import { ModifyNatIpLimitRuleAttributesRequest } from './types/index';
 import { ModifyNatIpLimitRuleAttributesResponse } from './types/index';
+import { ModifyNatProxyRuleAttributesRequest } from './types/index';
+import { ModifyNatProxyRuleAttributesResponse } from './types/index';
 import { ModifySessionLogRequest } from './types/index';
 import { ModifySessionLogResponse } from './types/index';
 import { ModifySnatEntryAttributesRequest } from './types/index';
@@ -86,10 +98,12 @@ import { UntagResourcesResponse } from './types/index';
 // ============================================================================
 // Output Type Definitions
 // ============================================================================
+export type BatchDeleteNatProxyRulesCommandOutput = CommandOutput<BatchDeleteNatProxyRulesResponse>;
 export type CreateDnatEntryCommandOutput = CommandOutput<CreateDnatEntryResponse>;
 export type CreateNatGatewayCommandOutput = CommandOutput<CreateNatGatewayResponse>;
 export type CreateNatIpCommandOutput = CommandOutput<CreateNatIpResponse>;
 export type CreateNatIpLimitRuleCommandOutput = CommandOutput<CreateNatIpLimitRuleResponse>;
+export type CreateNatProxyRuleCommandOutput = CommandOutput<CreateNatProxyRuleResponse>;
 export type CreateSessionLogCommandOutput = CommandOutput<CreateSessionLogResponse>;
 export type CreateSnatEntryCommandOutput = CommandOutput<CreateSnatEntryResponse>;
 export type DeleteDnatEntryCommandOutput = CommandOutput<DeleteDnatEntryResponse>;
@@ -105,10 +119,13 @@ export type DescribeNatGatewaysCommandOutput = CommandOutput<DescribeNatGateways
 export type DescribeNatIpAttributesCommandOutput = CommandOutput<DescribeNatIpAttributesResponse>;
 export type DescribeNatIpLimitRulesCommandOutput = CommandOutput<DescribeNatIpLimitRulesResponse>;
 export type DescribeNatIpsCommandOutput = CommandOutput<DescribeNatIpsResponse>;
+export type DescribeNatProxyRulesCommandOutput = CommandOutput<DescribeNatProxyRulesResponse>;
 export type DescribeSessionLogsCommandOutput = CommandOutput<DescribeSessionLogsResponse>;
 export type DescribeSnatEntriesCommandOutput = CommandOutput<DescribeSnatEntriesResponse>;
 export type DescribeSnatEntryAttributesCommandOutput = CommandOutput<DescribeSnatEntryAttributesResponse>;
+export type DisableNatProxyCommandOutput = CommandOutput<DisableNatProxyResponse>;
 export type DisableSessionLogCommandOutput = CommandOutput<DisableSessionLogResponse>;
+export type EnableNatProxyCommandOutput = CommandOutput<EnableNatProxyResponse>;
 export type EnableSessionLogCommandOutput = CommandOutput<EnableSessionLogResponse>;
 export type ListNatGatewayAvailableZonesCommandOutput = CommandOutput<ListNatGatewayAvailableZonesResponse>;
 export type ListTagsForResourcesCommandOutput = CommandOutput<ListTagsForResourcesResponse>;
@@ -116,6 +133,7 @@ export type ModifyDnatEntryAttributesCommandOutput = CommandOutput<ModifyDnatEnt
 export type ModifyNatGatewayAttributesCommandOutput = CommandOutput<ModifyNatGatewayAttributesResponse>;
 export type ModifyNatIpAttributesCommandOutput = CommandOutput<ModifyNatIpAttributesResponse>;
 export type ModifyNatIpLimitRuleAttributesCommandOutput = CommandOutput<ModifyNatIpLimitRuleAttributesResponse>;
+export type ModifyNatProxyRuleAttributesCommandOutput = CommandOutput<ModifyNatProxyRuleAttributesResponse>;
 export type ModifySessionLogCommandOutput = CommandOutput<ModifySessionLogResponse>;
 export type ModifySnatEntryAttributesCommandOutput = CommandOutput<ModifySnatEntryAttributesResponse>;
 export type TagResourcesCommandOutput = CommandOutput<TagResourcesResponse>;
@@ -134,6 +152,21 @@ export class NATGATEWAYClient extends Client {
   }
 }
 
+/**
+ * Command to BatchDeleteNatProxyRules
+ */
+export class BatchDeleteNatProxyRulesCommand extends Command<
+  BatchDeleteNatProxyRulesRequest,
+  BatchDeleteNatProxyRulesCommandOutput,
+  'BatchDeleteNatProxyRulesCommand'
+> {
+  static readonly metaPath = '/BatchDeleteNatProxyRules/2020-04-01/natgateway/get/text_plain/';
+
+  constructor(input: BatchDeleteNatProxyRulesRequest) {
+    super(input);
+    this.requestConfig = buildRequestConfigFromMetaPath(BatchDeleteNatProxyRulesCommand.metaPath);
+  }
+}
 /**
  * Command to CreateDnatEntry
  */
@@ -192,6 +225,21 @@ export class CreateNatIpLimitRuleCommand extends Command<
   constructor(input: CreateNatIpLimitRuleRequest) {
     super(input);
     this.requestConfig = buildRequestConfigFromMetaPath(CreateNatIpLimitRuleCommand.metaPath);
+  }
+}
+/**
+ * Command to CreateNatProxyRule
+ */
+export class CreateNatProxyRuleCommand extends Command<
+  CreateNatProxyRuleRequest,
+  CreateNatProxyRuleCommandOutput,
+  'CreateNatProxyRuleCommand'
+> {
+  static readonly metaPath = '/CreateNatProxyRule/2020-04-01/natgateway/get/text_plain/';
+
+  constructor(input: CreateNatProxyRuleRequest) {
+    super(input);
+    this.requestConfig = buildRequestConfigFromMetaPath(CreateNatProxyRuleCommand.metaPath);
   }
 }
 /**
@@ -420,6 +468,21 @@ export class DescribeNatIpsCommand extends Command<
   }
 }
 /**
+ * Command to DescribeNatProxyRules
+ */
+export class DescribeNatProxyRulesCommand extends Command<
+  DescribeNatProxyRulesRequest,
+  DescribeNatProxyRulesCommandOutput,
+  'DescribeNatProxyRulesCommand'
+> {
+  static readonly metaPath = '/DescribeNatProxyRules/2020-04-01/natgateway/get/text_plain/';
+
+  constructor(input: DescribeNatProxyRulesRequest) {
+    super(input);
+    this.requestConfig = buildRequestConfigFromMetaPath(DescribeNatProxyRulesCommand.metaPath);
+  }
+}
+/**
  * Command to DescribeSessionLogs
  */
 export class DescribeSessionLogsCommand extends Command<
@@ -465,6 +528,21 @@ export class DescribeSnatEntryAttributesCommand extends Command<
   }
 }
 /**
+ * Command to DisableNatProxy
+ */
+export class DisableNatProxyCommand extends Command<
+  DisableNatProxyRequest,
+  DisableNatProxyCommandOutput,
+  'DisableNatProxyCommand'
+> {
+  static readonly metaPath = '/DisableNatProxy/2020-04-01/natgateway/get/text_plain/';
+
+  constructor(input: DisableNatProxyRequest) {
+    super(input);
+    this.requestConfig = buildRequestConfigFromMetaPath(DisableNatProxyCommand.metaPath);
+  }
+}
+/**
  * Command to DisableSessionLog
  */
 export class DisableSessionLogCommand extends Command<
@@ -477,6 +555,21 @@ export class DisableSessionLogCommand extends Command<
   constructor(input: DisableSessionLogRequest) {
     super(input);
     this.requestConfig = buildRequestConfigFromMetaPath(DisableSessionLogCommand.metaPath);
+  }
+}
+/**
+ * Command to EnableNatProxy
+ */
+export class EnableNatProxyCommand extends Command<
+  EnableNatProxyRequest,
+  EnableNatProxyCommandOutput,
+  'EnableNatProxyCommand'
+> {
+  static readonly metaPath = '/EnableNatProxy/2020-04-01/natgateway/get/text_plain/';
+
+  constructor(input: EnableNatProxyRequest) {
+    super(input);
+    this.requestConfig = buildRequestConfigFromMetaPath(EnableNatProxyCommand.metaPath);
   }
 }
 /**
@@ -585,6 +678,21 @@ export class ModifyNatIpLimitRuleAttributesCommand extends Command<
   }
 }
 /**
+ * Command to ModifyNatProxyRuleAttributes
+ */
+export class ModifyNatProxyRuleAttributesCommand extends Command<
+  ModifyNatProxyRuleAttributesRequest,
+  ModifyNatProxyRuleAttributesCommandOutput,
+  'ModifyNatProxyRuleAttributesCommand'
+> {
+  static readonly metaPath = '/ModifyNatProxyRuleAttributes/2020-04-01/natgateway/get/text_plain/';
+
+  constructor(input: ModifyNatProxyRuleAttributesRequest) {
+    super(input);
+    this.requestConfig = buildRequestConfigFromMetaPath(ModifyNatProxyRuleAttributesCommand.metaPath);
+  }
+}
+/**
  * Command to ModifySessionLog
  */
 export class ModifySessionLogCommand extends Command<
@@ -647,10 +755,12 @@ export class UntagResourcesCommand extends Command<
 
 export default {
   NATGATEWAYClient,
+  BatchDeleteNatProxyRulesCommand,
   CreateDnatEntryCommand,
   CreateNatGatewayCommand,
   CreateNatIpCommand,
   CreateNatIpLimitRuleCommand,
+  CreateNatProxyRuleCommand,
   CreateSessionLogCommand,
   CreateSnatEntryCommand,
   DeleteDnatEntryCommand,
@@ -666,10 +776,13 @@ export default {
   DescribeNatIpAttributesCommand,
   DescribeNatIpLimitRulesCommand,
   DescribeNatIpsCommand,
+  DescribeNatProxyRulesCommand,
   DescribeSessionLogsCommand,
   DescribeSnatEntriesCommand,
   DescribeSnatEntryAttributesCommand,
+  DisableNatProxyCommand,
   DisableSessionLogCommand,
+  EnableNatProxyCommand,
   EnableSessionLogCommand,
   ListNatGatewayAvailableZonesCommand,
   ListTagsForResourcesCommand,
@@ -677,6 +790,7 @@ export default {
   ModifyNatGatewayAttributesCommand,
   ModifyNatIpAttributesCommand,
   ModifyNatIpLimitRuleAttributesCommand,
+  ModifyNatProxyRuleAttributesCommand,
   ModifySessionLogCommand,
   ModifySnatEntryAttributesCommand,
   TagResourcesCommand,
