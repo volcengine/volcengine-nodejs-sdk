@@ -50,6 +50,7 @@ export enum LookupConditionForLookupEventsInputLookupConditionKeyEnum {
     Region = 'Region',
     ResourceType = 'ResourceType',
     ResourceID = 'ResourceID',
-    ErrorCode = 'ErrorCode'
+    ErrorCode = 'ErrorCode',
+    SourceIPAddress = 'SourceIPAddress'
 }
 

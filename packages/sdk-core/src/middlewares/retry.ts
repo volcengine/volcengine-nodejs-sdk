@@ -1,8 +1,9 @@
 import type { Clock } from "../types/clock";
-import type { Args, MiddlewareFunction, MiddlewareStackOptions } from "./types";
+import type { Args, MiddlewareContext, MiddlewareFunction, MiddlewareStackOptions } from "./types";
 import { PRIORITY } from "./priority";
 import type { RetryStrategy } from "../types/types";
 import { randomUUID } from "crypto";
+import { isErrorExpiredCreds } from "../utils/retry";
 
 const RETRY_INVOCATION_ID_HEADER = "X-Sdk-Invocation-Id";
 const RETRY_ATTEMPT_HEADER = "X-Sdk-Request";
@@ -32,11 +33,12 @@ function addRetryHeaders(
 
 export function createRetryMiddleware(
   clock: Clock,
-  shouldRetry: (error: any) => boolean,
+  shouldRetry: (error: any, context: MiddlewareContext) => boolean,
   calculateRetryDelay: (
     attemptNumber: number,
     retryStrategy?: RetryStrategy
-  ) => number
+  ) => number,
+  refreshCredentials?: (args: Args, context: MiddlewareContext) => Promise<void>
 ): {
   middleware: MiddlewareFunction;
   options: MiddlewareStackOptions;
@@ -78,9 +80,12 @@ export function createRetryMiddleware(
             attempt < maxAttempts &&
             (customRetryStrategy?.retryIf
               ? customRetryStrategy.retryIf(error)
-              : shouldRetry(error));
+              : shouldRetry(error, context));
           if (!shouldRetryFlag) {
             break;
+          }
+          if (refreshCredentials && isErrorExpiredCreds(error)) {
+            await refreshCredentials(args, context);
           }
 
           let delayMs: number;

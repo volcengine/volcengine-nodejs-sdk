@@ -1,19 +1,12 @@
 {
   "actions": [
-    "DeleteTrail",
-    "StartLogging",
+    "DescribeTrails",
     "LookupEvents",
     "CreateTrail",
-    "DescribeBackfillDeliveryTask",
-    "DescribeTrails",
-    "ListBackfillDeliveryTasks",
-    "GetEventSelectors",
-    "ListSearchTemplates",
-    "StopBackfillDeliveryTask",
-    "UpdateTrail",
-    "StopLogging"
+    "PutEventSelectors",
+    "DescribeBackfillDeliveryTask"
   ],
-  "description": "CLOUD_TRAIL: 新增 ListSearchTemplates, StopBackfillDeliveryTask, UpdateTrail, CreateTrail, DescribeBackfillDeliveryTask, DescribeTrails, ListBackfillDeliveryTasks, DeleteTrail, GetEventSelectors, StartLogging, StopLogging；修改 LookupEvents",
+  "description": "CLOUD_TRAIL: 新增 PutEventSelectors；修改 DescribeBackfillDeliveryTask, DescribeTrails, LookupEvents, CreateTrail",
   "modules": "service/cloud_trail",
-  "type": "breaking-change"
+  "type": "feature"
 }

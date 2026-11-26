@@ -2,6 +2,7 @@ import { randomUUID } from "crypto";
 import type { CredentialValue, Provider } from "./types";
 import type { StsAssumeRoleParams } from "../types/types";
 import { assertCaFileReadable, buildStsHttpOptions } from "../utils/proxy";
+import { stsCredentialExchangeClients } from "./request-state";
 
 // 缓存类型定义
 interface CredentialsCache {
@@ -99,6 +100,7 @@ export class StsAssumeRoleProvider implements Provider {
           }),
         });
 
+        stsCredentialExchangeClients.add(client);
         // 调用 AssumeRole 接口
         const command = new AssumeRoleCommand({
           DurationSeconds: this.params.durationSeconds || 3600,
@@ -145,5 +147,11 @@ export class StsAssumeRoleProvider implements Provider {
     pendingRequests[cacheKey] = requestPromise;
 
     return requestPromise;
+  }
+
+  async invalidateCredentials(): Promise<void> {
+    const key = generateCacheKey(this.params);
+    await pendingRequests[key]?.catch(() => {});
+    delete credentialsCache[key];
   }
 }

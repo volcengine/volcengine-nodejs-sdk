@@ -36,6 +36,12 @@ export interface SecretVersionForDescribeSecretVersionsOutput {
      * @type {string}
      * @memberof SecretVersionForDescribeSecretVersionsOutput
      */
+    VersionName?: string;
+
+    /**
+     * @type {string}
+     * @memberof SecretVersionForDescribeSecretVersionsOutput
+     */
     VersionStage?: SecretVersionForDescribeSecretVersionsOutputVersionStageEnum;
 }
 

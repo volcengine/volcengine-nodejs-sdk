@@ -37,6 +37,12 @@ export interface TrailForLookupEventsOutput {
      * @type {string}
      * @memberof TrailForLookupEventsOutput
      */
+    EventCategory?: string;
+
+    /**
+     * @type {string}
+     * @memberof TrailForLookupEventsOutput
+     */
     EventDetail?: string;
 
     /**
@@ -79,6 +85,12 @@ export interface TrailForLookupEventsOutput {
      * @type {string}
      * @memberof TrailForLookupEventsOutput
      */
+    RecipientAccountID?: string;
+
+    /**
+     * @type {string}
+     * @memberof TrailForLookupEventsOutput
+     */
     Region?: string;
 
     /**
@@ -92,6 +104,12 @@ export interface TrailForLookupEventsOutput {
      * @memberof TrailForLookupEventsOutput
      */
     RequestID?: string;
+
+    /**
+     * @type {string}
+     * @memberof TrailForLookupEventsOutput
+     */
+    SharedEventID?: string;
 
     /**
      * @type {string}

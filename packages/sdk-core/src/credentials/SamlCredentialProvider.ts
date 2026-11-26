@@ -2,6 +2,7 @@ import type { CredentialValue, Provider } from "./types";
 import type { AssumeRoleWithSAMLParams } from "../types/types";
 import { loadEnv } from "../utils/env";
 import { assertCaFileReadable, buildStsHttpOptions } from "../utils/proxy";
+import { stsCredentialExchangeClients } from "./request-state";
 
 // 缓存类型定义
 interface CredentialsCache {
@@ -144,6 +145,7 @@ export class SamlCredentialProvider implements Provider {
           }),
         });
 
+        stsCredentialExchangeClients.add(client);
         // 调用 AssumeRoleWithSAML 接口
         const command = new AssumeRoleWithSAMLCommand({
           DurationSeconds: this.params.durationSeconds || 3600,
@@ -197,5 +199,11 @@ export class SamlCredentialProvider implements Provider {
     pendingRequests[cacheKey] = requestPromise;
 
     return requestPromise;
+  }
+
+  async invalidateCredentials(): Promise<void> {
+    const key = generateCacheKey(this.params);
+    await pendingRequests[key]?.catch(() => {});
+    delete credentialsCache[key];
   }
 }

@@ -31,4 +31,10 @@ export interface EventScopeForDescribeBackfillDeliveryTaskOutput {
      * @memberof EventScopeForDescribeBackfillDeliveryTaskOutput
      */
     EventSources?: Array<string>;
+
+    /**
+     * @type {boolean}
+     * @memberof EventScopeForDescribeBackfillDeliveryTaskOutput
+     */
+    IncludeAllEventSources?: boolean;
 }
