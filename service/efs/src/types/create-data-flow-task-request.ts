@@ -15,7 +15,6 @@
 import { DeleteRuleForCreateDataFlowTaskInput } from './delete-rule-for-create-data-flow-task-input';
 import { EvictRuleForCreateDataFlowTaskInput } from './evict-rule-for-create-data-flow-task-input';
 import { ExportRuleForCreateDataFlowTaskInput } from './export-rule-for-create-data-flow-task-input';
-import { FileDiffRuleForCreateDataFlowTaskInput } from './file-diff-rule-for-create-data-flow-task-input';
 import { ImportRuleForCreateDataFlowTaskInput } from './import-rule-for-create-data-flow-task-input';
  /**
  * 
@@ -30,12 +29,6 @@ export interface CreateDataFlowTaskRequest {
      * @memberof CreateDataFlowTaskRequest
      */
     BucketName?: string;
-
-    /**
-     * @type {string}
-     * @memberof CreateDataFlowTaskRequest
-     */
-    BucketOwner?: string;
 
     /**
      * @type {string}
@@ -80,12 +73,6 @@ export interface CreateDataFlowTaskRequest {
     ExportRule?: ExportRuleForCreateDataFlowTaskInput;
 
     /**
-     * @type {FileDiffRuleForCreateDataFlowTaskInput}
-     * @memberof CreateDataFlowTaskRequest
-     */
-    FileDiffRule?: FileDiffRuleForCreateDataFlowTaskInput;
-
-    /**
      * @type {string}
      * @memberof CreateDataFlowTaskRequest
      */
@@ -118,8 +105,7 @@ export enum CreateDataFlowTaskRequestDataFlowTaskTypeEnum {
     Import = 'Import',
     Export = 'Export',
     Evict = 'Evict',
-    Delete = 'Delete',
-    FileDiff = 'FileDiff'
+    Delete = 'Delete'
 }
 /**
  * @export
@@ -127,7 +113,6 @@ export enum CreateDataFlowTaskRequestDataFlowTaskTypeEnum {
  */
 export enum CreateDataFlowTaskRequestTaskModeEnum {
     Manual = 'Manual',
-    Initial = 'Initial',
     Period = 'Period'
 }
 

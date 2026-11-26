@@ -39,12 +39,6 @@ export interface AutoExportRuleForUpdateDataFlowPolicyInput {
      * @memberof AutoExportRuleForUpdateDataFlowPolicyInput
      */
     PeriodExport?: PeriodExportForUpdateDataFlowPolicyInput;
-
-    /**
-     * @type {string}
-     * @memberof AutoExportRuleForUpdateDataFlowPolicyInput
-     */
-    Status?: AutoExportRuleForUpdateDataFlowPolicyInputStatusEnum;
 }
 
 /**
@@ -54,15 +48,5 @@ export interface AutoExportRuleForUpdateDataFlowPolicyInput {
 export enum AutoExportRuleForUpdateDataFlowPolicyInputExportTypeEnum {
     Immediate = 'Immediate',
     Period = 'Period'
-}
-/**
- * @export
- * @enum {string}
- */
-export enum AutoExportRuleForUpdateDataFlowPolicyInputStatusEnum {
-    Stopped = 'Stopped',
-    Starting = 'Starting',
-    Running = 'Running',
-    Stopping = 'Stopping'
 }
 

@@ -12,6 +12,7 @@
  * Do not edit the class manually.
  */
 
+import { EntryListFileForDescribeDataFlowTasksOutput } from './entry-list-file-for-describe-data-flow-tasks-output';
  /**
  * 
  *
@@ -33,10 +34,40 @@ export interface DeleteRuleForDescribeDataFlowTasksOutput {
     DataLocation?: DeleteRuleForDescribeDataFlowTasksOutputDataLocationEnum;
 
     /**
+     * @type {string}
+     * @memberof DeleteRuleForDescribeDataFlowTasksOutput
+     */
+    DownloadUrl?: string;
+
+    /**
+     * @type {EntryListFileForDescribeDataFlowTasksOutput}
+     * @memberof DeleteRuleForDescribeDataFlowTasksOutput
+     */
+    EntryListFile?: EntryListFileForDescribeDataFlowTasksOutput;
+
+    /**
      * @type {Array<string>}
      * @memberof DeleteRuleForDescribeDataFlowTasksOutput
      */
     ExcludePaths?: Array<string>;
+
+    /**
+     * @type {string}
+     * @memberof DeleteRuleForDescribeDataFlowTasksOutput
+     */
+    FileBucket?: string;
+
+    /**
+     * @type {string}
+     * @memberof DeleteRuleForDescribeDataFlowTasksOutput
+     */
+    FileKey?: string;
+
+    /**
+     * @type {string}
+     * @memberof DeleteRuleForDescribeDataFlowTasksOutput
+     */
+    FileName?: string;
 
     /**
      * @type {Array<string>}
@@ -67,6 +98,7 @@ export enum DeleteRuleForDescribeDataFlowTasksOutputBucketDeletePolicyEnum {
  */
 export enum DeleteRuleForDescribeDataFlowTasksOutputDataLocationEnum {
     FileSystem = 'FileSystem',
-    All = 'All'
+    All = 'All',
+    FileSystemCorruptedFiles = 'FileSystemCorruptedFiles'
 }
 

@@ -12,7 +12,7 @@
  * Do not edit the class manually.
  */
 
-import { EntryListFileForDescribeDataFlowTasksOutput } from './entry-list-file-for-describe-data-flow-tasks-output';
+import { ConvertEntryListFileForDescribeDataFlowTasksOutput } from './convert-entry-list-file-for-describe-data-flow-tasks-output';
  /**
  * 
  *
@@ -34,10 +34,10 @@ export interface ExportRuleForDescribeDataFlowTasksOutput {
     DataType?: ExportRuleForDescribeDataFlowTasksOutputDataTypeEnum;
 
     /**
-     * @type {EntryListFileForDescribeDataFlowTasksOutput}
+     * @type {ConvertEntryListFileForDescribeDataFlowTasksOutput}
      * @memberof ExportRuleForDescribeDataFlowTasksOutput
      */
-    EntryListFile?: EntryListFileForDescribeDataFlowTasksOutput;
+    EntryListFile?: ConvertEntryListFileForDescribeDataFlowTasksOutput;
 
     /**
      * @type {Array<string>}

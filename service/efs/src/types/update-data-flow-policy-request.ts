@@ -15,7 +15,6 @@
 import { AutoEvictRuleForUpdateDataFlowPolicyInput } from './auto-evict-rule-for-update-data-flow-policy-input';
 import { AutoExportRuleForUpdateDataFlowPolicyInput } from './auto-export-rule-for-update-data-flow-policy-input';
 import { AutoImportRuleForUpdateDataFlowPolicyInput } from './auto-import-rule-for-update-data-flow-policy-input';
-import { LazyloadRuleForUpdateDataFlowPolicyInput } from './lazyload-rule-for-update-data-flow-policy-input';
  /**
  * 
  *
@@ -71,12 +70,6 @@ export interface UpdateDataFlowPolicyRequest {
      * @memberof UpdateDataFlowPolicyRequest
      */
     FileSystemId: string;
-
-    /**
-     * @type {LazyloadRuleForUpdateDataFlowPolicyInput}
-     * @memberof UpdateDataFlowPolicyRequest
-     */
-    LazyloadRule?: LazyloadRuleForUpdateDataFlowPolicyInput;
 }
 
 /**

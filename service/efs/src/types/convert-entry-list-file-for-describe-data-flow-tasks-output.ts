@@ -16,31 +16,31 @@
  * 
  *
  * @export
- * @interface FileDiffResultForDescribeDataFlowTasksOutput
+ * @interface ConvertEntryListFileForDescribeDataFlowTasksOutput
  */
-export interface FileDiffResultForDescribeDataFlowTasksOutput {
+export interface ConvertEntryListFileForDescribeDataFlowTasksOutput {
 
     /**
      * @type {string}
-     * @memberof FileDiffResultForDescribeDataFlowTasksOutput
+     * @memberof ConvertEntryListFileForDescribeDataFlowTasksOutput
      */
-    BucketName?: string;
+    DownloadUrl?: string;
 
     /**
      * @type {string}
-     * @memberof FileDiffResultForDescribeDataFlowTasksOutput
+     * @memberof ConvertEntryListFileForDescribeDataFlowTasksOutput
      */
-    Name?: string;
+    FileBucket?: string;
 
     /**
      * @type {string}
-     * @memberof FileDiffResultForDescribeDataFlowTasksOutput
+     * @memberof ConvertEntryListFileForDescribeDataFlowTasksOutput
      */
-    Prefix?: string;
+    FileKey?: string;
 
     /**
      * @type {string}
-     * @memberof FileDiffResultForDescribeDataFlowTasksOutput
+     * @memberof ConvertEntryListFileForDescribeDataFlowTasksOutput
      */
-    Url?: string;
+    FileName?: string;
 }
