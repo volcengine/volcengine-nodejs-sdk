@@ -1,0 +1,20 @@
+{
+  "actions": [
+    "ModifySessionLog",
+    "DeleteSessionLog",
+    "DescribeNatIpLimitRules",
+    "DescribeNatIps",
+    "DescribeNatGatewayAttributes",
+    "DescribeNatGateways",
+    "ModifyNatIpLimitRuleAttributes",
+    "CreateNatGateway",
+    "EnableSessionLog",
+    "CreateSessionLog",
+    "DescribeSessionLogs",
+    "DisableSessionLog",
+    "CreateNatIpLimitRule"
+  ],
+  "description": "NATGATEWAY: 新增 EnableSessionLog, ModifySessionLog, CreateSessionLog, DeleteSessionLog, DescribeSessionLogs, DisableSessionLog；修改 DescribeNatGatewayAttributes, DescribeNatGateways, DescribeNatIpLimitRules, DescribeNatIps, ModifyNatIpLimitRuleAttributes, CreateNatGateway, CreateNatIpLimitRule",
+  "modules": "service/natgateway",
+  "type": "feature"
+}

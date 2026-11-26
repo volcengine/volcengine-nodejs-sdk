@@ -4,7 +4,15 @@ import { HttpRequestError } from "../types/http-request-error";
 import type { Args, MiddlewareFunction, MiddlewareStackOptions } from "./types";
 import { PRIORITY } from "./priority";
 
-export function createHttpRequestMiddleware(requestHandler: RequestHandler): {
+import { createResponseError } from "../utils/response-error";
+import { errorField, errorText } from "../utils/error-details";
+import { captureResponseDetails, cloneResponseDetails } from "../types/response-details";
+import { decompressionFailures } from "../request-handlers/axios-handler";
+
+export function createHttpRequestMiddleware(
+  requestHandler: RequestHandler,
+  isCredentialExchange: () => boolean = () => false,
+): {
   middleware: MiddlewareFunction;
   options: MiddlewareStackOptions;
 } {
@@ -18,6 +26,7 @@ export function createHttpRequestMiddleware(requestHandler: RequestHandler): {
       }`.trim();
       const queryString = canonicalQueryString(request.params as any);
       if (queryString) url += "?" + queryString;
+      const validateStsCredentials = isCredentialExchange();
 
       try {
         const response = await requestHandler.request({
@@ -30,38 +39,57 @@ export function createHttpRequestMiddleware(requestHandler: RequestHandler): {
           signal: request.signal,
         });
 
-        // Handle Volcengine specific error response
-        if (response.data?.ResponseMetadata?.Error) {
-          const { Code, Message } = response.data.ResponseMetadata.Error;
-          const { RequestId } = response.data.ResponseMetadata;
-          throw new HttpRequestError(
-            "ApiException",
-            `[${Code}] ${Message} (RequestId: ${RequestId})`,
-            response.status,
-            response.data,
-            response
-          );
-        }
+        const responseError = createResponseError(response, validateStsCredentials);
+        if (responseError) throw responseError;
 
         return next({ ...args, response });
       } catch (error) {
         if (error instanceof HttpRequestError) {
           throw error;
         }
-        const errorMessage =
-          error instanceof Error ? error.message : String(error);
-        const status = (error as any).status || (error as any).response?.status;
-        const data = (error as any).data || (error as any).response?.data;
-        const code = (error as any).code;
+        const errorMessage = errorText(error, true);
+        const response = (error as any)?.response;
+        const status = response?.status ?? (error as any)?.status;
+        const data =
+          response?.data !== undefined
+            ? response.data
+            : (error as any)?.data;
+        const code = errorField(error, "code");
+        const details = cloneResponseDetails(errorField(error, "responseDetails")) ||
+          cloneResponseDetails(response?.responseDetails) ||
+          (response ? captureResponseDetails(response) : undefined);
+        const canceled = code === "ERR_CANCELED" || code === "ABORT_ERR" ||
+          errorField(error, "name") === "AbortError" || request.signal?.aborted;
+        if (canceled) {
+          throw new HttpRequestError("Exception", `HTTP request failed: ${errorMessage || "Unknown error"}`,
+            status ?? details?.status_code, data, error, details?.request_id, details,
+            "RequestCanceled", errorMessage);
+        }
+        // Axios also uses ERR_BAD_RESPONSE for complete HTTP 5xx responses.
+        // Uncaptured bytes alone do not prove that a custom handler's read failed.
+        const readInterrupted = decompressionFailures.has(error as object) || (code === "ERR_BAD_RESPONSE" &&
+          (!response || response.request?.res?.complete === false ||
+            (details?.body_captured === true && details.body_complete === false)));
+        if (readInterrupted) {
+          throw new HttpRequestError("Exception", `HTTP request failed: ${errorMessage || "Unknown error"}`,
+            status ?? details?.status_code, data, error, details?.request_id, details,
+            "ReadError", errorMessage);
+        }
 
-        if (status < 200 || status > 299) {
-          throw new HttpRequestError(
-            "ApiException",
-            `HTTP ${status}: ${(error as any).response?.statusText || "Error"}`,
+        if (typeof status === "number") {
+          const responseError = createResponseError({
+            ...response,
             status,
             data,
-            (error as any).response
-          );
+            statusText: response?.statusText || "Error",
+            headers: response?.headers || {},
+          }, validateStsCredentials, true);
+          if (responseError) {
+            // Preserve the original response identity for existing callers.
+            responseError.originalError = response || error;
+            if (response && response !== error) responseError.cause = error;
+            throw responseError;
+          }
         }
 
         // Network Errors
@@ -86,7 +114,7 @@ export function createHttpRequestMiddleware(requestHandler: RequestHandler): {
             `Network error: ${errorMessage}`,
             undefined,
             undefined,
-            error
+            error, undefined, details, "RequestError", errorMessage
           );
         }
 
@@ -105,7 +133,7 @@ export function createHttpRequestMiddleware(requestHandler: RequestHandler): {
             `SSL Error: ${errorMessage}`,
             0,
             undefined,
-            error
+            error, undefined, details, typeof code === "string" ? code : "SSLError", errorMessage
           );
         }
 
@@ -114,7 +142,7 @@ export function createHttpRequestMiddleware(requestHandler: RequestHandler): {
           `HTTP request failed: ${errorMessage || "Unknown error"}`,
           status,
           data,
-          error
+          error, undefined, details, "RequestError", errorMessage
         );
       }
     };

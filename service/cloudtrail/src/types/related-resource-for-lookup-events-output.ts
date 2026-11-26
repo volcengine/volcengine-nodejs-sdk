@@ -24,6 +24,12 @@ export interface RelatedResourceForLookupEventsOutput {
      * @type {string}
      * @memberof RelatedResourceForLookupEventsOutput
      */
+    AccountID?: string;
+
+    /**
+     * @type {string}
+     * @memberof RelatedResourceForLookupEventsOutput
+     */
     IntegratedTrn?: string;
 
     /**

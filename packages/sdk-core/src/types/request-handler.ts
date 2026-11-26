@@ -1,3 +1,4 @@
+import type { ResponseDetails } from "./response-details";
 /**
  * HTTP 请求处理器接口
  * 抽象不同 HTTP 实现（axios、fetch、node-fetch 等）
@@ -12,6 +13,10 @@ export interface HttpResponse<T = any> {
   statusText: string;
   headers: Record<string, string | string[]>;
   data: T;
+  /** Optional adapter snapshot; existing custom handlers need no changes. */
+  responseDetails?: ResponseDetails;
+  /** True when data has already been decoded by the adapter. */
+  dataDecoded?: boolean;
 }
 
 /**

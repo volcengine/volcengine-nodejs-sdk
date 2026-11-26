@@ -36,6 +36,8 @@ import { dotNMiddleware } from "../middlewares/dotn";
 import { shouldRetry, calculateRetryDelay } from "../utils/retry";
 import { resolveHttpOptions } from "../utils/proxy";
 import { validateServiceAndRegion } from "../utils/endpoint-validation";
+import { getRefreshProvider } from "../middlewares/credentials";
+import { stsCredentialExchangeClients } from "../credentials/request-state";
 
 // 未显式设置 host 时 region/service 会参与寻址，必须在任何中间件（含自定义寻址、凭证、签名）之前拒绝非法值。
 function assertEndpointLabels(request: Request): void {
@@ -105,15 +107,25 @@ export class Client {
     );
 
     // Finalize middleware - send actual HTTP request (highest priority within finalizeRequest)
-    const httpRequest = createHttpRequestMiddleware(this.requestHandler);
+    const isCredentialExchange = () => stsCredentialExchangeClients.has(this);
+    const httpRequest = createHttpRequestMiddleware(this.requestHandler, isCredentialExchange);
     this.middlewareStack.add(httpRequest.middleware, httpRequest.options);
 
     // Build middleware - retry logic wraps signing and HTTP sending so each
     // attempt gets fresh retry headers covered by its signature.
     const retry = createRetryMiddleware(
       this.clock,
-      (error) => shouldRetry(error),
+      (error, context) => shouldRetry(
+        error, !isCredentialExchange() && getRefreshProvider(context) !== undefined,
+      ),
       (attempt, retryStrategy) => calculateRetryDelay(attempt, retryStrategy),
+      async (args, context) => {
+        const provider = getRefreshProvider(context) as
+          (Provider & { invalidateCredentials?(): Promise<void> | void }) | undefined;
+        if (isCredentialExchange() || !provider) return;
+        await provider.invalidateCredentials?.();
+        await credentialsMiddleware.middleware(async value => value, context)(args);
+      },
     );
     this.middlewareStack.add(retry.middleware, retry.options);
   }
