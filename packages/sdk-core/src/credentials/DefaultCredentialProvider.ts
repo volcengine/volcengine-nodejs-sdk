@@ -3,6 +3,7 @@ import { EnvironmentVariableCredentialProvider } from "./EnvironmentVariableCred
 import { OidcCredentialProvider } from "./OidcCredentialProvider";
 import { CLIConfigCredentialProvider } from "./CLIConfigCredentialProvider";
 import { EcsRoleCredentialProvider } from "./EcsRoleCredentialProvider";
+import { defaultCredentialSources } from "./request-state";
 
 export interface DefaultCredentialProviderOptions {
   roleName?: string;
@@ -26,6 +27,10 @@ export class DefaultCredentialProvider implements Provider {
   private readonly roleName?: string;
   private readonly reuseLastProviderEnabled: boolean;
   private lastSuccessProvider?: Provider;
+  async invalidateCredentials(): Promise<void> {
+    const provider = this.lastSuccessProvider as (Provider & { invalidateCredentials?(): Promise<void> | void }) | undefined;
+    await provider?.invalidateCredentials?.();
+  }
 
   constructor(optionsOrReuse?: DefaultCredentialProviderOptions | boolean) {
     if (typeof optionsOrReuse === "boolean") {
@@ -72,8 +77,10 @@ export class DefaultCredentialProvider implements Provider {
 
   async resolveCredentials(): Promise<CredentialValue> {
     if (this.reuseLastProviderEnabled && this.lastSuccessProvider) {
+      const provider = this.lastSuccessProvider;
       try {
-        const credentials = await this.lastSuccessProvider.resolveCredentials();
+        const credentials = await provider.resolveCredentials();
+        defaultCredentialSources.set(credentials, provider);
         return credentials;
       } catch (e: any) {
         this.lastSuccessProvider = undefined;
@@ -81,20 +88,20 @@ export class DefaultCredentialProvider implements Provider {
     }
 
     const factories = this.getProviderFactories();
-    const errors: { providerName: string; message: string }[] = [];
+    const errors: { providerName: string; message: string; cause: unknown }[] = [];
 
     for (const { name, create } of factories) {
       try {
         const provider = create();
         const credentials = await provider.resolveCredentials();
-        if (this.reuseLastProviderEnabled) {
-          this.lastSuccessProvider = provider;
-        }
+        defaultCredentialSources.set(credentials, provider);
+        this.lastSuccessProvider = provider;
         return credentials;
       } catch (e: any) {
         errors.push({
           providerName: name,
           message: e?.message ?? String(e),
+          cause: e,
         });
       }
     }
@@ -102,8 +109,8 @@ export class DefaultCredentialProvider implements Provider {
     const details = errors
       .map((e) => `  - ${e.providerName}: ${e.message}`)
       .join("\n");
-    throw new Error(
+    throw Object.assign(new Error(
       `${this.providerName}: 所有凭证 Provider 均未能获取到有效凭证。\n${details}`,
-    );
+    ), { errors: errors.map(error => error.cause) });
   }
 }

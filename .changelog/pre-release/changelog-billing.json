@@ -1,14 +1,15 @@
 {
   "actions": [
-    "ListBillDetail",
-    "ListBillOverviewByProd",
-    "ListSplitBillDetail",
     "ListAmortizedCostBillDaily",
     "ListAmortizedCostBillDetail",
     "ListAmortizedCostBillMonthly",
-    "ListBill"
+    "ListBill",
+    "ListBillDetail",
+    "ListBillOverviewByProd",
+    "ListBcFocusBill",
+    "ListSplitBillDetail"
   ],
-  "description": "BILLING: 修改 ListBillDetail, ListBillOverviewByProd, ListSplitBillDetail, ListAmortizedCostBillDaily, ListAmortizedCostBillDetail, ListAmortizedCostBillMonthly, ListBill",
+  "description": "BILLING: 新增 ListBcFocusBill；修改 ListSplitBillDetail, ListAmortizedCostBillDaily, ListAmortizedCostBillDetail, ListAmortizedCostBillMonthly, ListBill, ListBillDetail, ListBillOverviewByProd",
   "modules": "service/billing",
   "type": "feature"
 }

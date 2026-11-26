@@ -4,8 +4,12 @@ import type {
   MiddlewareFunction,
   MiddlewareStackOptions,
   MiddlewareContext,
+  Request,
 } from "./types";
 import { PRIORITY } from "./priority";
+
+// Track only tokens actually injected by this signer, separately per request.
+const signedSessionTokens = new WeakMap<Request, string>();
 
 export const signerMiddleware: {
   middleware: MiddlewareFunction;
@@ -16,6 +20,13 @@ export const signerMiddleware: {
     const clientConfig = context.clientConfig || {};
 
     if (clientConfig.accessKeyId && clientConfig.secretAccessKey) {
+      const previousToken = signedSessionTokens.get(request);
+      if (previousToken) {
+        request.headers = Object.fromEntries(Object.entries(request.headers || {}).filter(
+          ([name, value]) => name.toLowerCase() !== "x-security-token" || value !== previousToken));
+        signedSessionTokens.delete(request);
+      }
+      const sessionToken = clientConfig.sessionToken;
       // Handle application/x-www-form-urlencoded body serialization
       const contentTypeKey = Object.keys(request.headers || {}).find(
         (k) => k.toLowerCase() === "content-type"
@@ -48,11 +59,12 @@ export const signerMiddleware: {
         serviceName: request.serviceName || "",
         accessKeyId: clientConfig.accessKeyId,
         secretAccessKey: clientConfig.secretAccessKey,
-        sessionToken: clientConfig.sessionToken,
+        sessionToken,
         host: request.host || "",
       });
 
       request.headers = result.headers;
+      if (sessionToken) signedSessionTokens.set(request, sessionToken);
     }
 
     return next(args);

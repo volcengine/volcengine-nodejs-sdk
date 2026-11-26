@@ -1,6 +1,6 @@
 {
   "name": "@volcengine/billing",
-  "version": "1.0.19",
+  "version": "1.0.20",
   "description": "swagger client for @volcengine/billing",
   "license": "Apache-2.0",
   "main": "./dist/cjs/index.js",

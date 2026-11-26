@@ -4,6 +4,7 @@ import type { CredentialValue, Provider } from "./types";
 import type { AssumeRoleWithOIDCParams } from "../types/types";
 import { loadEnv } from "../utils/env";
 import { assertCaFileReadable, buildStsHttpOptions } from "../utils/proxy";
+import { stsCredentialExchangeClients } from "./request-state";
 
 // 缓存类型定义
 interface CredentialsCache {
@@ -133,6 +134,7 @@ export class OidcCredentialProvider implements Provider {
           }),
         });
 
+        stsCredentialExchangeClients.add(client);
         // 读取 OIDC Token 文件内容（异步读取，避免阻塞事件循环）
         let OIDCToken: string;
         try {
@@ -206,5 +208,11 @@ export class OidcCredentialProvider implements Provider {
     pendingRequests[cacheKey] = requestPromise;
 
     return requestPromise;
+  }
+
+  async invalidateCredentials(): Promise<void> {
+    const key = generateCacheKey(this.params);
+    await pendingRequests[key]?.catch(() => {});
+    delete credentialsCache[key];
   }
 }
