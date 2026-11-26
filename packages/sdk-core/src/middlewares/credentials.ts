@@ -1,9 +1,18 @@
-import type { Args, MiddlewareFunction, MiddlewareStackOptions } from "./types";
+import type { Args, MiddlewareContext, MiddlewareFunction, MiddlewareStackOptions } from "./types";
 import { PRIORITY } from "./priority";
 import type { CredentialValue, Provider } from "../credentials/types";
 import { DefaultCredentialProvider } from "../credentials/DefaultCredentialProvider";
 import { loadNodeConfig } from "../utils/env";
 import { StsAssumeRoleProvider } from "../credentials/StsAssumeRoleProvider";
+import { StaticCredentialProvider } from "../credentials/StaticCredentialProvider";
+import { EnvironmentVariableCredentialProvider } from "../credentials/EnvironmentVariableCredentialProvider";
+import { defaultCredentialSources } from "../credentials/request-state";
+
+const refreshProviders = new WeakMap<MiddlewareContext, Provider>();
+
+export function getRefreshProvider(context: MiddlewareContext): Provider | undefined {
+  return refreshProviders.get(context);
+}
 
 /**
  * 凭证中间件。
@@ -23,6 +32,7 @@ export const credentialsMiddleware: {
   middleware: (next, _context) => async (args: Args) => {
     const { clientConfig } = _context;
     const { _jumpCredential } = clientConfig || {};
+    refreshProviders.delete(_context);
 
     if (!clientConfig) {
       return next(args);
@@ -95,6 +105,17 @@ export const credentialsMiddleware: {
       throw new Error(
         `${credentials.providerName || provider.providerName}: 未返回有效凭证`,
       );
+    }
+
+    const source = Object.getPrototypeOf(provider) === DefaultCredentialProvider.prototype
+      ? defaultCredentialSources.get(credentials) ?? provider
+      : provider;
+    // Custom providers, including subclasses, may resolve new credentials
+    // without implementing a cache invalidation hook.
+    const prototype = Object.getPrototypeOf(source);
+    if (prototype !== StaticCredentialProvider.prototype &&
+        prototype !== EnvironmentVariableCredentialProvider.prototype) {
+      refreshProviders.set(_context, source);
     }
 
     // 将解析出的凭证注入 clientConfig，供下游中间件（如签名器）透明使用。
