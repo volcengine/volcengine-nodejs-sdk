@@ -1,9 +1,9 @@
 {
   "actions": [
-    "GetPoolDetailList",
-    "GetPoolQuotaInfo"
+    "UpdateVoicePrint",
+    "CreateVoicePrint"
   ],
-  "description": "TIS: 修改 GetPoolDetailList, GetPoolQuotaInfo",
+  "description": "TIS: 修改 CreateVoicePrint, UpdateVoicePrint",
   "modules": "service/tis",
-  "type": "breaking-change"
+  "type": "feature"
 }
