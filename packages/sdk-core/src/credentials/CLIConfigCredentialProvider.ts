@@ -21,8 +21,10 @@ import {
 
 const DEFAULT_REGION = "cn-beijing";
 const MODE_AK = "ak";
-const MODE_RAM_ROLE_ARN = "ramrolearn";
+// 用 AK/SK 调 STS AssumeRole 扮演 IAM 角色的模式，规范名称为 iamrole。
 const MODE_IAM_ROLE = "iamrole";
+// 兼容别名：ramrolearn 为历史名称，行为与 iamrole 完全相同。
+const MODE_RAM_ROLE_ARN = "ramrolearn";
 
 const MODE_OIDC = "oidc";
 const MODE_ECS_ROLE = "ecsrole";
@@ -239,9 +241,9 @@ export class CLIConfigCredentialProvider implements Provider {
       case "":
       case MODE_AK:
         return this.resolveAK(profile);
-      case MODE_RAM_ROLE_ARN:
       case MODE_IAM_ROLE:
-        return this.resolveRamRoleArn(profile);
+      case MODE_RAM_ROLE_ARN: // 兼容别名
+        return this.resolveIamRole(profile);
       case MODE_OIDC:
         return this.resolveOIDC(profile);
       case MODE_ECS_ROLE:
@@ -275,7 +277,7 @@ export class CLIConfigCredentialProvider implements Provider {
     };
   }
 
-  private resolveRamRoleArn(profile: any): Promise<CredentialValue> {
+  private resolveIamRole(profile: any): Promise<CredentialValue> {
     const accessKeyId: string | undefined = profile["access-key"];
     const secretAccessKey: string | undefined = profile["secret-key"];
     const accountId: string | undefined = this.trimToUndefined(
@@ -292,12 +294,12 @@ export class CLIConfigCredentialProvider implements Provider {
 
     if (!accessKeyId || !secretAccessKey) {
       throw new Error(
-        `${this.providerName}: profile '${this.profileName}' mode is RamRoleArn but access-key/secret-key is not set.`,
+        `${this.providerName}: profile '${this.profileName}' mode is iamrole but access-key/secret-key is not set.`,
       );
     }
     if (!roleTrn) {
       throw new Error(
-        `${this.providerName}: profile '${this.profileName}' mode is RamRoleArn but role-trn (or account-id/role-name) is not set.`,
+        `${this.providerName}: profile '${this.profileName}' mode is iamrole but role-trn (or account-id/role-name) is not set.`,
       );
     }
 
