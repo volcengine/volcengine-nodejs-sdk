@@ -108,6 +108,17 @@ export class CLIOrDefaultCredentialProvider implements Provider {
   resolveCredentials(): Promise<CredentialValue> {
     return this.delegate.resolveCredentials();
   }
+
+  /**
+   * 转发给内部选中的 provider（CLI profile 或默认凭证链），让 Client 在凭证错误后
+   * 发起的强制刷新能穿过本包装层；内部 provider 未实现该方法时不做任何事。
+   */
+  async invalidateCredentials(): Promise<void> {
+    const delegate = this.delegate as Provider & {
+      invalidateCredentials?(): Promise<void> | void;
+    };
+    await delegate.invalidateCredentials?.();
+  }
 }
 
 /** 与 ve 的 defaultProfileNameWithSource 一致：current > VOLCENGINE_PROFILE > VOLCSTACK_PROFILE。 */

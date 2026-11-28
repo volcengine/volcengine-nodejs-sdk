@@ -1,7 +1,14 @@
 import fs from "fs";
 import os from "os";
 import path from "path";
-import { afterEach, beforeEach, describe, expect, it } from "@jest/globals";
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  jest,
+} from "@jest/globals";
 import { CLIOrDefaultCredentialProvider } from "../../src/credentials/CLIOrDefaultCredentialProvider";
 import { CLIConfigCredentialProvider } from "../../src/credentials/CLIConfigCredentialProvider";
 import { DefaultCredentialProvider } from "../../src/credentials/DefaultCredentialProvider";
@@ -219,6 +226,51 @@ describe("CLIOrDefaultCredentialProvider", () => {
       const p = new CLIOrDefaultCredentialProvider();
       expect(p.profileName).toBe("prod");
       expect((await p.resolveCredentials()).accessKeyId).toBe("prod-ak");
+    });
+  });
+
+  describe("invalidateCredentials", () => {
+    afterEach(() => {
+      jest.restoreAllMocks();
+    });
+
+    it("forwards to the selected CLI profile provider", async () => {
+      writeConfig("dev");
+      const p = new CLIOrDefaultCredentialProvider();
+      expect(delegateOf(p)).toBeInstanceOf(CLIConfigCredentialProvider);
+      const spy = jest.spyOn(delegateOf(p), "invalidateCredentials");
+
+      await p.invalidateCredentials();
+
+      expect(spy).toHaveBeenCalledTimes(1);
+    });
+
+    it("forwards to the default credential chain when no profile is selected", async () => {
+      const p = new CLIOrDefaultCredentialProvider();
+      expect(p.usesDefaultChain).toBe(true);
+      expect(delegateOf(p)).toBeInstanceOf(DefaultCredentialProvider);
+      const spy = jest.spyOn(delegateOf(p), "invalidateCredentials");
+
+      await p.invalidateCredentials();
+
+      expect(spy).toHaveBeenCalledTimes(1);
+    });
+
+    it("does nothing when the selected provider does not implement it", async () => {
+      writeConfig("dev");
+      const p = new CLIOrDefaultCredentialProvider();
+      const resolveCredentials = jest.fn(async () => ({
+        accessKeyId: "plain-ak",
+        secretAccessKey: "plain-sk",
+        providerName: "PlainProvider",
+      }));
+      (p as any).delegate = {
+        providerName: "PlainProvider",
+        resolveCredentials,
+      };
+
+      await expect(p.invalidateCredentials()).resolves.toBeUndefined();
+      expect(resolveCredentials).not.toHaveBeenCalled();
     });
   });
 
