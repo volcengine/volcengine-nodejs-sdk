@@ -1,9 +1,23 @@
 {
   "name": "@volcengine/sdk-monorepo",
   "version": "1.0.0",
-  "description": "VolcEngine SDK monorepo",
+  "description": "Volcengine unified Node.js SDK monorepo (@volcengine/*): sdk-core and per-service packages generated from OpenAPI, covering all current cloud services.",
   "license": "Apache-2.0",
   "private": true,
+  "homepage": "https://github.com/volcengine/volcengine-nodejs-sdk#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/volcengine/volcengine-nodejs-sdk.git"
+  },
+  "bugs": {
+    "url": "https://github.com/volcengine/volcengine-nodejs-sdk/issues"
+  },
+  "keywords": [
+    "volcengine",
+    "cloud",
+    "sdk",
+    "nodejs"
+  ],
   "workspaces": [
     "packages/*",
     "service/*",

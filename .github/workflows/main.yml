@@ -51,6 +51,10 @@ jobs:
       - name: Test
         run: pnpm test:core
 
+      # 6.1 元数据卡点：任一子包缺 repository/homepage/bugs/keywords 则发版失败
+      - name: Check package metadata
+        run: node scripts/check-package-metadata.js
+
       # 7. 发布包（core + service）
       #    - 前置检测版本是否已存在，已存在则跳过
       #    - 发布成功后自动打 tag（格式：包名@版本）

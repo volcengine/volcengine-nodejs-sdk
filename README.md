@@ -2,6 +2,11 @@
 
 # Volcengine SDK for Node.js
 
+> 火山引擎统一 Node.js SDK（npm scope `@volcengine/*`），基于 OpenAPI 生成，是 Node.js 唯一官方 SDK 体系。新项目安装 `@volcengine/sdk-core` 并按需加装服务包。
+>
+> - 安装：`pnpm add @volcengine/sdk-core @volcengine/ecs`（npm/yarn 同理，详见下文）
+> - 官方文档：[SDK 接入文档（中文）](./docs/0-Overview-zh.md) | [English](./docs/0-Overview.md)
+
 ## 环境要求
 
 - Node.js >= 18
