@@ -1,6 +1,6 @@
 {
   "name": "@volcengine/clawsentry",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Volcengine clawsentry SDK for Node.js — part of the unified Volcengine Node.js SDK (@volcengine/*). New projects: install @volcengine/sdk-core together with this package.",
   "license": "Apache-2.0",
   "main": "./dist/cjs/index.js",

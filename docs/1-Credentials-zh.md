@@ -15,9 +15,10 @@
 | `OidcCredentialProvider`                | STS AssumeRoleWithOIDC           | 是                  | OIDC 联邦身份      |
 | `SamlCredentialProvider`                | STS AssumeRoleWithSAML           | 是                  | SAML 联邦身份      |
 | `EnvironmentVariableCredentialProvider` | 读取环境变量                     | 否                  | CI/CD、容器注入    |
-| `CLIConfigCredentialProvider`           | 读取 `~/.volcengine/config.json` | 否                  | 复用 CLI 配置      |
+| `CLIConfigCredentialProvider`           | 读取 `~/.volcengine/config.json` | sso / console-login 是 | 复用 CLI 配置      |
 | `EcsRoleCredentialProvider`             | 读取 ECS IMDS                    | 是                  | ECS 实例角色       |
 | `DefaultCredentialProvider`             | 默认链包装                       | 取决于代理 Provider | 业务代码不写 AK/SK |
+| `CLIOrDefaultCredentialProvider`        | CLI profile，否则默认链          | 取决于选中的 Provider | 与 CLI 行为一致    |
 
 ### AK/SK 设置
 
@@ -234,17 +235,113 @@ const client = new ECSClient({
 
 `CLIConfigCredentialProvider` 默认读取 `~/.volcengine/config.json`。
 
-- 配置文件优先级：`VOLCENGINE_CLI_CONFIG_FILE` 环境变量 > 默认路径 `~/.volcengine/config.json`
+- 配置文件优先级：构造参数 `configPath` > `VOLCENGINE_CLI_CONFIG_FILE` 环境变量 > 默认路径 `~/.volcengine/config.json`
+- Profile 优先级：构造参数 `profile` > `VOLCENGINE_PROFILE` / `VOLCSTACK_PROFILE` 环境变量 > 配置文件中的 `current` > `default`
 
 ```typescript
 import { ECSClient } from "@volcengine/ecs";
 import { CLIConfigCredentialProvider } from "@volcengine/sdk-core";
 
 const credentialProvider = new CLIConfigCredentialProvider();
+// 也可以显式指定：new CLIConfigCredentialProvider({ configPath: "/path/to/config.json", profile: "dev" })
 const client = new ECSClient({
   region: "cn-beijing",
   credentialProvider,
 });
+```
+
+#### 运行时刷新行为（sso / console-login）
+
+`sso` 与 `console-login` 模式下，SDK 提供两种刷新方式：
+
+- **默认（`CLIConfigCredentialProvider` / `DefaultCredentialProvider`）：只在内存中刷新**。
+  每次需要续期时，SDK 都会重新读取 `~/.volcengine/login/cache/*.json`
+  （console-login，可用 `VOLCENGINE_LOGIN_CACHE_DIRECTORY` 指定目录）或
+  `~/.volcengine/sso/cache/*.json`（SSO）；缓存中的 `access_token` 尚未进入到期
+  窗口（60 秒）时直接使用，否则用缓存中的 `refresh_token` 调 OAuth 续期，结果只
+  保存在内存中，不写任何文件、不创建锁文件。SSO 模式续期后再调 Portal
+  `GetRoleCredentials` 获取 STS 三元组。
+- **主动刷新（`refreshCliCredentials`）：刷新并写回缓存**。适用于接入 CLI 凭证的
+  命令行工具：在每次命令开始时调用，`access_token` 过期时续期并写回缓存，后续
+  进程（包括默认方式）直接复用，不必每次都刷新。返回值包含 `credentials` 以及
+  `refreshed`、`persisted`、`persistError`。其他模式（如 `ak`）直接返回凭证，
+  `refreshed` 为 `false`。
+
+主动刷新遵循 ve 与各语言 SDK 共用的共享缓存协议（实现见
+[`CLITokenCacheStore.ts`](../packages/sdk-core/src/credentials/CLITokenCacheStore.ts)、
+[`CLIConfigCredentialProvider.ts`](../packages/sdk-core/src/credentials/CLIConfigCredentialProvider.ts)）：
+
+- 刷新 OAuth token 不加锁；写回时持有 `<缓存文件>.lock`（以 O_EXCL 原子创建）。
+  锁已存在时跳过写回；锁文件超过 10 秒（按修改时间）视为残留，删除后再试一次。
+  持锁后重读缓存；rename 前再次确认锁仍归本进程、缓存与持锁重读的内容一致，期间
+  发生 login / logout 则放弃写回（凭证照常返回）。这只能缩小、不能完全消除与
+  login/logout 并发时的窗口：极端时序下，logout 后缓存可能被写回一次，或一次新的
+  login 被覆盖；重新执行 `ve logout` / `ve login` 即可。
+- 缓存已被删除（`ve logout` / `ve sso logout`）则不重建；缓存已被其他进程更新
+  则放弃写回。这两种情况下 `persisted` 为 `false`，`persistError` 为 `undefined`。
+- 写回以磁盘上的最新内容为基底，只替换本次更新的字段，其他字段（包括大整数等
+  未知字段）按原文保留，并通过同目录临时文件 + rename 整文件原子替换；多个进程
+  并发写入时文件始终完整，最后一次替换生效。
+- 目录不可写、磁盘已满等写回失败时，`persistError` 给出原因；返回的凭证仍然
+  可用，缓存文件保持原样，下一个进程会重新刷新。其他进程正在写回时静默跳过。
+- 需要长期复用同一凭证对象（如长时间运行的进程）时，可使用
+  `PersistentCLIConfigCredentialProvider`，后续到期续期同样会写回缓存，写回失败
+  原因可通过 `lastPersistError()` 获取。
+- SDK 不写 `config.json`；SSO 的角色 STS 只保存在内存中。
+- 供 CLI 使用的 `saveTokenCacheFile` / `removeTokenCacheFile`（login / logout）
+  优先级最高：先删除锁文件，再原子写入或删除缓存；`loginTokenCachePath` /
+  `ssoTokenCachePath` 返回与 ve 一致的缓存路径。
+
+两种方式的共同行为：
+
+- **登出**：缓存被删除后，SDK 不会再用内存中的 `refresh_token` 续期；已经取得
+  的 STS 在到期前仍可使用。
+- **refresh_token 失效**：服务端拒绝 `refresh_token` 时，SDK 报错并提示重跑
+  `ve login`（console-login）或 `ve sso login`（SSO）。
+- **并发**：同一 Provider 实例内的并发调用共享同一次解析 / 刷新。
+
+```typescript
+import { refreshCliCredentials } from "@volcengine/sdk-core";
+
+const result = await refreshCliCredentials(); // 默认配置文件；profile 按 VOLCENGINE_PROFILE / VOLCSTACK_PROFILE > current > default 选择
+if (result.persistError) {
+  // 凭证可用，只是未能写回缓存
+}
+console.log(result.credentials.accessKeyId);
+```
+
+### CLI Profile 或默认凭证链 Provider
+
+`CLIOrDefaultCredentialProvider` 按 `ve` CLI 的规则选择凭证：选中 CLI profile 时使用该
+profile，否则回落到 `DefaultCredentialProvider`。适用于需要与 `ve` 行为一致的工具（实现见
+[`CLIOrDefaultCredentialProvider.ts`](../packages/sdk-core/src/credentials/CLIOrDefaultCredentialProvider.ts)）。
+
+选择在构造时一次性完成（参数：`profile`、`configPath`）：
+
+1. 读取配置文件：`configPath` > `VOLCENGINE_CLI_CONFIG_FILE` > `~/.volcengine/config.json`。配置文件不存在、无法读取或
+   不是合法 JSON 对象时视为没有配置，与 `ve` 一致。
+2. `profile` 去除首尾空白后非空即为显式指定：该 profile 必须存在，否则构造时抛出
+   `profile '<name>' not found in config file.`（没有配置文件时同样抛错）。来源为 `explicit`。
+3. 否则依次取配置文件的 `current`、`VOLCENGINE_PROFILE`、`VOLCSTACK_PROFILE` 中第一个非空值
+   （**`current` 优先于环境变量**，与单独使用 `CLIConfigCredentialProvider` 时不同）。
+   该 profile 存在则选中（来源为 `current` / `env:VOLCENGINE_PROFILE` / `env:VOLCSTACK_PROFILE`）；
+   不存在则直接使用默认凭证链，不再尝试下一个候选。
+4. 选中 profile 后由 `CLIConfigCredentialProvider` 解析，并显式传入 profile 名称与配置文件
+   路径，环境变量中的 AK/SK 或 profile 变量都不会覆盖选中的 profile。
+5. 未选中 profile 时：`VOLCENGINE_DISABLE_DEFAULT_CREDENTIALS=true` 则构造时抛错，否则使用
+   `DefaultCredentialProvider`（来源为 `default-chain`）。
+
+实例提供只读属性 `profileName`（使用默认凭证链时为 `null`）、`source` 与 `usesDefaultChain`。
+与其他 Provider 一样只在内存中刷新、不写任何文件；需要写回 CLI token cache 时使用
+`refreshCliCredentials`。
+
+```typescript
+import { ECSClient } from "@volcengine/ecs";
+import { CLIOrDefaultCredentialProvider } from "@volcengine/sdk-core";
+
+const credentialProvider = new CLIOrDefaultCredentialProvider({ profile: process.env.MY_TOOL_PROFILE });
+console.log(credentialProvider.profileName, credentialProvider.source);
+const client = new ECSClient({ region: "cn-beijing", credentialProvider });
 ```
 
 ### ECS Role 凭证 Provider
