@@ -1,6 +1,6 @@
 {
   "name": "@volcengine/speechsaasprod20250521",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "Volcengine speechsaasprod20250521 SDK for Node.js — part of the unified Volcengine Node.js SDK (@volcengine/*). New projects: install @volcengine/sdk-core together with this package.",
   "license": "Apache-2.0",
   "main": "./dist/cjs/index.js",

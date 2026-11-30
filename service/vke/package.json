@@ -1,6 +1,6 @@
 {
   "name": "@volcengine/vke",
-  "version": "1.0.13",
+  "version": "1.0.14",
   "description": "Volcengine vke SDK for Node.js — part of the unified Volcengine Node.js SDK (@volcengine/*). New projects: install @volcengine/sdk-core together with this package.",
   "license": "Apache-2.0",
   "main": "./dist/cjs/index.js",
