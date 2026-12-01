@@ -12,6 +12,7 @@
  * Do not edit the class manually.
  */
 
+import { JsonIndexForUpdateVikingdbIndexInput } from './json-index-for-update-vikingdb-index-input';
  /**
  * 
  *
@@ -49,6 +50,12 @@ export interface UpdateVikingdbIndexRequest {
      * @memberof UpdateVikingdbIndexRequest
      */
     IndexName: string;
+
+    /**
+     * @type {Array<JsonIndexForUpdateVikingdbIndexInput>}
+     * @memberof UpdateVikingdbIndexRequest
+     */
+    JsonIndex?: Array<JsonIndexForUpdateVikingdbIndexInput>;
 
     /**
      * @type {string}

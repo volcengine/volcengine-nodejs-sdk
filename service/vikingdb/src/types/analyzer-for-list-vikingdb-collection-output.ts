@@ -37,4 +37,10 @@ export interface AnalyzerForListVikingdbCollectionOutput {
      * @memberof AnalyzerForListVikingdbCollectionOutput
      */
     Tokenizer?: string;
+
+    /**
+     * @type {Array<string>}
+     * @memberof AnalyzerForListVikingdbCollectionOutput
+     */
+    Tokenizers?: Array<string>;
 }

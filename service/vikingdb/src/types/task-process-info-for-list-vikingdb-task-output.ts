@@ -27,6 +27,12 @@ export interface TaskProcessInfoForListVikingdbTaskOutput {
     ErrorMessage?: string;
 
     /**
+     * @type {string}
+     * @memberof TaskProcessInfoForListVikingdbTaskOutput
+     */
+    EstimatedRemainingTime?: string;
+
+    /**
      * @type {Array<any>}
      * @memberof TaskProcessInfoForListVikingdbTaskOutput
      */
