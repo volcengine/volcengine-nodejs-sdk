@@ -24,13 +24,19 @@ export interface DescribeContainerImageCommitmentsRequest {
      * @type {string}
      * @memberof DescribeContainerImageCommitmentsRequest
      */
-    InstanceIds?: string;
+    InstanceId?: string;
 
     /**
      * @type {string}
      * @memberof DescribeContainerImageCommitmentsRequest
      */
-    MaxResults?: string;
+    InstanceIds?: string;
+
+    /**
+     * @type {number}
+     * @memberof DescribeContainerImageCommitmentsRequest
+     */
+    MaxResults?: number;
 
     /**
      * @type {string}

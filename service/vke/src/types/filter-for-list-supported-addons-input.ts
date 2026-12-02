@@ -75,7 +75,9 @@ export enum FilterForListSupportedAddonsInputCategoriesEnum {
     Network = 'Network',
     Security = 'Security',
     Gpu = 'Gpu',
-    Image = 'Image'
+    Image = 'Image',
+    Core = 'Core',
+    Sandbox = 'Sandbox'
 }
 /**
  * @export
@@ -109,6 +111,11 @@ export enum FilterForListSupportedAddonsInputNecessariesEnum {
  */
 export enum FilterForListSupportedAddonsInputPodNetworkModesEnum {
     Flannel = 'Flannel',
-    VpcCniShared = 'VpcCniShared'
+    VpcCniShared = 'VpcCniShared',
+    VpcCniHybrid = 'VpcCniHybrid',
+    VpcCniDedicated = 'VpcCniDedicated',
+    CalicoBgp = 'CalicoBgp',
+    CalicoVxlan = 'CalicoVxlan',
+    Carma = 'Carma'
 }
 

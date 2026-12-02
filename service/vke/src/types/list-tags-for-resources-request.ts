@@ -65,6 +65,8 @@ export interface ListTagsForResourcesRequest {
 export enum ListTagsForResourcesRequestResourceTypeEnum {
     Cluster = 'Cluster',
     NodePool = 'NodePool',
+    VciInstance = 'vci_instance',
+    Imagecache = 'imagecache',
     BareMachine = 'BareMachine'
 }
 /**

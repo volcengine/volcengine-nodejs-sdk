@@ -56,6 +56,12 @@ export interface UpdateScalingPolicyRequest {
      * @type {string}
      * @memberof UpdateScalingPolicyRequest
      */
+    Name?: string;
+
+    /**
+     * @type {string}
+     * @memberof UpdateScalingPolicyRequest
+     */
     NodePoolId: string;
 
     /**

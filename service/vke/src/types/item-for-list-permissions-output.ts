@@ -130,7 +130,8 @@ export interface ItemForListPermissionsOutput {
 export enum ItemForListPermissionsOutputAuthorizerTypeEnum {
     User = 'User',
     Role = 'Role',
-    Account = 'Account'
+    Account = 'Account',
+    All = 'All'
 }
 /**
  * @export
@@ -139,7 +140,8 @@ export enum ItemForListPermissionsOutputAuthorizerTypeEnum {
 export enum ItemForListPermissionsOutputGranteeTypeEnum {
     User = 'User',
     Role = 'Role',
-    Account = 'Account'
+    Account = 'Account',
+    All = 'All'
 }
 /**
  * @export

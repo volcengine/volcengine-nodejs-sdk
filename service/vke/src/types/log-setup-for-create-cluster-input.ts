@@ -50,6 +50,7 @@ export enum LogSetupForCreateClusterInputLogTypeEnum {
     KubeControllerManager = 'KubeControllerManager',
     CloudControllerManager = 'CloudControllerManager',
     Etcd = 'Etcd',
-    ClusterAutoscaler = 'ClusterAutoscaler'
+    ClusterAutoscaler = 'ClusterAutoscaler',
+    Karpenter = 'Karpenter'
 }
 

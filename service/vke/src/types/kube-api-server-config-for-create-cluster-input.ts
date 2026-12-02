@@ -47,6 +47,12 @@ export interface KubeApiServerConfigForCreateClusterInput {
     FeatureGates?: FeatureGatesForCreateClusterInput;
 
     /**
+     * @type {number}
+     * @memberof KubeApiServerConfigForCreateClusterInput
+     */
+    GoawayChance?: number;
+
+    /**
      * @type {string}
      * @memberof KubeApiServerConfigForCreateClusterInput
      */

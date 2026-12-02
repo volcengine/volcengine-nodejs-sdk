@@ -30,7 +30,7 @@ export interface ResourceTagForListTagsForResourcesOutput {
      * @type {string}
      * @memberof ResourceTagForListTagsForResourcesOutput
      */
-    ResourceType?: string;
+    ResourceType?: ResourceTagForListTagsForResourcesOutputResourceTypeEnum;
 
     /**
      * @type {string}
@@ -48,5 +48,26 @@ export interface ResourceTagForListTagsForResourcesOutput {
      * @type {string}
      * @memberof ResourceTagForListTagsForResourcesOutput
      */
-    Type?: string;
+    Type?: ResourceTagForListTagsForResourcesOutputTypeEnum;
 }
+
+/**
+ * @export
+ * @enum {string}
+ */
+export enum ResourceTagForListTagsForResourcesOutputResourceTypeEnum {
+    Cluster = 'Cluster',
+    NodePool = 'NodePool',
+    VciInstance = 'vci_instance',
+    Imagecache = 'imagecache',
+    BareMachine = 'BareMachine'
+}
+/**
+ * @export
+ * @enum {string}
+ */
+export enum ResourceTagForListTagsForResourcesOutputTypeEnum {
+    System = 'System',
+    Custom = 'Custom'
+}
+

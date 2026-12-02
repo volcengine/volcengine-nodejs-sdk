@@ -35,10 +35,22 @@ export interface ClusterConfigForUpdateClusterConfigInput {
     ApiServerPublicAccessEnabled?: boolean;
 
     /**
+     * @type {boolean}
+     * @memberof ClusterConfigForUpdateClusterConfigInput
+     */
+    AutoUpgradeClusterLevel?: boolean;
+
+    /**
      * @type {ClusterConnectorConfigRequestForUpdateClusterConfigInput}
      * @memberof ClusterConfigForUpdateClusterConfigInput
      */
     ClusterConnectorConfigRequest?: ClusterConnectorConfigRequestForUpdateClusterConfigInput;
+
+    /**
+     * @type {string}
+     * @memberof ClusterConfigForUpdateClusterConfigInput
+     */
+    ClusterLevel?: ClusterConfigForUpdateClusterConfigInputClusterLevelEnum;
 
     /**
      * @type {boolean}
@@ -52,3 +64,20 @@ export interface ClusterConfigForUpdateClusterConfigInput {
      */
     SubnetIds?: Array<string>;
 }
+
+/**
+ * @export
+ * @enum {string}
+ */
+export enum ClusterConfigForUpdateClusterConfigInputClusterLevelEnum {
+    Professional = 'Professional',
+    Platinum = 'Platinum',
+    L = 'L',
+    XL = 'XL',
+    _2XL = '2XL',
+    _4XL = '4XL',
+    _8XL = '8XL',
+    _12XL = '12XL',
+    _16XL = '16XL'
+}
+

@@ -31,5 +31,19 @@ export interface StatusForListAddonsOutput {
      * @type {string}
      * @memberof StatusForListAddonsOutput
      */
-    Phase?: string;
+    Phase?: StatusForListAddonsOutputPhaseEnum;
 }
+
+/**
+ * @export
+ * @enum {string}
+ */
+export enum StatusForListAddonsOutputPhaseEnum {
+    Running = 'Running',
+    Failed = 'Failed',
+    Creating = 'Creating',
+    Deleting = 'Deleting',
+    Updating = 'Updating',
+    None = 'None'
+}
+

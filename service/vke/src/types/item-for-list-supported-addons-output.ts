@@ -25,19 +25,19 @@ export interface ItemForListSupportedAddonsOutput {
      * @type {Array<string>}
      * @memberof ItemForListSupportedAddonsOutput
      */
-    Categories?: Array<string>;
+    Categories?: Array<ItemForListSupportedAddonsOutputCategoriesEnum>;
 
     /**
      * @type {string}
      * @memberof ItemForListSupportedAddonsOutput
      */
-    DeployMode?: string;
+    DeployMode?: ItemForListSupportedAddonsOutputDeployModeEnum;
 
     /**
      * @type {Array<string>}
      * @memberof ItemForListSupportedAddonsOutput
      */
-    DeployNodeTypes?: Array<string>;
+    DeployNodeTypes?: Array<ItemForListSupportedAddonsOutputDeployNodeTypesEnum>;
 
     /**
      * @type {string}
@@ -49,13 +49,13 @@ export interface ItemForListSupportedAddonsOutput {
      * @type {string}
      * @memberof ItemForListSupportedAddonsOutput
      */
-    Necessary?: string;
+    Necessary?: ItemForListSupportedAddonsOutputNecessaryEnum;
 
     /**
      * @type {Array<string>}
      * @memberof ItemForListSupportedAddonsOutput
      */
-    PodNetworkModes?: Array<string>;
+    PodNetworkModes?: Array<ItemForListSupportedAddonsOutputPodNetworkModesEnum>;
 
     /**
      * @type {Array<VersionForListSupportedAddonsOutput>}
@@ -63,3 +63,60 @@ export interface ItemForListSupportedAddonsOutput {
      */
     Versions?: Array<VersionForListSupportedAddonsOutput>;
 }
+
+/**
+ * @export
+ * @enum {string}
+ */
+export enum ItemForListSupportedAddonsOutputCategoriesEnum {
+    Monitor = 'Monitor',
+    Dns = 'Dns',
+    Storage = 'Storage',
+    Scheduler = 'Scheduler',
+    Network = 'Network',
+    Security = 'Security',
+    Gpu = 'Gpu',
+    Image = 'Image',
+    Core = 'Core',
+    Sandbox = 'Sandbox'
+}
+/**
+ * @export
+ * @enum {string}
+ */
+export enum ItemForListSupportedAddonsOutputDeployModeEnum {
+    Managed = 'Managed',
+    Unmanaged = 'Unmanaged'
+}
+/**
+ * @export
+ * @enum {string}
+ */
+export enum ItemForListSupportedAddonsOutputDeployNodeTypesEnum {
+    Node = 'Node',
+    VirtualNode = 'VirtualNode',
+    EdgeNode = 'EdgeNode'
+}
+/**
+ * @export
+ * @enum {string}
+ */
+export enum ItemForListSupportedAddonsOutputNecessaryEnum {
+    Required = 'Required',
+    Recommended = 'Recommended',
+    OnDemand = 'OnDemand'
+}
+/**
+ * @export
+ * @enum {string}
+ */
+export enum ItemForListSupportedAddonsOutputPodNetworkModesEnum {
+    Flannel = 'Flannel',
+    VpcCniShared = 'VpcCniShared',
+    VpcCniHybrid = 'VpcCniHybrid',
+    VpcCniDedicated = 'VpcCniDedicated',
+    CalicoBgp = 'CalicoBgp',
+    CalicoVxlan = 'CalicoVxlan',
+    Carma = 'Carma'
+}
+

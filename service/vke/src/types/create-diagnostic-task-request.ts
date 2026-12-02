@@ -35,6 +35,12 @@ export interface CreateDiagnosticTaskRequest {
     Params?: Array<ParamForCreateDiagnosticTaskInput>;
 
     /**
+     * @type {Array<string>}
+     * @memberof CreateDiagnosticTaskRequest
+     */
+    RuleNames?: Array<string>;
+
+    /**
      * @type {Array<TargetResourceForCreateDiagnosticTaskInput>}
      * @memberof CreateDiagnosticTaskRequest
      */
