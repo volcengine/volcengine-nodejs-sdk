@@ -92,6 +92,8 @@ import { DescribeDBInstanceDetailRequest } from './types/index';
 import { DescribeDBInstanceDetailResponse } from './types/index';
 import { DescribeDBInstanceParamsRequest } from './types/index';
 import { DescribeDBInstanceParamsResponse } from './types/index';
+import { DescribeDBInstanceSSLRequest } from './types/index';
+import { DescribeDBInstanceSSLResponse } from './types/index';
 import { DescribeDBInstanceShardsRequest } from './types/index';
 import { DescribeDBInstanceShardsResponse } from './types/index';
 import { DescribeDBInstanceSlotsRequest } from './types/index';
@@ -136,10 +138,16 @@ import { DescribeTasksRequest } from './types/index';
 import { DescribeTasksResponse } from './types/index';
 import { DescribeZonesRequest } from './types/index';
 import { DescribeZonesResponse } from './types/index';
+import { DisableDBInstanceSSLRequest } from './types/index';
+import { DisableDBInstanceSSLResponse } from './types/index';
 import { DisassociateAllowListRequest } from './types/index';
 import { DisassociateAllowListResponse } from './types/index';
+import { DownloadDBInstanceSSLCertificateRequest } from './types/index';
+import { DownloadDBInstanceSSLCertificateResponse } from './types/index';
 import { EnableDBInstanceHARequest } from './types/index';
 import { EnableDBInstanceHAResponse } from './types/index';
+import { EnableDBInstanceSSLRequest } from './types/index';
+import { EnableDBInstanceSSLResponse } from './types/index';
 import { EnableShardedClusterRequest } from './types/index';
 import { EnableShardedClusterResponse } from './types/index';
 import { ExecutePlannedEventRequest } from './types/index';
@@ -186,6 +194,8 @@ import { ModifyDBInstanceShardNumberRequest } from './types/index';
 import { ModifyDBInstanceShardNumberResponse } from './types/index';
 import { ModifyDBInstanceSubnetRequest } from './types/index';
 import { ModifyDBInstanceSubnetResponse } from './types/index';
+import { ModifyDBInstanceTLSMinVersionRequest } from './types/index';
+import { ModifyDBInstanceTLSMinVersionResponse } from './types/index';
 import { ModifyDBInstanceVisitAddressRequest } from './types/index';
 import { ModifyDBInstanceVisitAddressResponse } from './types/index';
 import { ModifyDBInstanceVpcAuthModeRequest } from './types/index';
@@ -202,6 +212,8 @@ import { ModifyPlannedEventExecuteTimeRequest } from './types/index';
 import { ModifyPlannedEventExecuteTimeResponse } from './types/index';
 import { RemoveTagsFromResourceRequest } from './types/index';
 import { RemoveTagsFromResourceResponse } from './types/index';
+import { RenewDBInstanceSSLCertificateRequest } from './types/index';
+import { RenewDBInstanceSSLCertificateResponse } from './types/index';
 import { RestartDBInstanceProxyRequest } from './types/index';
 import { RestartDBInstanceProxyResponse } from './types/index';
 import { RestartDBInstanceRequest } from './types/index';
@@ -267,6 +279,7 @@ export type DescribeDBInstanceAclCommandsCommandOutput = CommandOutput<DescribeD
 export type DescribeDBInstanceBandwidthPerShardCommandOutput = CommandOutput<DescribeDBInstanceBandwidthPerShardResponse>;
 export type DescribeDBInstanceDetailCommandOutput = CommandOutput<DescribeDBInstanceDetailResponse>;
 export type DescribeDBInstanceParamsCommandOutput = CommandOutput<DescribeDBInstanceParamsResponse>;
+export type DescribeDBInstanceSSLCommandOutput = CommandOutput<DescribeDBInstanceSSLResponse>;
 export type DescribeDBInstanceShardsCommandOutput = CommandOutput<DescribeDBInstanceShardsResponse>;
 export type DescribeDBInstanceSlotsCommandOutput = CommandOutput<DescribeDBInstanceSlotsResponse>;
 export type DescribeDBInstanceSpecsCommandOutput = CommandOutput<DescribeDBInstanceSpecsResponse>;
@@ -289,8 +302,11 @@ export type DescribeSlowLogsCommandOutput = CommandOutput<DescribeSlowLogsRespon
 export type DescribeTagsByResourceCommandOutput = CommandOutput<DescribeTagsByResourceResponse>;
 export type DescribeTasksCommandOutput = CommandOutput<DescribeTasksResponse>;
 export type DescribeZonesCommandOutput = CommandOutput<DescribeZonesResponse>;
+export type DisableDBInstanceSSLCommandOutput = CommandOutput<DisableDBInstanceSSLResponse>;
 export type DisassociateAllowListCommandOutput = CommandOutput<DisassociateAllowListResponse>;
+export type DownloadDBInstanceSSLCertificateCommandOutput = CommandOutput<DownloadDBInstanceSSLCertificateResponse>;
 export type EnableDBInstanceHACommandOutput = CommandOutput<EnableDBInstanceHAResponse>;
+export type EnableDBInstanceSSLCommandOutput = CommandOutput<EnableDBInstanceSSLResponse>;
 export type EnableShardedClusterCommandOutput = CommandOutput<EnableShardedClusterResponse>;
 export type ExecutePlannedEventCommandOutput = CommandOutput<ExecutePlannedEventResponse>;
 export type FlushDBInstanceCommandOutput = CommandOutput<FlushDBInstanceResponse>;
@@ -314,6 +330,7 @@ export type ModifyDBInstancePrivateDNSVisibilityCommandOutput = CommandOutput<Mo
 export type ModifyDBInstanceShardCapacityCommandOutput = CommandOutput<ModifyDBInstanceShardCapacityResponse>;
 export type ModifyDBInstanceShardNumberCommandOutput = CommandOutput<ModifyDBInstanceShardNumberResponse>;
 export type ModifyDBInstanceSubnetCommandOutput = CommandOutput<ModifyDBInstanceSubnetResponse>;
+export type ModifyDBInstanceTLSMinVersionCommandOutput = CommandOutput<ModifyDBInstanceTLSMinVersionResponse>;
 export type ModifyDBInstanceVisitAddressCommandOutput = CommandOutput<ModifyDBInstanceVisitAddressResponse>;
 export type ModifyDBInstanceVpcAuthModeCommandOutput = CommandOutput<ModifyDBInstanceVpcAuthModeResponse>;
 export type ModifyEnterpriseDBInstanceCapacityCommandOutput = CommandOutput<ModifyEnterpriseDBInstanceCapacityResponse>;
@@ -322,6 +339,7 @@ export type ModifyMaintenanceTimeCommandOutput = CommandOutput<ModifyMaintenance
 export type ModifyParameterGroupCommandOutput = CommandOutput<ModifyParameterGroupResponse>;
 export type ModifyPlannedEventExecuteTimeCommandOutput = CommandOutput<ModifyPlannedEventExecuteTimeResponse>;
 export type RemoveTagsFromResourceCommandOutput = CommandOutput<RemoveTagsFromResourceResponse>;
+export type RenewDBInstanceSSLCertificateCommandOutput = CommandOutput<RenewDBInstanceSSLCertificateResponse>;
 export type RestartDBInstanceCommandOutput = CommandOutput<RestartDBInstanceResponse>;
 export type RestartDBInstanceProxyCommandOutput = CommandOutput<RestartDBInstanceProxyResponse>;
 export type RestoreDBInstanceCommandOutput = CommandOutput<RestoreDBInstanceResponse>;
@@ -933,6 +951,21 @@ export class DescribeDBInstanceParamsCommand extends Command<
   }
 }
 /**
+ * Command to DescribeDBInstanceSSL
+ */
+export class DescribeDBInstanceSSLCommand extends Command<
+  DescribeDBInstanceSSLRequest,
+  DescribeDBInstanceSSLCommandOutput,
+  'DescribeDBInstanceSSLCommand'
+> {
+  static readonly metaPath = '/DescribeDBInstanceSSL/2020-12-07/redis/post/application_json/';
+
+  constructor(input: DescribeDBInstanceSSLRequest) {
+    super(input);
+    this.requestConfig = buildRequestConfigFromMetaPath(DescribeDBInstanceSSLCommand.metaPath);
+  }
+}
+/**
  * Command to DescribeDBInstanceShards
  */
 export class DescribeDBInstanceShardsCommand extends Command<
@@ -1263,6 +1296,21 @@ export class DescribeZonesCommand extends Command<
   }
 }
 /**
+ * Command to DisableDBInstanceSSL
+ */
+export class DisableDBInstanceSSLCommand extends Command<
+  DisableDBInstanceSSLRequest,
+  DisableDBInstanceSSLCommandOutput,
+  'DisableDBInstanceSSLCommand'
+> {
+  static readonly metaPath = '/DisableDBInstanceSSL/2020-12-07/redis/post/application_json/';
+
+  constructor(input: DisableDBInstanceSSLRequest) {
+    super(input);
+    this.requestConfig = buildRequestConfigFromMetaPath(DisableDBInstanceSSLCommand.metaPath);
+  }
+}
+/**
  * Command to DisassociateAllowList
  */
 export class DisassociateAllowListCommand extends Command<
@@ -1278,6 +1326,21 @@ export class DisassociateAllowListCommand extends Command<
   }
 }
 /**
+ * Command to DownloadDBInstanceSSLCertificate
+ */
+export class DownloadDBInstanceSSLCertificateCommand extends Command<
+  DownloadDBInstanceSSLCertificateRequest,
+  DownloadDBInstanceSSLCertificateCommandOutput,
+  'DownloadDBInstanceSSLCertificateCommand'
+> {
+  static readonly metaPath = '/DownloadDBInstanceSSLCertificate/2020-12-07/redis/post/application_json/';
+
+  constructor(input: DownloadDBInstanceSSLCertificateRequest) {
+    super(input);
+    this.requestConfig = buildRequestConfigFromMetaPath(DownloadDBInstanceSSLCertificateCommand.metaPath);
+  }
+}
+/**
  * Command to EnableDBInstanceHA
  */
 export class EnableDBInstanceHACommand extends Command<
@@ -1290,6 +1353,21 @@ export class EnableDBInstanceHACommand extends Command<
   constructor(input: EnableDBInstanceHARequest) {
     super(input);
     this.requestConfig = buildRequestConfigFromMetaPath(EnableDBInstanceHACommand.metaPath);
+  }
+}
+/**
+ * Command to EnableDBInstanceSSL
+ */
+export class EnableDBInstanceSSLCommand extends Command<
+  EnableDBInstanceSSLRequest,
+  EnableDBInstanceSSLCommandOutput,
+  'EnableDBInstanceSSLCommand'
+> {
+  static readonly metaPath = '/EnableDBInstanceSSL/2020-12-07/redis/post/application_json/';
+
+  constructor(input: EnableDBInstanceSSLRequest) {
+    super(input);
+    this.requestConfig = buildRequestConfigFromMetaPath(EnableDBInstanceSSLCommand.metaPath);
   }
 }
 /**
@@ -1638,6 +1716,21 @@ export class ModifyDBInstanceSubnetCommand extends Command<
   }
 }
 /**
+ * Command to ModifyDBInstanceTLSMinVersion
+ */
+export class ModifyDBInstanceTLSMinVersionCommand extends Command<
+  ModifyDBInstanceTLSMinVersionRequest,
+  ModifyDBInstanceTLSMinVersionCommandOutput,
+  'ModifyDBInstanceTLSMinVersionCommand'
+> {
+  static readonly metaPath = '/ModifyDBInstanceTLSMinVersion/2020-12-07/redis/post/application_json/';
+
+  constructor(input: ModifyDBInstanceTLSMinVersionRequest) {
+    super(input);
+    this.requestConfig = buildRequestConfigFromMetaPath(ModifyDBInstanceTLSMinVersionCommand.metaPath);
+  }
+}
+/**
  * Command to ModifyDBInstanceVisitAddress
  */
 export class ModifyDBInstanceVisitAddressCommand extends Command<
@@ -1755,6 +1848,21 @@ export class RemoveTagsFromResourceCommand extends Command<
   constructor(input: RemoveTagsFromResourceRequest) {
     super(input);
     this.requestConfig = buildRequestConfigFromMetaPath(RemoveTagsFromResourceCommand.metaPath);
+  }
+}
+/**
+ * Command to RenewDBInstanceSSLCertificate
+ */
+export class RenewDBInstanceSSLCertificateCommand extends Command<
+  RenewDBInstanceSSLCertificateRequest,
+  RenewDBInstanceSSLCertificateCommandOutput,
+  'RenewDBInstanceSSLCertificateCommand'
+> {
+  static readonly metaPath = '/RenewDBInstanceSSLCertificate/2020-12-07/redis/post/application_json/';
+
+  constructor(input: RenewDBInstanceSSLCertificateRequest) {
+    super(input);
+    this.requestConfig = buildRequestConfigFromMetaPath(RenewDBInstanceSSLCertificateCommand.metaPath);
   }
 }
 /**
@@ -1964,6 +2072,7 @@ export default {
   DescribeDBInstanceBandwidthPerShardCommand,
   DescribeDBInstanceDetailCommand,
   DescribeDBInstanceParamsCommand,
+  DescribeDBInstanceSSLCommand,
   DescribeDBInstanceShardsCommand,
   DescribeDBInstanceSlotsCommand,
   DescribeDBInstanceSpecsCommand,
@@ -1986,8 +2095,11 @@ export default {
   DescribeTagsByResourceCommand,
   DescribeTasksCommand,
   DescribeZonesCommand,
+  DisableDBInstanceSSLCommand,
   DisassociateAllowListCommand,
+  DownloadDBInstanceSSLCertificateCommand,
   EnableDBInstanceHACommand,
+  EnableDBInstanceSSLCommand,
   EnableShardedClusterCommand,
   ExecutePlannedEventCommand,
   FlushDBInstanceCommand,
@@ -2011,6 +2123,7 @@ export default {
   ModifyDBInstanceShardCapacityCommand,
   ModifyDBInstanceShardNumberCommand,
   ModifyDBInstanceSubnetCommand,
+  ModifyDBInstanceTLSMinVersionCommand,
   ModifyDBInstanceVisitAddressCommand,
   ModifyDBInstanceVpcAuthModeCommand,
   ModifyEnterpriseDBInstanceCapacityCommand,
@@ -2019,6 +2132,7 @@ export default {
   ModifyParameterGroupCommand,
   ModifyPlannedEventExecuteTimeCommand,
   RemoveTagsFromResourceCommand,
+  RenewDBInstanceSSLCertificateCommand,
   RestartDBInstanceCommand,
   RestartDBInstanceProxyCommand,
   RestoreDBInstanceCommand,

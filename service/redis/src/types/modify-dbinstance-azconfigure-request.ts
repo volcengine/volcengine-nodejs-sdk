@@ -62,4 +62,10 @@ export interface ModifyDBInstanceAZConfigureRequest {
      * @memberof ModifyDBInstanceAZConfigureRequest
      */
     MultiAZ: string;
+
+    /**
+     * @type {number}
+     * @memberof ModifyDBInstanceAZConfigureRequest
+     */
+    RetentionDays?: number;
 }

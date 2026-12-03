@@ -14,6 +14,8 @@
 
 import { CapacityForDescribeDBInstancesOutput } from './capacity-for-describe-dbinstances-output';
 import { TagForDescribeDBInstancesOutput } from './tag-for-describe-dbinstances-output';
+import { VIPsMsplbForDescribeDBInstancesOutput } from './vips-msplb-for-describe-dbinstances-output';
+import { VIPv6sMsplbForDescribeDBInstancesOutput } from './vipv6s-msplb-for-describe-dbinstances-output';
  /**
  * 
  *
@@ -167,10 +169,22 @@ export interface InstanceForDescribeDBInstancesOutput {
     VIP?: string;
 
     /**
+     * @type {Array<VIPsMsplbForDescribeDBInstancesOutput>}
+     * @memberof InstanceForDescribeDBInstancesOutput
+     */
+    VIPs_msplb?: Array<VIPsMsplbForDescribeDBInstancesOutput>;
+
+    /**
      * @type {string}
      * @memberof InstanceForDescribeDBInstancesOutput
      */
     VIPv6?: string;
+
+    /**
+     * @type {Array<VIPv6sMsplbForDescribeDBInstancesOutput>}
+     * @memberof InstanceForDescribeDBInstancesOutput
+     */
+    VIPv6s_msplb?: Array<VIPv6sMsplbForDescribeDBInstancesOutput>;
 
     /**
      * @type {string}

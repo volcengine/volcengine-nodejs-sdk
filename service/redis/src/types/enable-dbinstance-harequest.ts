@@ -61,6 +61,12 @@ export interface EnableDBInstanceHARequest {
      * @type {number}
      * @memberof EnableDBInstanceHARequest
      */
+    RetentionDays?: number;
+
+    /**
+     * @type {number}
+     * @memberof EnableDBInstanceHARequest
+     */
     ShardCapacity?: number;
 
     /**

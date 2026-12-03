@@ -36,6 +36,12 @@ export interface DescribeHotKeysRequest {
      * @type {number}
      * @memberof DescribeHotKeysRequest
      */
+    MinQueryCount?: number;
+
+    /**
+     * @type {number}
+     * @memberof DescribeHotKeysRequest
+     */
     PageSize: number;
 
     /**
