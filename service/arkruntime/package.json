@@ -1,6 +1,6 @@
 {
   "name": "@volcengine/ark-runtime",
-  "version": "1.0.12",
+  "version": "1.0.13",
   "files": [
     "dist",
     "src",
@@ -8,7 +8,7 @@
     "package.json",
     "!dist/tsconfig.tsbuildinfo"
   ],
-  "description": "Ark runtime data-plane client for model inference",
+  "description": "Volcengine Ark Runtime SDK for Node.js — data-plane client for model inference on Volcengine Ark, part of the unified Volcengine Node.js SDK (@volcengine/*).",
   "license": "Apache-2.0",
   "main": "./dist/cjs/index.js",
   "module": "./dist/esm/index.mjs",
@@ -44,5 +44,21 @@
     "ts-jest": "^29.4.5",
     "typescript": "^5.2.2"
   },
-  "sideEffects": false
+  "sideEffects": false,
+  "homepage": "https://github.com/volcengine/volcengine-nodejs-sdk#readme",
+  "bugs": {
+    "url": "https://github.com/volcengine/volcengine-nodejs-sdk/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/volcengine/volcengine-nodejs-sdk.git",
+    "directory": "service/arkruntime"
+  },
+  "keywords": [
+    "volcengine",
+    "cloud",
+    "sdk",
+    "nodejs",
+    "ark-runtime"
+  ]
 }

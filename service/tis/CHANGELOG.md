@@ -1,17 +1,8 @@
 # @volcengine/tis
 
-## 1.0.9
+## 1.0.11
 
 ### Patch Changes
 
-- 添加 proxyUrl、caFile、insecureSkipVerify 参数，支持 STS Proxy
 - Updated dependencies
-  - @volcengine/sdk-core@1.0.4
-
-## 1.0.8
-
-### Patch Changes
-
-- 支持 retry header
-- Updated dependencies
-  - @volcengine/sdk-core@1.0.3
+  - @volcengine/sdk-core@1.0.5

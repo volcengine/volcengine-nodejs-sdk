@@ -1,7 +1,7 @@
 {
   "name": "@volcengine/ga",
-  "version": "1.0.6",
-  "description": "swagger client for @volcengine/ga",
+  "version": "1.0.7",
+  "description": "Volcengine ga SDK for Node.js — part of the unified Volcengine Node.js SDK (@volcengine/*). New projects: install @volcengine/sdk-core together with this package.",
   "license": "Apache-2.0",
   "main": "./dist/cjs/index.js",
   "module": "./dist/esm/index.mjs",
@@ -37,5 +37,21 @@
   "sideEffects": false,
   "publishConfig": {
     "registry": "https://registry.npmjs.org"
-  }
+  },
+  "homepage": "https://github.com/volcengine/volcengine-nodejs-sdk#readme",
+  "bugs": {
+    "url": "https://github.com/volcengine/volcengine-nodejs-sdk/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/volcengine/volcengine-nodejs-sdk.git",
+    "directory": "service/ga"
+  },
+  "keywords": [
+    "volcengine",
+    "cloud",
+    "sdk",
+    "nodejs",
+    "ga"
+  ]
 }

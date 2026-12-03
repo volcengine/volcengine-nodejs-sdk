@@ -12,7 +12,7 @@
  * Do not edit the class manually.
  */
 
-import { EntryListFileForDescribeDataFlowTasksOutput } from './entry-list-file-for-describe-data-flow-tasks-output';
+import { ConvertEntryListFileForDescribeDataFlowTasksOutput } from './convert-entry-list-file-for-describe-data-flow-tasks-output';
 import { LastAccessTimeIntervalForDescribeDataFlowTasksOutput } from './last-access-time-interval-for-describe-data-flow-tasks-output';
  /**
  * 
@@ -29,10 +29,10 @@ export interface EvictRuleForDescribeDataFlowTasksOutput {
     DataType?: EvictRuleForDescribeDataFlowTasksOutputDataTypeEnum;
 
     /**
-     * @type {EntryListFileForDescribeDataFlowTasksOutput}
+     * @type {ConvertEntryListFileForDescribeDataFlowTasksOutput}
      * @memberof EvictRuleForDescribeDataFlowTasksOutput
      */
-    EntryListFile?: EntryListFileForDescribeDataFlowTasksOutput;
+    EntryListFile?: ConvertEntryListFileForDescribeDataFlowTasksOutput;
 
     /**
      * @type {Array<string>}

@@ -12,10 +12,29 @@ export { SamlCredentialProvider } from "./SamlCredentialProvider";
 
 export { OidcCredentialProvider } from "./OidcCredentialProvider";
 
-export { CLIConfigCredentialProvider } from "./CLIConfigCredentialProvider";
+export {
+  CLIConfigCredentialProvider,
+  PersistentCLIConfigCredentialProvider,
+  refreshCliCredentials,
+} from "./CLIConfigCredentialProvider";
+export type {
+  CLIConfigCredentialProviderOptions,
+  RefreshCliCredentialsResult,
+} from "./CLIConfigCredentialProvider";
+export {
+  loginTokenCachePath,
+  ssoTokenCachePath,
+  saveTokenCacheFile,
+  removeTokenCacheFile,
+} from "./CLITokenCacheStore";
 
 export { EcsRoleCredentialProvider } from "./EcsRoleCredentialProvider";
 export type { EcsRoleCredentialProviderOptions } from "./EcsRoleCredentialProvider";
 
 export { DefaultCredentialProvider } from "./DefaultCredentialProvider";
+export { CLIOrDefaultCredentialProvider } from "./CLIOrDefaultCredentialProvider";
+export type {
+  CLIOrDefaultCredentialProviderOptions,
+  CLIProfileSource,
+} from "./CLIOrDefaultCredentialProvider";
 export type { DefaultCredentialProviderOptions } from "./DefaultCredentialProvider";

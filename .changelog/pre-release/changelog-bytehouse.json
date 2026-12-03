@@ -1,0 +1,15 @@
+{
+  "actions": [
+    "DescribeCrossCaches",
+    "DescribeElasticWarehouses",
+    "DescribeInstances",
+    "DescribeServers",
+    "DescribeStorages",
+    "DescribeVirtualWarehouses",
+    "TagResources",
+    "UntagResources"
+  ],
+  "description": "BYTEHOUSE: 新增 TagResources, UntagResources, DescribeCrossCaches, DescribeElasticWarehouses, DescribeInstances, DescribeServers, DescribeStorages, DescribeVirtualWarehouses",
+  "modules": "service/bytehouse",
+  "type": "feature"
+}

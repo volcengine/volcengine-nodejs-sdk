@@ -57,6 +57,27 @@ describe("HttpRequestError", () => {
       expect(error.status).toBe(500);
       expect(error.data).toEqual(data);
       expect(error.originalError).toBe(originalError);
+      expect(error.requestId).toBeUndefined();
+    });
+
+    test("should expose an optional request ID without changing existing properties", () => {
+      const data = "<html>Gateway Timeout</html>";
+      const response = { status: 504, data };
+      const error = new HttpRequestError(
+        "ApiException",
+        "HTTP 504: Gateway Timeout",
+        504,
+        data,
+        response,
+        "gateway-request-id"
+      );
+
+      expect(error.requestId).toBe("gateway-request-id");
+      expect(error.status).toBe(504);
+      expect(error.data).toBe(data);
+      expect(error.originalError).toBe(response);
+      expect(error.message).toBe("HTTP 504: Gateway Timeout");
+      expect(error).toBeInstanceOf(Error);
     });
 
     test("should have proper stack trace", () => {

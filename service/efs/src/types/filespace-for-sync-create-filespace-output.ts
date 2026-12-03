@@ -55,7 +55,7 @@ export interface FilespaceForSyncCreateFilespaceOutput {
      * @type {string}
      * @memberof FilespaceForSyncCreateFilespaceOutput
      */
-    Status?: string;
+    Status?: FilespaceForSyncCreateFilespaceOutputStatusEnum;
 
     /**
      * @type {string}
@@ -87,3 +87,19 @@ export interface FilespaceForSyncCreateFilespaceOutput {
      */
     ZoneName?: string;
 }
+
+/**
+ * @export
+ * @enum {string}
+ */
+export enum FilespaceForSyncCreateFilespaceOutputStatusEnum {
+    Unknown = 'Unknown',
+    Creating = 'Creating',
+    CreateError = 'CreateError',
+    Running = 'Running',
+    Updating = 'Updating',
+    Deleting = 'Deleting',
+    DeleteError = 'DeleteError',
+    Deleted = 'Deleted'
+}
+

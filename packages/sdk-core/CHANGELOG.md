@@ -1,5 +1,11 @@
 # @volcengine/sdk-core
 
+## 1.0.5
+
+### Patch Changes
+
+- CLI profile 支持 iamrole 模式（兼容 ramrolearn）；新增共享 CLI token 缓存回写（refreshCliCredentials、PersistentCLIConfigCredentialProvider）和 CLIOrDefaultCredentialProvider
+
 ## 1.0.4
 
 ### Patch Changes

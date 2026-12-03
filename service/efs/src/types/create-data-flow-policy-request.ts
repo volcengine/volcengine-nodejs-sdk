@@ -15,7 +15,6 @@
 import { AutoEvictRuleForCreateDataFlowPolicyInput } from './auto-evict-rule-for-create-data-flow-policy-input';
 import { AutoExportRuleForCreateDataFlowPolicyInput } from './auto-export-rule-for-create-data-flow-policy-input';
 import { AutoImportRuleForCreateDataFlowPolicyInput } from './auto-import-rule-for-create-data-flow-policy-input';
-import { LazyloadRuleForCreateDataFlowPolicyInput } from './lazyload-rule-for-create-data-flow-policy-input';
  /**
  * 
  *
@@ -52,12 +51,6 @@ export interface CreateDataFlowPolicyRequest {
      * @type {string}
      * @memberof CreateDataFlowPolicyRequest
      */
-    BucketOwner?: string;
-
-    /**
-     * @type {string}
-     * @memberof CreateDataFlowPolicyRequest
-     */
     BucketPrefix?: string;
 
     /**
@@ -89,12 +82,6 @@ export interface CreateDataFlowPolicyRequest {
      * @memberof CreateDataFlowPolicyRequest
      */
     FileSystemPath: string;
-
-    /**
-     * @type {LazyloadRuleForCreateDataFlowPolicyInput}
-     * @memberof CreateDataFlowPolicyRequest
-     */
-    LazyloadRule?: LazyloadRuleForCreateDataFlowPolicyInput;
 }
 
 /**
@@ -102,8 +89,6 @@ export interface CreateDataFlowPolicyRequest {
  * @enum {string}
  */
 export enum CreateDataFlowPolicyRequestConflictPolicyEnum {
-    Skip = 'Skip',
-    KeepLatest = 'KeepLatest',
-    Overwrite = 'Overwrite'
+    KeepLatest = 'KeepLatest'
 }
 

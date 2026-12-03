@@ -18,6 +18,8 @@ import { CancelInstanceRequest } from './types/index';
 import { CancelInstanceResponse } from './types/index';
 import { CertificateAddOrganizationRequest } from './types/index';
 import { CertificateAddOrganizationResponse } from './types/index';
+import { CertificateBatchDeleteInstanceRequest } from './types/index';
+import { CertificateBatchDeleteInstanceResponse } from './types/index';
 import { CertificateDeleteInstanceRequest } from './types/index';
 import { CertificateDeleteInstanceResponse } from './types/index';
 import { CertificateDeleteOrganizationRequest } from './types/index';
@@ -36,6 +38,16 @@ import { CertificateUpdateInstanceRequest } from './types/index';
 import { CertificateUpdateInstanceResponse } from './types/index';
 import { CertificateUpdateOrganizationRequest } from './types/index';
 import { CertificateUpdateOrganizationResponse } from './types/index';
+import { CodeSignCertificateCancelInstanceRequest } from './types/index';
+import { CodeSignCertificateCancelInstanceResponse } from './types/index';
+import { CodeSignCertificateDeleteInstanceRequest } from './types/index';
+import { CodeSignCertificateDeleteInstanceResponse } from './types/index';
+import { CodeSignCertificateGetInstanceRequest } from './types/index';
+import { CodeSignCertificateGetInstanceResponse } from './types/index';
+import { CodeSignCertificateListInstancesRequest } from './types/index';
+import { CodeSignCertificateListInstancesResponse } from './types/index';
+import { CodeSignCertificateQuickPlaceOrderRequest } from './types/index';
+import { CodeSignCertificateQuickPlaceOrderResponse } from './types/index';
 import { ImportCertificateRequest } from './types/index';
 import { ImportCertificateResponse } from './types/index';
 import { ListTagsForResourcesRequest } from './types/index';
@@ -52,6 +64,7 @@ import { UntagResourcesResponse } from './types/index';
 // ============================================================================
 export type CancelInstanceCommandOutput = CommandOutput<CancelInstanceResponse>;
 export type CertificateAddOrganizationCommandOutput = CommandOutput<CertificateAddOrganizationResponse>;
+export type CertificateBatchDeleteInstanceCommandOutput = CommandOutput<CertificateBatchDeleteInstanceResponse>;
 export type CertificateDeleteInstanceCommandOutput = CommandOutput<CertificateDeleteInstanceResponse>;
 export type CertificateDeleteOrganizationCommandOutput = CommandOutput<CertificateDeleteOrganizationResponse>;
 export type CertificateGetDcvParamCommandOutput = CommandOutput<CertificateGetDcvParamResponse>;
@@ -61,12 +74,16 @@ export type CertificateGetOrganizationCommandOutput = CommandOutput<CertificateG
 export type CertificateGetOrganizationListCommandOutput = CommandOutput<CertificateGetOrganizationListResponse>;
 export type CertificateUpdateInstanceCommandOutput = CommandOutput<CertificateUpdateInstanceResponse>;
 export type CertificateUpdateOrganizationCommandOutput = CommandOutput<CertificateUpdateOrganizationResponse>;
+export type CodeSignCertificateCancelInstanceCommandOutput = CommandOutput<CodeSignCertificateCancelInstanceResponse>;
+export type CodeSignCertificateDeleteInstanceCommandOutput = CommandOutput<CodeSignCertificateDeleteInstanceResponse>;
+export type CodeSignCertificateGetInstanceCommandOutput = CommandOutput<CodeSignCertificateGetInstanceResponse>;
+export type CodeSignCertificateListInstancesCommandOutput = CommandOutput<CodeSignCertificateListInstancesResponse>;
+export type CodeSignCertificateQuickPlaceOrderCommandOutput = CommandOutput<CodeSignCertificateQuickPlaceOrderResponse>;
 export type ImportCertificateCommandOutput = CommandOutput<ImportCertificateResponse>;
 export type ListTagsForResourcesCommandOutput = CommandOutput<ListTagsForResourcesResponse>;
 export type QuickApplyCertificateCommandOutput = CommandOutput<QuickApplyCertificateResponse>;
 export type TagResourcesCommandOutput = CommandOutput<TagResourcesResponse>;
 export type UntagResourcesCommandOutput = CommandOutput<UntagResourcesResponse>;
-
 
 /**
  * CERTIFICATESERVICEClient Service Client
@@ -109,6 +126,21 @@ export class CertificateAddOrganizationCommand extends Command<
   constructor(input: CertificateAddOrganizationRequest) {
     super(input);
     this.requestConfig = buildRequestConfigFromMetaPath(CertificateAddOrganizationCommand.metaPath);
+  }
+}
+/**
+ * Command to CertificateBatchDeleteInstance
+ */
+export class CertificateBatchDeleteInstanceCommand extends Command<
+  CertificateBatchDeleteInstanceRequest,
+  CertificateBatchDeleteInstanceCommandOutput,
+  'CertificateBatchDeleteInstanceCommand'
+> {
+  static readonly metaPath = '/CertificateBatchDeleteInstance/2024-10-01/certificate_service/post/application_json/';
+
+  constructor(input: CertificateBatchDeleteInstanceRequest) {
+    super(input);
+    this.requestConfig = buildRequestConfigFromMetaPath(CertificateBatchDeleteInstanceCommand.metaPath);
   }
 }
 /**
@@ -247,6 +279,81 @@ export class CertificateUpdateOrganizationCommand extends Command<
   }
 }
 /**
+ * Command to CodeSignCertificateCancelInstance
+ */
+export class CodeSignCertificateCancelInstanceCommand extends Command<
+  CodeSignCertificateCancelInstanceRequest,
+  CodeSignCertificateCancelInstanceCommandOutput,
+  'CodeSignCertificateCancelInstanceCommand'
+> {
+  static readonly metaPath = '/CodeSignCertificateCancelInstance/2024-10-01/certificate_service/post/application_json/';
+
+  constructor(input: CodeSignCertificateCancelInstanceRequest) {
+    super(input);
+    this.requestConfig = buildRequestConfigFromMetaPath(CodeSignCertificateCancelInstanceCommand.metaPath);
+  }
+}
+/**
+ * Command to CodeSignCertificateDeleteInstance
+ */
+export class CodeSignCertificateDeleteInstanceCommand extends Command<
+  CodeSignCertificateDeleteInstanceRequest,
+  CodeSignCertificateDeleteInstanceCommandOutput,
+  'CodeSignCertificateDeleteInstanceCommand'
+> {
+  static readonly metaPath = '/CodeSignCertificateDeleteInstance/2024-10-01/certificate_service/post/application_json/';
+
+  constructor(input: CodeSignCertificateDeleteInstanceRequest) {
+    super(input);
+    this.requestConfig = buildRequestConfigFromMetaPath(CodeSignCertificateDeleteInstanceCommand.metaPath);
+  }
+}
+/**
+ * Command to CodeSignCertificateGetInstance
+ */
+export class CodeSignCertificateGetInstanceCommand extends Command<
+  CodeSignCertificateGetInstanceRequest,
+  CodeSignCertificateGetInstanceCommandOutput,
+  'CodeSignCertificateGetInstanceCommand'
+> {
+  static readonly metaPath = '/CodeSignCertificateGetInstance/2024-10-01/certificate_service/post/application_json/';
+
+  constructor(input: CodeSignCertificateGetInstanceRequest) {
+    super(input);
+    this.requestConfig = buildRequestConfigFromMetaPath(CodeSignCertificateGetInstanceCommand.metaPath);
+  }
+}
+/**
+ * Command to CodeSignCertificateListInstances
+ */
+export class CodeSignCertificateListInstancesCommand extends Command<
+  CodeSignCertificateListInstancesRequest,
+  CodeSignCertificateListInstancesCommandOutput,
+  'CodeSignCertificateListInstancesCommand'
+> {
+  static readonly metaPath = '/CodeSignCertificateListInstances/2024-10-01/certificate_service/post/application_json/';
+
+  constructor(input: CodeSignCertificateListInstancesRequest) {
+    super(input);
+    this.requestConfig = buildRequestConfigFromMetaPath(CodeSignCertificateListInstancesCommand.metaPath);
+  }
+}
+/**
+ * Command to CodeSignCertificateQuickPlaceOrder
+ */
+export class CodeSignCertificateQuickPlaceOrderCommand extends Command<
+  CodeSignCertificateQuickPlaceOrderRequest,
+  CodeSignCertificateQuickPlaceOrderCommandOutput,
+  'CodeSignCertificateQuickPlaceOrderCommand'
+> {
+  static readonly metaPath = '/CodeSignCertificateQuickPlaceOrder/2024-10-01/certificate_service/post/application_json/';
+
+  constructor(input: CodeSignCertificateQuickPlaceOrderRequest) {
+    super(input);
+    this.requestConfig = buildRequestConfigFromMetaPath(CodeSignCertificateQuickPlaceOrderCommand.metaPath);
+  }
+}
+/**
  * Command to ImportCertificate
  */
 export class ImportCertificateCommand extends Command<
@@ -326,6 +433,7 @@ export default {
   CERTIFICATESERVICEClient,
   CancelInstanceCommand,
   CertificateAddOrganizationCommand,
+  CertificateBatchDeleteInstanceCommand,
   CertificateDeleteInstanceCommand,
   CertificateDeleteOrganizationCommand,
   CertificateGetDcvParamCommand,
@@ -335,6 +443,11 @@ export default {
   CertificateGetOrganizationListCommand,
   CertificateUpdateInstanceCommand,
   CertificateUpdateOrganizationCommand,
+  CodeSignCertificateCancelInstanceCommand,
+  CodeSignCertificateDeleteInstanceCommand,
+  CodeSignCertificateGetInstanceCommand,
+  CodeSignCertificateListInstancesCommand,
+  CodeSignCertificateQuickPlaceOrderCommand,
   ImportCertificateCommand,
   ListTagsForResourcesCommand,
   QuickApplyCertificateCommand,

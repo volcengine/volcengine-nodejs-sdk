@@ -1,7 +1,7 @@
 {
   "name": "@volcengine/sdk-core",
-  "version": "1.0.4",
-  "description": "VolcEngine SDK core package",
+  "version": "1.0.5",
+  "description": "Core runtime for the unified Volcengine Node.js SDK (@volcengine/*): request signing, HTTP transport, retries and shared clients.",
   "license": "Apache-2.0",
   "main": "./dist/cjs/index.js",
   "module": "./dist/esm/index.mjs",
@@ -40,5 +40,21 @@
     "ts-jest": "^29.4.5",
     "typescript": "^5.2.2"
   },
-  "sideEffects": false
+  "sideEffects": false,
+  "homepage": "https://github.com/volcengine/volcengine-nodejs-sdk#readme",
+  "bugs": {
+    "url": "https://github.com/volcengine/volcengine-nodejs-sdk/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/volcengine/volcengine-nodejs-sdk.git",
+    "directory": "packages/sdk-core"
+  },
+  "keywords": [
+    "volcengine",
+    "cloud",
+    "sdk",
+    "nodejs",
+    "sdk-core"
+  ]
 }

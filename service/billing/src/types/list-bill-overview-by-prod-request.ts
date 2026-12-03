@@ -48,7 +48,7 @@ export interface ListBillOverviewByProdRequest {
      * @type {number}
      * @memberof ListBillOverviewByProdRequest
      */
-    Limit: number;
+    Limit?: number;
 
     /**
      * @type {number}

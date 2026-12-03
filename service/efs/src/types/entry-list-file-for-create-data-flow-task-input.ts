@@ -24,12 +24,6 @@ export interface EntryListFileForCreateDataFlowTaskInput {
      * @type {string}
      * @memberof EntryListFileForCreateDataFlowTaskInput
      */
-    DownloadUrl?: string;
-
-    /**
-     * @type {string}
-     * @memberof EntryListFileForCreateDataFlowTaskInput
-     */
     FileBucket?: string;
 
     /**
@@ -37,10 +31,4 @@ export interface EntryListFileForCreateDataFlowTaskInput {
      * @memberof EntryListFileForCreateDataFlowTaskInput
      */
     FileKey?: string;
-
-    /**
-     * @type {string}
-     * @memberof EntryListFileForCreateDataFlowTaskInput
-     */
-    FileName?: string;
 }

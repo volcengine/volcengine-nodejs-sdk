@@ -1,5 +1,11 @@
 # @volcengine/ark-runtime
 
+## 1.0.13
+
+### Patch Changes
+
+- @volcengine/ark@1.0.6
+
 ## 1.0.12
 
 ### Patch Changes

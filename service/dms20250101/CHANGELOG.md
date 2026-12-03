@@ -1,5 +1,12 @@
 # @volcengine/dms20250101
 
+## 1.0.6
+
+### Patch Changes
+
+- Updated dependencies
+  - @volcengine/sdk-core@1.0.5
+
 ## 1.0.5
 
 ### Patch Changes

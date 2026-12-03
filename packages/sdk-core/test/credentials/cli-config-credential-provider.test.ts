@@ -302,6 +302,171 @@ describe("CLIConfigCredentialProvider", () => {
     expect(creds.providerName).toBe("StsAssumeRoleProvider");
   });
 
+  describe("iamrole mode and ramrolearn alias", () => {
+    const CONFIG_PATH = "/mock/home/.volcengine/config.json";
+    const ROLE_TRN = "trn:iam::2000012345:role/demo-role";
+    // 规范值 iamrole + 兼容别名 ramrolearn，以及大小写、首尾空白变体
+    const ROLE_MODES = [
+      "iamrole",
+      "ramrolearn",
+      "IamRole",
+      "RamRoleArn",
+      "IAMROLE",
+      " IAMROLE ",
+      "  ramrolearn  ",
+    ];
+
+    const mockRoleProfile = (profile: Record<string, unknown>) => {
+      process.env.HOME = "/mock/home";
+      (path.resolve as jest.Mock).mockReturnValue(CONFIG_PATH);
+      (fs.existsSync as jest.Mock).mockReturnValue(true);
+      (fs.readFileSync as jest.Mock).mockReturnValue(
+        JSON.stringify({ current: "role", profiles: { role: profile } }),
+      );
+    };
+
+    const resolveError = async (): Promise<Error> => {
+      const provider = new CLIConfigCredentialProvider();
+      try {
+        await provider.resolveCredentials();
+      } catch (err) {
+        return err as Error;
+      }
+      throw new Error("expected resolveCredentials to reject");
+    };
+
+    it.each(ROLE_MODES)(
+      "should delegate mode %p to StsAssumeRoleProvider",
+      async (mode) => {
+        mockRoleProfile({
+          mode,
+          "access-key": "base-ak",
+          "secret-key": "base-sk",
+          "role-trn": ROLE_TRN,
+        });
+
+        const provider = new CLIConfigCredentialProvider();
+        const creds = await provider.resolveCredentials();
+
+        expect(mockStsAssumeRoleProvider).toHaveBeenCalledTimes(1);
+        expect(mockStsAssumeRoleProvider).toHaveBeenCalledWith({
+          accessKeyId: "base-ak",
+          secretAccessKey: "base-sk",
+          roleTrn: ROLE_TRN,
+          region: "cn-beijing",
+          protocol: "https",
+          durationSeconds: 3600,
+        });
+        expect(mockStsResolveCredentials).toHaveBeenCalledTimes(1);
+        expect(creds).toEqual({
+          accessKeyId: "sts-ak",
+          secretAccessKey: "sts-sk",
+          sessionToken: "sts-token",
+          providerName: "StsAssumeRoleProvider",
+        });
+      },
+    );
+
+    it("should build role trn from account-id/role-name in iamrole mode", async () => {
+      mockRoleProfile({
+        mode: "iamrole",
+        "access-key": "base-ak",
+        "secret-key": "base-sk",
+        "account-id": " 2000012345 ",
+        "role-name": "demo-role",
+        region: "cn-shanghai",
+        "disable-ssl": true,
+      });
+
+      const provider = new CLIConfigCredentialProvider();
+      await provider.resolveCredentials();
+
+      expect(mockStsAssumeRoleProvider).toHaveBeenCalledWith({
+        accessKeyId: "base-ak",
+        secretAccessKey: "base-sk",
+        roleTrn: ROLE_TRN,
+        region: "cn-shanghai",
+        protocol: "http",
+        durationSeconds: 3600,
+      });
+    });
+
+    it("should prefer role-trn over account-id/role-name in iamrole mode", async () => {
+      mockRoleProfile({
+        mode: "iamrole",
+        "access-key": "base-ak",
+        "secret-key": "base-sk",
+        "role-trn": ROLE_TRN,
+        "account-id": "2000099999",
+        "role-name": "other-role",
+      });
+
+      const provider = new CLIConfigCredentialProvider();
+      await provider.resolveCredentials();
+
+      expect(mockStsAssumeRoleProvider).toHaveBeenCalledWith(
+        expect.objectContaining({ roleTrn: ROLE_TRN }),
+      );
+    });
+
+    it.each(ROLE_MODES)(
+      "should report iamrole when access-key/secret-key is missing (mode %p)",
+      async (mode) => {
+        mockRoleProfile({
+          mode,
+          "access-key": "base-ak",
+          "role-trn": ROLE_TRN,
+        });
+
+        const err = await resolveError();
+
+        expect(err.message).toBe(
+          "CLIConfigCredentialProvider: profile 'role' mode is iamrole but access-key/secret-key is not set.",
+        );
+        expect(mockStsAssumeRoleProvider).not.toHaveBeenCalled();
+      },
+    );
+
+    it.each(ROLE_MODES)(
+      "should report iamrole when role-trn is missing (mode %p)",
+      async (mode) => {
+        mockRoleProfile({
+          mode,
+          "access-key": "base-ak",
+          "secret-key": "base-sk",
+          // 只有 account-id 没有 role-name，无法拼出 role-trn
+          "account-id": "2000012345",
+        });
+
+        const err = await resolveError();
+
+        expect(err.message).toBe(
+          "CLIConfigCredentialProvider: profile 'role' mode is iamrole but role-trn (or account-id/role-name) is not set.",
+        );
+        expect(mockStsAssumeRoleProvider).not.toHaveBeenCalled();
+      },
+    );
+
+    it.each(["unknown", "iamroletrn", "iamrolearn", "ram-role-arn"])(
+      "should still reject unsupported mode %p",
+      async (mode) => {
+        mockRoleProfile({
+          mode,
+          "access-key": "base-ak",
+          "secret-key": "base-sk",
+          "role-trn": ROLE_TRN,
+        });
+
+        const err = await resolveError();
+
+        expect(err.message).toBe(
+          `CLIConfigCredentialProvider: unsupported mode: ${mode}`,
+        );
+        expect(mockStsAssumeRoleProvider).not.toHaveBeenCalled();
+      },
+    );
+  });
+
   it("should delegate oidc mode to OidcCredentialProvider", async () => {
     process.env.HOME = "/mock/home";
 
@@ -451,7 +616,7 @@ describe("CLIConfigCredentialProvider", () => {
     });
   });
 
-  it("should keep rotated console-login refresh token in memory", async () => {
+  it("should re-read console-login cache from disk on each renewal without writing", async () => {
     process.env.HOME = "/mock/home";
     process.env.VOLCENGINE_LOGIN_CACHE_DIRECTORY = "/mock/login/cache";
     const loginSession = "console-session";
@@ -519,11 +684,7 @@ describe("CLIConfigCredentialProvider", () => {
     (provider as any).requestFormUrlEncoded = requestFormUrlEncoded;
 
     const first = await provider.resolveCredentials();
-    const memoryCache = (provider as any).consoleLoginTokenCaches.get(
-      cachePath,
-    );
-    memoryCache.issued_at = new Date(Date.now() - 60 * 60 * 1000).toISOString();
-    memoryCache.expires_in = 1;
+    // 模拟内存中的 STS 到期：下一次续期必须重新读取磁盘 cache。
     (provider as any).delegate = undefined;
     const second = await provider.resolveCredentials();
 
@@ -544,14 +705,19 @@ describe("CLIConfigCredentialProvider", () => {
       {
         grant_type: "refresh_token",
         client_id: "login-client-id",
-        refresh_token: "rt2",
+        // 默认 provider 不写回 cache，也不在内存中保留轮换后的 refresh_token。
+        refresh_token: "rt1",
       },
     );
     expect((fs.readFileSync as jest.Mock).mock.calls).toEqual([
       ["/mock/home/.volcengine/config.json", { encoding: "utf-8" }],
       [cachePath, { encoding: "utf-8" }],
       ["/mock/home/.volcengine/config.json", { encoding: "utf-8" }],
+      [cachePath, { encoding: "utf-8" }],
     ]);
+    expect(fs.openSync as jest.Mock).not.toHaveBeenCalled();
+    expect(fs.writeFileSync as jest.Mock).not.toHaveBeenCalled();
+    expect(fs.renameSync as jest.Mock).not.toHaveBeenCalled();
   });
 
   it("should cache StsToken credentials and skip re-reading config file on subsequent calls", async () => {

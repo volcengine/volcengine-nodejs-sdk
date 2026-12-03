@@ -55,4 +55,10 @@ export interface CreateVoicePrintRequest {
      * @memberof CreateVoicePrintRequest
      */
     Type?: string;
+
+    /**
+     * @type {string}
+     * @memberof CreateVoicePrintRequest
+     */
+    audioBase64?: string;
 }

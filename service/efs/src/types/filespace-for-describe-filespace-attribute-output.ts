@@ -55,7 +55,7 @@ export interface FilespaceForDescribeFilespaceAttributeOutput {
      * @type {string}
      * @memberof FilespaceForDescribeFilespaceAttributeOutput
      */
-    Status?: string;
+    Status?: FilespaceForDescribeFilespaceAttributeOutputStatusEnum;
 
     /**
      * @type {string}
@@ -87,3 +87,19 @@ export interface FilespaceForDescribeFilespaceAttributeOutput {
      */
     ZoneName?: string;
 }
+
+/**
+ * @export
+ * @enum {string}
+ */
+export enum FilespaceForDescribeFilespaceAttributeOutputStatusEnum {
+    Unknown = 'Unknown',
+    Creating = 'Creating',
+    CreateError = 'CreateError',
+    Running = 'Running',
+    Updating = 'Updating',
+    Deleting = 'Deleting',
+    DeleteError = 'DeleteError',
+    Deleted = 'Deleted'
+}
+

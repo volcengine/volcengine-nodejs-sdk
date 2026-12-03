@@ -15,9 +15,10 @@ To ensure secure resource access, the Volcengine Node.js SDK supports both expli
 | `OidcCredentialProvider`                | STS AssumeRoleWithOIDC           | Yes                       | OIDC federated identity               |
 | `SamlCredentialProvider`                | STS AssumeRoleWithSAML           | Yes                       | SAML federated identity               |
 | `EnvironmentVariableCredentialProvider` | Read environment variables       | No                        | CI/CD, container injection            |
-| `CLIConfigCredentialProvider`           | Read `~/.volcengine/config.json` | No                        | Reuse CLI configuration               |
+| `CLIConfigCredentialProvider`           | Read `~/.volcengine/config.json` | Yes for sso / console-login | Reuse CLI configuration               |
 | `EcsRoleCredentialProvider`             | Read ECS IMDS                    | Yes                       | ECS instance role                     |
 | `DefaultCredentialProvider`             | Default chain wrapper            | Depends on proxy Provider | No AK/SK in business code             |
+| `CLIOrDefaultCredentialProvider`        | CLI profile, else default chain  | Depends on selection      | Behave like the CLI                   |
 
 ### AK/SK Configuration
 
@@ -234,17 +235,136 @@ const client = new ECSClient({
 
 `CLIConfigCredentialProvider` reads from `~/.volcengine/config.json` by default.
 
-- Config file priority: `VOLCENGINE_CLI_CONFIG_FILE` env var > default path `~/.volcengine/config.json`
+- Config file priority: `configPath` constructor option > `VOLCENGINE_CLI_CONFIG_FILE` env var > default path `~/.volcengine/config.json`
+- Profile priority: `profile` constructor option > `VOLCENGINE_PROFILE` / `VOLCSTACK_PROFILE` env var > `current` in the config file > `default`
 
 ```typescript
 import { ECSClient } from "@volcengine/ecs";
 import { CLIConfigCredentialProvider } from "@volcengine/sdk-core";
 
 const credentialProvider = new CLIConfigCredentialProvider();
+// Or explicitly: new CLIConfigCredentialProvider({ configPath: "/path/to/config.json", profile: "dev" })
 const client = new ECSClient({
   region: "cn-beijing",
   credentialProvider,
 });
+```
+
+#### Runtime refresh behavior (sso / console-login)
+
+In `sso` and `console-login` modes the SDK offers two refresh styles:
+
+- **Default (`CLIConfigCredentialProvider` / `DefaultCredentialProvider`): refresh in memory only.**
+  Every renewal re-reads `~/.volcengine/login/cache/*.json` (console-login; the
+  directory can be overridden with `VOLCENGINE_LOGIN_CACHE_DIRECTORY`) or
+  `~/.volcengine/sso/cache/*.json` (SSO). If the cached `access_token` is not
+  within the 60-second expiry window it is used directly; otherwise the cached
+  `refresh_token` is exchanged via OAuth and the result is kept in memory only.
+  No file is written and no lock file is created. In SSO mode the SDK then calls
+  Portal `GetRoleCredentials` to obtain the STS triple.
+- **Explicit refresh (`refreshCliCredentials`): refresh and write back.** Intended
+  for command-line tools that consume CLI credentials: call it at the start of
+  each command. When the `access_token` has expired it is refreshed and written
+  back to the cache, so later processes (including the default style) reuse it
+  instead of refreshing again. The result contains `credentials` plus
+  `refreshed`, `persisted` and `persistError`. Other modes (such as `ak`) return
+  the credentials directly with `refreshed` set to `false`.
+
+Explicit refresh follows the shared cache protocol used by ve and all language
+SDKs (see
+[`CLITokenCacheStore.ts`](../packages/sdk-core/src/credentials/CLITokenCacheStore.ts) and
+[`CLIConfigCredentialProvider.ts`](../packages/sdk-core/src/credentials/CLIConfigCredentialProvider.ts)):
+
+- The OAuth refresh itself is not locked; the write-back holds
+  `<cache file>.lock` (created atomically with O_EXCL). If the lock already
+  exists the write-back is skipped; a lock file older than 10 seconds (by
+  modification time) is treated as stale, removed, and acquisition is retried
+  once. The cache is re-read after the lock is acquired; right before the rename
+  the SDK re-checks that the lock is still its own and the cache is byte-identical
+  to the copy re-read under the lock, and abandons the write-back if a login /
+  logout happened in between (credentials are still returned). This narrows, but
+  cannot fully close, the window against a concurrent login / logout: in rare
+  timing, a cache may reappear once after logout, or one new login may be
+  overwritten; simply run `ve logout` / `ve login` again.
+- If the cache has been removed (`ve logout` / `ve sso logout`) it is not
+  recreated; if another process has already updated it the write-back is
+  abandoned. In both cases `persisted` is `false` and `persistError` is
+  `undefined`.
+- The write-back is based on the latest content on disk, replaces only the
+  fields updated by this refresh, keeps every other field verbatim (including
+  unknown fields such as large integers), and atomically replaces the whole file
+  via a temporary file in the same directory plus rename. Concurrent writers
+  always leave a complete file; the last replacement wins.
+- When the write-back fails (directory not writable, disk full, ...)
+  `persistError` carries the reason. The returned credentials are still valid,
+  the cache file is left untouched, and the next process will refresh again. A
+  write-back in progress by another process is skipped silently.
+- For long-lived credential objects (e.g. long-running processes) use
+  `PersistentCLIConfigCredentialProvider`; later renewals are written back as
+  well, and `lastPersistError()` reports the latest write-back failure.
+- The SDK never writes `config.json`; SSO role STS credentials are kept in
+  memory only.
+- `saveTokenCacheFile` / `removeTokenCacheFile` (for CLI login / logout) take
+  priority: they remove the lock file first, then atomically write or delete the
+  cache. `loginTokenCachePath` / `ssoTokenCachePath` return cache paths
+  consistent with ve.
+
+Common behavior of both styles:
+
+- **Logout**: once the cache is removed, the SDK no longer renews with an
+  in-memory `refresh_token`; STS credentials already obtained remain usable
+  until they expire.
+- **Invalid refresh_token**: when the server rejects the `refresh_token`, the
+  SDK raises an error asking the user to re-run `ve login` (console-login) or
+  `ve sso login` (SSO).
+- **Concurrency**: concurrent calls on the same provider instance share a single
+  resolution / refresh.
+
+```typescript
+import { refreshCliCredentials } from "@volcengine/sdk-core";
+
+const result = await refreshCliCredentials(); // default config file; profile chosen by VOLCENGINE_PROFILE / VOLCSTACK_PROFILE > current > default
+if (result.persistError) {
+  // credentials are usable; only the cache write-back failed
+}
+console.log(result.credentials.accessKeyId);
+```
+
+### CLI Profile or Default Chain Provider
+
+`CLIOrDefaultCredentialProvider` selects credentials the same way the `ve` CLI does:
+it uses a CLI profile when one is selected and falls back to `DefaultCredentialProvider`
+otherwise. It is intended for tools that should behave like `ve` (implementation:
+[`CLIOrDefaultCredentialProvider.ts`](../packages/sdk-core/src/credentials/CLIOrDefaultCredentialProvider.ts)).
+
+Selection happens once, in the constructor (options: `profile`, `configPath`):
+
+1. Load the config file: `configPath` > `VOLCENGINE_CLI_CONFIG_FILE` > `~/.volcengine/config.json`. A missing, unreadable
+   or malformed (non-JSON-object) config file is treated as "no config", like `ve`.
+2. `profile` (trimmed, non-empty) is an explicit selection: the profile must exist, otherwise
+   the constructor throws `profile '<name>' not found in config file.` (also when there is no
+   config file). Source: `explicit`.
+3. Otherwise the first non-empty value of `current` in the config file, `VOLCENGINE_PROFILE`,
+   `VOLCSTACK_PROFILE` is used (**`current` takes precedence over the environment variables**,
+   unlike `CLIConfigCredentialProvider` used on its own). If that profile exists it is
+   selected (source `current` / `env:VOLCENGINE_PROFILE` / `env:VOLCSTACK_PROFILE`); if it does not exist the
+   default chain is used, without trying the next candidate.
+4. A selected profile is resolved by `CLIConfigCredentialProvider` with the profile name and
+   config path passed explicitly, so environment AK/SK or profile variables never override it.
+5. With no selected profile: if `VOLCENGINE_DISABLE_DEFAULT_CREDENTIALS=true` the constructor throws; otherwise
+   `DefaultCredentialProvider` is used (source `default-chain`).
+
+The instance exposes read-only `profileName` (`null` for the default chain), `source` and
+`usesDefaultChain`. Like the other providers it refreshes in memory only and writes no files;
+use `refreshCliCredentials` to write the CLI token cache back.
+
+```typescript
+import { ECSClient } from "@volcengine/ecs";
+import { CLIOrDefaultCredentialProvider } from "@volcengine/sdk-core";
+
+const credentialProvider = new CLIOrDefaultCredentialProvider({ profile: process.env.MY_TOOL_PROFILE });
+console.log(credentialProvider.profileName, credentialProvider.source);
+const client = new ECSClient({ region: "cn-beijing", credentialProvider });
 ```
 
 ### ECS Role Credential Provider

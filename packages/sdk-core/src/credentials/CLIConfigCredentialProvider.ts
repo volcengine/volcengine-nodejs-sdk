@@ -1,4 +1,3 @@
-import crypto from "crypto";
 import fs from "fs";
 import http from "http";
 import https from "https";
@@ -10,11 +9,22 @@ import { OidcCredentialProvider } from "./OidcCredentialProvider";
 import { StsAssumeRoleProvider } from "./StsAssumeRoleProvider";
 import { loadEnv } from "../utils/env";
 import { validateRegion } from "../utils/endpoint-validation";
+import {
+  CONSOLE_LOGIN_BASELINE_KEYS,
+  SSO_BASELINE_KEYS,
+  consoleLoginAccessTokenJson,
+  formatRfc3339,
+  loginTokenCachePath,
+  persistRefreshedToken,
+  ssoTokenCachePath,
+} from "./CLITokenCacheStore";
 
 const DEFAULT_REGION = "cn-beijing";
 const MODE_AK = "ak";
-const MODE_RAM_ROLE_ARN = "ramrolearn";
+// 用 AK/SK 调 STS AssumeRole 扮演 IAM 角色的模式，规范名称为 iamrole。
 const MODE_IAM_ROLE = "iamrole";
+// 兼容别名：ramrolearn 为历史名称，行为与 iamrole 完全相同。
+const MODE_RAM_ROLE_ARN = "ramrolearn";
 
 const MODE_OIDC = "oidc";
 const MODE_ECS_ROLE = "ecsrole";
@@ -30,6 +40,31 @@ const CONSOLE_LOGIN_TOKEN_PATH = "/authorize/oauth/token";
 const PORTAL_ROLE_CREDENTIALS_PATH = "/federation/credentials";
 const PORTAL_TOKEN_HEADER = "x-bd-cloudidentity-bearer-token";
 const EXPIRE_BUFFER_MS = 60_000;
+
+/**
+ * 解析 CLI 配置文件路径（CLIConfigCredentialProvider 与 CLIOrDefaultCredentialProvider 共用）。
+ * 优先级：configPath 参数 > VOLCENGINE_CLI_CONFIG_FILE 环境变量（相对路径基于用户主目录）> ~/.volcengine/config.json。
+ *
+ * @internal
+ */
+export function resolveCliConfigFilePath(configPath?: string): string {
+  if (configPath) {
+    return path.resolve(configPath);
+  }
+  // 兼容 Windows（USERPROFILE）和 Unix（HOME）
+  const homeDir = process.env.HOME || process.env.USERPROFILE;
+  if (!homeDir) {
+    throw new Error(
+      "HOME / USERPROFILE environment variable is not set; unable to locate config file",
+    );
+  }
+  // 优先使用环境变量指定的配置文件路径
+  const configFilePath = loadEnv()?.credentials?.configFilePath;
+  if (configFilePath) {
+    return path.resolve(homeDir, configFilePath);
+  }
+  return path.resolve(homeDir, ".volcengine/config.json");
+}
 
 /**
  * 内部 Provider：将一份带过期时间的 STS 临时凭证缓存为 Provider，
@@ -61,25 +96,89 @@ class ExpiringCredentialDelegate implements Provider {
   }
 }
 
+export interface CLIConfigCredentialProviderOptions {
+  /**
+   * CLI 配置文件路径；未设置时按 VOLCENGINE_CLI_CONFIG_FILE 环境变量 >
+   * ~/.volcengine/config.json 解析。
+   */
+  configPath?: string;
+  /**
+   * profile 名称；未设置时按 VOLCENGINE_PROFILE / VOLCSTACK_PROFILE >
+   * configData.current > default 解析。
+   */
+  profile?: string;
+}
+
+/** refreshCliCredentials 的返回结果。 */
+export interface RefreshCliCredentialsResult {
+  /** 可用的凭证。只要 refreshCliCredentials 未抛错就有效。 */
+  credentials: CredentialValue;
+  /** 本次是否调用了 OAuth refresh；cache 中的 token 仍有效时为 false。 */
+  refreshed: boolean;
+  /** 刷新结果是否已写回 token cache。 */
+  persisted: boolean;
+  /**
+   * 写回失败的原因（如目录不可写、磁盘已满）。凭证本身仍然可用，下一个进程会
+   * 重新刷新。其他进程正在写回、cache 已被 logout 删除或已被其他进程更新时
+   * 不写回，此时 persisted 为 false 且 persistError 为 undefined。
+   */
+  persistError?: Error;
+}
+
+interface RefreshOutcome {
+  refreshed: boolean;
+  persisted: boolean;
+  persistError?: Error;
+}
+
+/** 记录每个 provider 最近一次 console-login / SSO 刷新与写回的结果。 */
+const refreshOutcomes = new WeakMap<
+  CLIConfigCredentialProvider,
+  RefreshOutcome
+>();
+
 /**
  * 从 CLI 配置文件 ~/.volcengine/config.json 读取凭证。
  *
  * 配置文件路径优先级：
- *   1. 环境变量 VOLCENGINE_CLI_CONFIG_FILE（如果设置）
- *   2. ${HOME || USERPROFILE}/.volcengine/config.json
+ *   1. options.configPath（如果设置）
+ *   2. 环境变量 VOLCENGINE_CLI_CONFIG_FILE（如果设置）
+ *   3. ${HOME || USERPROFILE}/.volcengine/config.json
  *
  * Profile 选择：
- *   - VOLCENGINE_PROFILE / VOLCSTACK_PROFILE > configData.current > default
+ *   - options.profile > VOLCENGINE_PROFILE / VOLCSTACK_PROFILE > configData.current > default
  *
  * 按 profile.mode（大小写不敏感）分发，空 mode 等价于 ak。
+ *
+ * sso / console-login 模式：每次需要续期时都从磁盘重新读取 token cache（可复用
+ * ve 或其他进程写回的结果）；cache 中 access_token 未进入 60 秒到期窗口则直接
+ * 使用，否则用 cache 中的 refresh_token 刷新。本类只在内存中保存刷新结果，不写
+ * 任何文件；需要写回 cache 时使用 refreshCliCredentials 或
+ * PersistentCLIConfigCredentialProvider。
  */
 export class CLIConfigCredentialProvider implements Provider {
   readonly providerName = "CLIConfigCredentialProvider";
 
   private delegate?: Provider;
+  private forceCredentialRefresh = false;
+  async invalidateCredentials(): Promise<void> {
+    const delegate = this.delegate as (Provider & { invalidateCredentials?(): Promise<void> | void }) | undefined;
+    await delegate?.invalidateCredentials?.();
+    this.delegate = undefined;
+    this.forceCredentialRefresh = true;
+  }
   private profileName = "default";
-  private readonly consoleLoginTokenCaches = new Map<string, any>();
-  private readonly ssoTokenCaches = new Map<string, any>();
+  private pending?: Promise<CredentialValue>;
+  private readonly options: CLIConfigCredentialProviderOptions;
+
+  constructor(options: CLIConfigCredentialProviderOptions = {}) {
+    this.options = { ...options };
+  }
+
+  /** 为 true 时按共享 cache 协议把刷新后的 token 写回 cache。 */
+  protected persistTokenCache(): boolean {
+    return false;
+  }
 
   async resolveCredentials(): Promise<CredentialValue> {
     if (this.delegate) {
@@ -94,6 +193,17 @@ export class CLIConfigCredentialProvider implements Provider {
       }
     }
 
+    // 进程内并发调用共享同一次解析 / 刷新。
+    if (!this.pending) {
+      this.pending = this.resolveFromConfig().finally(() => {
+        this.pending = undefined;
+      });
+    }
+    return this.pending;
+  }
+
+  private async resolveFromConfig(): Promise<CredentialValue> {
+    refreshOutcomes.set(this, { refreshed: false, persisted: false });
     const configPath = this.resolveConfigPath();
 
     if (!fs.existsSync(configPath)) {
@@ -131,9 +241,9 @@ export class CLIConfigCredentialProvider implements Provider {
       case "":
       case MODE_AK:
         return this.resolveAK(profile);
-      case MODE_RAM_ROLE_ARN:
       case MODE_IAM_ROLE:
-        return this.resolveRamRoleArn(profile);
+      case MODE_RAM_ROLE_ARN: // 兼容别名
+        return this.resolveIamRole(profile);
       case MODE_OIDC:
         return this.resolveOIDC(profile);
       case MODE_ECS_ROLE:
@@ -167,7 +277,7 @@ export class CLIConfigCredentialProvider implements Provider {
     };
   }
 
-  private resolveRamRoleArn(profile: any): Promise<CredentialValue> {
+  private resolveIamRole(profile: any): Promise<CredentialValue> {
     const accessKeyId: string | undefined = profile["access-key"];
     const secretAccessKey: string | undefined = profile["secret-key"];
     const accountId: string | undefined = this.trimToUndefined(
@@ -184,12 +294,12 @@ export class CLIConfigCredentialProvider implements Provider {
 
     if (!accessKeyId || !secretAccessKey) {
       throw new Error(
-        `${this.providerName}: profile '${this.profileName}' mode is RamRoleArn but access-key/secret-key is not set.`,
+        `${this.providerName}: profile '${this.profileName}' mode is iamrole but access-key/secret-key is not set.`,
       );
     }
     if (!roleTrn) {
       throw new Error(
-        `${this.providerName}: profile '${this.profileName}' mode is RamRoleArn but role-trn (or account-id/role-name) is not set.`,
+        `${this.providerName}: profile '${this.profileName}' mode is iamrole but role-trn (or account-id/role-name) is not set.`,
       );
     }
 
@@ -311,7 +421,7 @@ export class CLIConfigCredentialProvider implements Provider {
       DEFAULT_REGION;
     validateRegion(region);
 
-    const cached = this.tryResolveSsoCachedStsToken(profile);
+    const cached = this.forceCredentialRefresh ? undefined : this.tryResolveSsoCachedStsToken(profile);
     if (cached) {
       this.delegate = new ExpiringCredentialDelegate(
         cached.credentials,
@@ -346,13 +456,10 @@ export class CLIConfigCredentialProvider implements Provider {
       sessionName,
     );
 
-    // 与 Python SDK 对齐：仅在内存缓存为空时从磁盘 bootstrap 一次，
-    // 之后复用内存缓存（含轮换后的 refresh_token），SDK 永不写盘。
-    let tokenCache = this.ssoTokenCaches.get(tokenCachePath);
-    if (!tokenCache) {
-      tokenCache = this.loadSsoTokenCache(tokenCachePath);
-      this.ssoTokenCaches.set(tokenCachePath, tokenCache);
-    }
+    // 每次续期都从磁盘重新读取 token cache，复用 ve 或其他进程写回的结果；
+    // cache 已被删除（ve sso logout）时报错，不会用内存中旧的 refresh_token 续期。
+    const { cache: tokenCache, text: tokenCacheText } =
+      this.loadSsoTokenCache(tokenCachePath);
 
     let accessToken = this.trimToUndefined(tokenCache.access_token);
 
@@ -363,14 +470,37 @@ export class CLIConfigCredentialProvider implements Provider {
     }
 
     if (this.isSsoAccessTokenExpired(tokenCache.expires_at, tokenCachePath)) {
-      accessToken = await this.refreshSsoAccessToken(
+      const refreshed = await this.refreshSsoAccessToken(
         tokenCache,
         region,
         tokenCachePath,
       );
+      accessToken = refreshed.accessToken;
+      const outcome = this.markRefreshed();
+      if (this.persistTokenCache()) {
+        // 先写回 OAuth token，再调 Portal；角色 STS 只保存在内存中。
+        const patch: Record<string, string> = {
+          access_token: JSON.stringify(refreshed.accessToken),
+          expires_at: JSON.stringify(refreshed.expiresAt),
+        };
+        if (refreshed.refreshToken) {
+          patch.refresh_token = JSON.stringify(refreshed.refreshToken);
+        }
+        Object.assign(
+          outcome,
+          persistRefreshedToken(
+            tokenCachePath,
+            tokenCacheText,
+            SSO_BASELINE_KEYS,
+            patch,
+          ),
+        );
+      }
     }
 
-    return this.getSsoRoleCredentials(accessToken, profile, region);
+    const credentials = await this.getSsoRoleCredentials(accessToken, profile, region);
+    this.forceCredentialRefresh = false;
+    return credentials;
   }
 
   /**
@@ -430,17 +560,14 @@ export class CLIConfigCredentialProvider implements Provider {
     const cacheDir =
       process.env[LOGIN_CACHE_DIRECTORY_ENV] ||
       path.join(path.dirname(configPath), LOGIN_CACHE_DIR);
-    const cachePath = path.join(
-      cacheDir,
-      `${crypto.createHash("sha1").update(loginSession).digest("hex")}.json`,
-    );
-    let tokenCache = this.consoleLoginTokenCaches.get(cachePath);
-    if (!tokenCache) {
-      tokenCache = this.loadConsoleLoginCache(cachePath);
-      this.consoleLoginTokenCaches.set(cachePath, tokenCache);
-    }
+    const cachePath = loginTokenCachePath(cacheDir, loginSession);
 
-    const cached = this.tryApplyConsoleLoginCache(tokenCache, cachePath);
+    // 每次续期都从磁盘重新读取 login cache，复用 ve 或其他进程写回的结果；
+    // cache 已被删除（ve logout）时报错，不会用内存中旧的 refresh_token 续期。
+    const { cache: tokenCache, text: tokenCacheText } =
+      this.loadConsoleLoginCache(cachePath);
+
+    const cached = this.forceCredentialRefresh ? undefined : this.tryApplyConsoleLoginCache(tokenCache, cachePath);
     if (cached) {
       this.delegate = new ExpiringCredentialDelegate(
         cached.credentials,
@@ -450,44 +577,35 @@ export class CLIConfigCredentialProvider implements Provider {
       return cached.credentials;
     }
 
-    try {
-      return await this.refreshConsoleLoginWithOAuth(tokenCache, cachePath);
-    } catch (err: any) {
-      if (!this.isInvalidGrantError(err)) {
-        throw err;
-      }
-
-      const diskCache = this.loadConsoleLoginCache(cachePath);
-      if (diskCache.refresh_token === tokenCache.refresh_token) {
-        throw new Error(
-          `${this.providerName}: console-login refresh token rejected by signin service (disk cache has the same RT); please run 've login' to re-authenticate. underlying error: ${err.message}`,
-        );
-      }
-
-      tokenCache = diskCache;
-      this.consoleLoginTokenCaches.set(cachePath, tokenCache);
-      const diskCached = this.tryApplyConsoleLoginCache(tokenCache, cachePath);
-      if (diskCached) {
-        this.delegate = new ExpiringCredentialDelegate(
-          diskCached.credentials,
-          diskCached.expiresAtMs,
-          this.providerName,
-        );
-        return diskCached.credentials;
-      }
-      return this.refreshConsoleLoginWithOAuth(tokenCache, cachePath);
-    }
+    const credentials = await this.refreshConsoleLoginWithOAuth(
+      tokenCache,
+      tokenCacheText,
+      cachePath,
+    );
+    this.forceCredentialRefresh = false;
+    return credentials;
   }
 
-  private loadConsoleLoginCache(cachePath: string): any {
-    if (!fs.existsSync(cachePath)) {
+  private loadConsoleLoginCache(cachePath: string): {
+    cache: any;
+    text: string;
+  } {
+    let text: string;
+    try {
+      text = fs.readFileSync(cachePath, { encoding: "utf-8" });
+    } catch (err: any) {
+      if (err?.code === "ENOENT") {
+        throw new Error(
+          `${this.providerName}: console-login token cache file '${cachePath}' does not exist; please run 've login' to re-authenticate.`,
+        );
+      }
       throw new Error(
-        `${this.providerName}: console-login token cache file '${cachePath}' does not exist; please run 've login' to re-authenticate.`,
+        `${this.providerName}: failed to read console-login token cache '${cachePath}': ${err.message}`,
       );
     }
 
     try {
-      return JSON.parse(fs.readFileSync(cachePath, { encoding: "utf-8" }));
+      return { cache: JSON.parse(text), text };
     } catch (err: any) {
       throw new Error(
         `${this.providerName}: failed to parse console-login token cache '${cachePath}': ${err.message}; please run 've login' to re-authenticate.`,
@@ -520,8 +638,13 @@ export class CLIConfigCredentialProvider implements Provider {
     }
   }
 
+  /**
+   * 用 cache 中的 refresh_token 调 OAuth refresh。默认只在内存中使用新 token；
+   * persistTokenCache() 为 true 时再按共享 cache 协议写回（见 CLITokenCacheStore）。
+   */
   private async refreshConsoleLoginWithOAuth(
     tokenCache: any,
+    tokenCacheText: string,
     cachePath: string,
   ): Promise<CredentialValue> {
     const refreshToken = this.trimToUndefined(tokenCache.refresh_token);
@@ -551,10 +674,21 @@ export class CLIConfigCredentialProvider implements Provider {
       requestBody.scope = scope;
     }
 
-    const tokenResp = await this.requestFormUrlEncoded(
-      `${endpoint.replace(/\/+$/, "")}${CONSOLE_LOGIN_TOKEN_PATH}`,
-      requestBody,
-    );
+    const issuedAt = new Date();
+    let tokenResp: any;
+    try {
+      tokenResp = await this.requestFormUrlEncoded(
+        `${endpoint.replace(/\/+$/, "")}${CONSOLE_LOGIN_TOKEN_PATH}`,
+        requestBody,
+      );
+    } catch (err: any) {
+      if (this.isInvalidGrantError(err)) {
+        throw new Error(
+          `${this.providerName}: console-login refresh token has been rejected by signin service; please run 've login' to re-authenticate. underlying error: ${err.message}`,
+        );
+      }
+      throw err;
+    }
     const accessToken = tokenResp.access_token;
     const expiresIn = Number(tokenResp.expires_in);
     if (!accessToken || !expiresIn || expiresIn <= 0) {
@@ -563,32 +697,52 @@ export class CLIConfigCredentialProvider implements Provider {
       );
     }
 
-    // 与 Python SDK 对齐：只更新内存 cache，不写回 CLI cache/config。
-    tokenCache.access_token = accessToken;
-    if (this.trimToUndefined(tokenResp.refresh_token)) {
-      tokenCache.refresh_token = tokenResp.refresh_token;
-    }
-    if (this.trimToUndefined(tokenResp.id_token)) {
-      tokenCache.id_token = tokenResp.id_token;
-    }
-    if (this.trimToUndefined(tokenResp.token_type)) {
-      tokenCache.token_type = tokenResp.token_type;
-    }
-    tokenCache.issued_at = new Date().toISOString();
-    tokenCache.expires_in = expiresIn;
-
-    const refreshed = this.tryApplyConsoleLoginCache(tokenCache, cachePath);
-    if (!refreshed) {
+    let credentials: CredentialValue;
+    try {
+      credentials = this.parseConsoleLoginAccessToken(accessToken, cachePath);
+    } catch {
       throw new Error(
         `${this.providerName}: console-login refresh succeeded but the new access_token could not be parsed into STS credentials`,
       );
     }
     this.delegate = new ExpiringCredentialDelegate(
-      refreshed.credentials,
-      refreshed.expiresAtMs,
+      credentials,
+      issuedAt.getTime() + expiresIn * 1000,
       this.providerName,
     );
-    return refreshed.credentials;
+    const outcome = this.markRefreshed();
+    if (!this.persistTokenCache()) {
+      return credentials;
+    }
+
+    const patch: Record<string, string> = {
+      access_token: consoleLoginAccessTokenJson(accessToken),
+      issued_at: JSON.stringify(formatRfc3339(issuedAt)),
+      expires_in: JSON.stringify(expiresIn),
+    };
+    // refresh_token 等字段仅当服务端返回新值时更新（与 ve cli 行为对齐）。
+    for (const key of ["refresh_token", "token_type", "id_token", "scope"]) {
+      if (this.trimToUndefined(tokenResp[key])) {
+        patch[key] = JSON.stringify(tokenResp[key]);
+      }
+    }
+    Object.assign(
+      outcome,
+      persistRefreshedToken(
+        cachePath,
+        tokenCacheText,
+        CONSOLE_LOGIN_BASELINE_KEYS,
+        patch,
+      ),
+    );
+    return credentials;
+  }
+
+  /** 标记本次解析调用了 OAuth refresh，返回可继续填写写回结果的 outcome。 */
+  private markRefreshed(): RefreshOutcome {
+    const outcome: RefreshOutcome = { refreshed: true, persisted: false };
+    refreshOutcomes.set(this, outcome);
+    return outcome;
   }
 
   private parseConsoleLoginAccessToken(
@@ -662,26 +816,33 @@ export class CLIConfigCredentialProvider implements Provider {
     startUrl: string,
     sessionName: string,
   ): string {
-    const payload = JSON.stringify({
-      start_url: startUrl,
-      session_name: sessionName,
-    });
-    const fileName = `${crypto
-      .createHash("sha1")
-      .update(payload)
-      .digest("hex")}.json`;
-    return path.join(path.dirname(configPath), SSO_CACHE_DIR, fileName);
+    return ssoTokenCachePath(
+      path.join(path.dirname(configPath), SSO_CACHE_DIR),
+      startUrl,
+      sessionName,
+    );
   }
 
-  private loadSsoTokenCache(tokenCachePath: string): any {
-    if (!fs.existsSync(tokenCachePath)) {
+  private loadSsoTokenCache(tokenCachePath: string): {
+    cache: any;
+    text: string;
+  } {
+    let text: string;
+    try {
+      text = fs.readFileSync(tokenCachePath, { encoding: "utf-8" });
+    } catch (err: any) {
+      if (err?.code === "ENOENT") {
+        throw new Error(
+          `${this.providerName}: SSO token cache file not found at '${tokenCachePath}'; please run 've sso login' to re-authenticate.`,
+        );
+      }
       throw new Error(
-        `${this.providerName}: SSO token cache file not found at '${tokenCachePath}'; please run 've sso login' to re-authenticate.`,
+        `${this.providerName}: failed to read SSO token cache '${tokenCachePath}': ${err.message}; please run 've sso login' to re-authenticate.`,
       );
     }
 
     try {
-      return JSON.parse(fs.readFileSync(tokenCachePath, { encoding: "utf-8" }));
+      return { cache: JSON.parse(text), text };
     } catch (err: any) {
       throw new Error(
         `${this.providerName}: failed to parse SSO token cache '${tokenCachePath}': ${err.message}; please run 've sso login' to re-authenticate.`,
@@ -704,14 +865,23 @@ export class CLIConfigCredentialProvider implements Provider {
         `${this.providerName}: failed to parse expires_at in '${tokenCachePath}'; please run 've sso login' to re-authenticate.`,
       );
     }
-    return Date.now() > expiresAtMs;
+    // 与 console-login 一致：进入 60 秒到期窗口即视为过期。
+    return Date.now() >= expiresAtMs - EXPIRE_BUFFER_MS;
   }
 
+  /**
+   * 用 cache 中的 refresh_token 调 OAuth /token 续期，返回新的 token；
+   * 是否写回 cache 由调用方决定。
+   */
   private async refreshSsoAccessToken(
     tokenCache: any,
     region: string,
     tokenCachePath: string,
-  ): Promise<string> {
+  ): Promise<{
+    accessToken: string;
+    expiresAt: string;
+    refreshToken?: string;
+  }> {
     const refreshToken = this.trimToUndefined(tokenCache.refresh_token);
     const clientId = this.trimToUndefined(tokenCache.client_id);
     const clientSecret = this.trimToUndefined(tokenCache.client_secret);
@@ -742,12 +912,22 @@ export class CLIConfigCredentialProvider implements Provider {
     }
 
     const tokenUrl = `https://cloudidentity-oauth.${region}.volces.com${OAUTH_TOKEN_PATH}`;
-    const tokenResp = await this.requestJson("POST", tokenUrl, {
-      grant_type: "refresh_token",
-      client_id: clientId,
-      client_secret: clientSecret,
-      refresh_token: refreshToken,
-    });
+    let tokenResp: any;
+    try {
+      tokenResp = await this.requestJson("POST", tokenUrl, {
+        grant_type: "refresh_token",
+        client_id: clientId,
+        client_secret: clientSecret,
+        refresh_token: refreshToken,
+      });
+    } catch (err: any) {
+      if (this.isInvalidGrantError(err)) {
+        throw new Error(
+          `${this.providerName}: SSO refresh token has been rejected by the authorization server; please run 've sso login' to re-authenticate. underlying error: ${err.message}`,
+        );
+      }
+      throw err;
+    }
 
     const accessToken = this.trimToUndefined(tokenResp.access_token);
     if (!accessToken) {
@@ -761,17 +941,14 @@ export class CLIConfigCredentialProvider implements Provider {
       );
     }
 
-    // 与 Python SDK 对齐：只更新内存 cache（保留轮换后的 refresh_token 供后续刷新周期使用），
-    // 永不写回磁盘，避免与 ve cli 的并发写冲突——ve cli 是唯一写入方。
-    tokenCache.access_token = accessToken;
-    if (this.trimToUndefined(tokenResp.refresh_token)) {
-      tokenCache.refresh_token = tokenResp.refresh_token;
-    }
-    tokenCache.expires_at = new Date(
-      Date.now() + Number(tokenResp.expires_in) * 1000,
-    ).toISOString();
-
-    return accessToken;
+    // refresh_token 仅当服务端返回新值时更新。
+    return {
+      accessToken,
+      expiresAt: formatRfc3339(
+        new Date(Date.now() + Number(tokenResp.expires_in) * 1000),
+      ),
+      refreshToken: this.trimToUndefined(tokenResp.refresh_token),
+    };
   }
 
   private async getSsoRoleCredentials(
@@ -880,7 +1057,10 @@ export class CLIConfigCredentialProvider implements Provider {
               res.statusCode < 200 ||
               res.statusCode >= 300
             ) {
-              reject(new Error(`HTTP ${res.statusCode}: ${raw}`));
+              const error = new Error(`HTTP ${res.statusCode}: ${raw}`) as any;
+              error.statusCode = res.statusCode;
+              error.rawBody = raw;
+              reject(error);
               return;
             }
             try {
@@ -974,28 +1154,19 @@ export class CLIConfigCredentialProvider implements Provider {
 
   /**
    * 解析配置文件路径。
-   * 优先级：VOLCENGINE_CLI_CONFIG_FILE 环境变量 > 默认路径 (~/.volcengine/config.json)
+   * 优先级：options.configPath > VOLCENGINE_CLI_CONFIG_FILE 环境变量 > 默认路径 (~/.volcengine/config.json)
    */
   private resolveConfigPath(): string {
-    // 兼容 Windows（USERPROFILE）和 Unix（HOME）
-    const homeDir = process.env.HOME || process.env.USERPROFILE;
-    if (!homeDir) {
-      throw new Error(
-        `${this.providerName}: HOME / USERPROFILE environment variable is not set; unable to locate config file`,
-      );
+    try {
+      return resolveCliConfigFilePath(this.options.configPath);
+    } catch (err: any) {
+      throw new Error(`${this.providerName}: ${err.message}`);
     }
-    // 优先使用环境变量指定的配置文件路径
-    const envConfig = loadEnv();
-    const configFilePath = envConfig?.credentials?.configFilePath;
-    if (configFilePath) {
-      return path.resolve(homeDir, configFilePath);
-    }
-
-    return path.resolve(homeDir, ".volcengine/config.json");
   }
 
   private resolveProfileName(configData: any): string {
     return (
+      this.trimToUndefined(this.options.profile) ||
       process.env.VOLCENGINE_PROFILE ||
       process.env.VOLCSTACK_PROFILE ||
       configData?.current ||
@@ -1023,4 +1194,49 @@ export class CLIConfigCredentialProvider implements Provider {
     }
     return new Date(timestamp * 1000);
   }
+}
+
+/**
+ * 与 CLIConfigCredentialProvider 相同，但 sso / console-login 模式续期时按共享
+ * cache 协议把刷新后的 token 写回 CLI token cache，供 ve 及其他进程复用。
+ *
+ * 适合长期复用同一凭证对象的调用方：首次获取与后续到期续期都会写回，不必再单独
+ * 调用 refreshCliCredentials。写回失败的原因可通过 lastPersistError() 获取，
+ * 不影响返回的凭证。SDK 不写 config.json；SSO 的角色 STS 只保存在内存中。
+ */
+export class PersistentCLIConfigCredentialProvider extends CLIConfigCredentialProvider {
+  protected persistTokenCache(): boolean {
+    return true;
+  }
+
+  /**
+   * 返回最近一次续期写回 token cache 失败的原因；未失败、未写回（其他进程正在
+   * 写回、cache 已删除或已更新）或非 sso / console-login 模式时为 undefined。
+   */
+  lastPersistError(): Error | undefined {
+    return refreshOutcomes.get(this)?.persistError;
+  }
+}
+
+/**
+ * 主动解析 CLI profile 的凭证；对 console-login 与 SSO 模式，token 过期时用
+ * refresh_token 刷新，并按共享 cache 协议（见 CLITokenCacheStore）写回 token
+ * cache，供 ve 及其他进程复用。其他模式不涉及 token cache，直接返回凭证
+ * （refreshed 为 false）。
+ *
+ * options 的含义与 CLIConfigCredentialProvider 相同。默认的
+ * CLIConfigCredentialProvider / DefaultCredentialProvider 只在内存中刷新，不写回 cache。
+ */
+export async function refreshCliCredentials(
+  options: CLIConfigCredentialProviderOptions = {},
+): Promise<RefreshCliCredentialsResult> {
+  const provider = new PersistentCLIConfigCredentialProvider(options);
+  const credentials = await provider.resolveCredentials();
+  const outcome = refreshOutcomes.get(provider);
+  return {
+    credentials,
+    refreshed: outcome?.refreshed ?? false,
+    persisted: outcome?.persisted ?? false,
+    persistError: outcome?.persistError,
+  };
 }
