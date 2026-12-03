@@ -12,6 +12,7 @@
  * Do not edit the class manually.
  */
 
+import { RegistryProxyConfigForCreateNodePoolInput } from './registry-proxy-config-for-create-node-pool-input';
  /**
  * 
  *
@@ -27,6 +28,12 @@ export interface ContainerdConfigForCreateNodePoolInput {
     ConcurrentLayerFetchBuffer?: number;
 
     /**
+     * @type {Array<string>}
+     * @memberof ContainerdConfigForCreateNodePoolInput
+     */
+    InsecureRegistries?: Array<string>;
+
+    /**
      * @type {number}
      * @memberof ContainerdConfigForCreateNodePoolInput
      */
@@ -37,6 +44,12 @@ export interface ContainerdConfigForCreateNodePoolInput {
      * @memberof ContainerdConfigForCreateNodePoolInput
      */
     MaxConcurrentUnpacks?: number;
+
+    /**
+     * @type {Array<RegistryProxyConfigForCreateNodePoolInput>}
+     * @memberof ContainerdConfigForCreateNodePoolInput
+     */
+    RegistryProxyConfigs?: Array<RegistryProxyConfigForCreateNodePoolInput>;
 
     /**
      * @type {boolean}

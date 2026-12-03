@@ -1,8 +1,30 @@
 {
   "actions": [
-    "GrantPermission"
+    "ListNodePools",
+    "UpgradeNodePools",
+    "CreateKubeconfig",
+    "UpdateClusterConfig",
+    "ListTasks",
+    "DeleteCluster",
+    "CreateScalingPolicy",
+    "ListSupportedAddons",
+    "ListTagsForResources",
+    "CreateDiagnosticTask",
+    "DescribeContainerImageCommitments",
+    "ListSupportedResourceTypes",
+    "ListAddons",
+    "ListPermissions",
+    "ListKubeconfigs",
+    "UpdateNodePoolConfig",
+    "UpdateScalingPolicy",
+    "ListDiagnosticTask",
+    "CreateCluster",
+    "CreateRemedyRule",
+    "CreateNodePool",
+    "ExecContainerImageCommitment",
+    "ListClusters"
   ],
-  "description": "VKE: 修改 GrantPermission",
+  "description": "VKE: 新增 ListTasks；删除 ForwardKubernetesApi；修改 ExecContainerImageCommitment, ListTagsForResources, CreateDiagnosticTask, UpdateScalingPolicy, ListClusters, CreateCluster, CreateScalingPolicy, DeleteCluster, ListNodePools, CreateRemedyRule, ListDiagnosticTask, UpgradeNodePools, DescribeContainerImageCommitments, ListSupportedAddons, ListSupportedResourceTypes, CreateKubeconfig, CreateNodePool, ListAddons, ListPermissions, ListKubeconfigs, UpdateClusterConfig, UpdateNodePoolConfig",
   "modules": "service/vke",
-  "type": "feature"
+  "type": "breaking-change"
 }

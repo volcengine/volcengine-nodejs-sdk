@@ -59,6 +59,7 @@ export enum StatusForListAddonsInputPhaseEnum {
     Failed = 'Failed',
     Creating = 'Creating',
     Deleting = 'Deleting',
-    Updating = 'Updating'
+    Updating = 'Updating',
+    None = 'None'
 }
 

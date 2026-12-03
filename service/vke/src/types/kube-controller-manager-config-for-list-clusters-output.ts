@@ -25,7 +25,37 @@ export interface KubeControllerManagerConfigForListClustersOutput {
      * @type {number}
      * @memberof KubeControllerManagerConfigForListClustersOutput
      */
+    ConcurrentCronJobSyncs?: number;
+
+    /**
+     * @type {number}
+     * @memberof KubeControllerManagerConfigForListClustersOutput
+     */
+    ConcurrentEphemeralVolumeSyncs?: number;
+
+    /**
+     * @type {number}
+     * @memberof KubeControllerManagerConfigForListClustersOutput
+     */
     ConcurrentHorizontalPodAutoscalerSyncs?: number;
+
+    /**
+     * @type {number}
+     * @memberof KubeControllerManagerConfigForListClustersOutput
+     */
+    ConcurrentJobSyncs?: number;
+
+    /**
+     * @type {number}
+     * @memberof KubeControllerManagerConfigForListClustersOutput
+     */
+    ConcurrentResourceQuotaSyncs?: number;
+
+    /**
+     * @type {number}
+     * @memberof KubeControllerManagerConfigForListClustersOutput
+     */
+    ConcurrentServiceAccountTokenSyncs?: number;
 
     /**
      * @type {number}
@@ -34,10 +64,40 @@ export interface KubeControllerManagerConfigForListClustersOutput {
     ConcurrentTTLAfterFinishedSyncs?: number;
 
     /**
+     * @type {string}
+     * @memberof KubeControllerManagerConfigForListClustersOutput
+     */
+    EndpointSliceUpdatesBatchPeriod?: string;
+
+    /**
+     * @type {string}
+     * @memberof KubeControllerManagerConfigForListClustersOutput
+     */
+    EndpointUpdatesBatchPeriod?: string;
+
+    /**
      * @type {ConvertFeatureGatesForListClustersOutput}
      * @memberof KubeControllerManagerConfigForListClustersOutput
      */
     FeatureGates?: ConvertFeatureGatesForListClustersOutput;
+
+    /**
+     * @type {string}
+     * @memberof KubeControllerManagerConfigForListClustersOutput
+     */
+    HorizontalPodAutoscalerCpuInitializationPeriod?: string;
+
+    /**
+     * @type {string}
+     * @memberof KubeControllerManagerConfigForListClustersOutput
+     */
+    HorizontalPodAutoscalerDownscaleStabilization?: string;
+
+    /**
+     * @type {string}
+     * @memberof KubeControllerManagerConfigForListClustersOutput
+     */
+    HorizontalPodAutoscalerInitialReadinessDelay?: string;
 
     /**
      * @type {string}
@@ -80,6 +140,18 @@ export interface KubeControllerManagerConfigForListClustersOutput {
      * @memberof KubeControllerManagerConfigForListClustersOutput
      */
     NodeMonitorGracePeriod?: number;
+
+    /**
+     * @type {string}
+     * @memberof KubeControllerManagerConfigForListClustersOutput
+     */
+    NodeStartupGracePeriod?: string;
+
+    /**
+     * @type {string}
+     * @memberof KubeControllerManagerConfigForListClustersOutput
+     */
+    ResourceQuotaSyncPeriod?: string;
 
     /**
      * @type {number}

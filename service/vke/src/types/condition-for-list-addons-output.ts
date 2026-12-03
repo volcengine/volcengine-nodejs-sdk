@@ -24,5 +24,24 @@ export interface ConditionForListAddonsOutput {
      * @type {string}
      * @memberof ConditionForListAddonsOutput
      */
-    Type?: string;
+    Type?: ConditionForListAddonsOutputTypeEnum;
 }
+
+/**
+ * @export
+ * @enum {string}
+ */
+export enum ConditionForListAddonsOutputTypeEnum {
+    Unknown = 'Unknown',
+    ClusterNotRunning = 'ClusterNotRunning',
+    CrashLoopBackOff = 'CrashLoopBackOff',
+    ImagePullBackOff = 'ImagePullBackOff',
+    SchedulingFailed = 'SchedulingFailed',
+    NameConflict = 'NameConflict',
+    ResourceCleanupFailed = 'ResourceCleanupFailed',
+    ClusterVersionUpgrading = 'ClusterVersionUpgrading',
+    Ok = 'Ok',
+    Degraded = 'Degraded',
+    Progressing = 'Progressing'
+}
+

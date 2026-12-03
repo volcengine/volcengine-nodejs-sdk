@@ -64,8 +64,6 @@ import { DescribeSnapshotsRequest } from './types/index';
 import { DescribeSnapshotsResponse } from './types/index';
 import { ExecContainerImageCommitmentRequest } from './types/index';
 import { ExecContainerImageCommitmentResponse } from './types/index';
-import { ForwardKubernetesApiRequest } from './types/index';
-import { ForwardKubernetesApiResponse } from './types/index';
 import { GetGlobalDefaultDeleteOptionRequest } from './types/index';
 import { GetGlobalDefaultDeleteOptionResponse } from './types/index';
 import { GrantPermissionRequest } from './types/index';
@@ -110,6 +108,8 @@ import { ListSupportedResourceTypesRequest } from './types/index';
 import { ListSupportedResourceTypesResponse } from './types/index';
 import { ListTagsForResourcesRequest } from './types/index';
 import { ListTagsForResourcesResponse } from './types/index';
+import { ListTasksRequest } from './types/index';
+import { ListTasksResponse } from './types/index';
 import { RevokePermissionRequest } from './types/index';
 import { RevokePermissionResponse } from './types/index';
 import { ScaleNodePoolRequest } from './types/index';
@@ -171,7 +171,6 @@ export type DeleteSnapshotCommandOutput = CommandOutput<DeleteSnapshotResponse>;
 export type DescribeContainerImageCommitmentsCommandOutput = CommandOutput<DescribeContainerImageCommitmentsResponse>;
 export type DescribeSnapshotsCommandOutput = CommandOutput<DescribeSnapshotsResponse>;
 export type ExecContainerImageCommitmentCommandOutput = CommandOutput<ExecContainerImageCommitmentResponse>;
-export type ForwardKubernetesApiCommandOutput = CommandOutput<ForwardKubernetesApiResponse>;
 export type GetGlobalDefaultDeleteOptionCommandOutput = CommandOutput<GetGlobalDefaultDeleteOptionResponse>;
 export type GrantPermissionCommandOutput = CommandOutput<GrantPermissionResponse>;
 export type ListAddonsCommandOutput = CommandOutput<ListAddonsResponse>;
@@ -194,6 +193,7 @@ export type ListSupportedGpuDriverVersionsCommandOutput = CommandOutput<ListSupp
 export type ListSupportedImagesCommandOutput = CommandOutput<ListSupportedImagesResponse>;
 export type ListSupportedResourceTypesCommandOutput = CommandOutput<ListSupportedResourceTypesResponse>;
 export type ListTagsForResourcesCommandOutput = CommandOutput<ListTagsForResourcesResponse>;
+export type ListTasksCommandOutput = CommandOutput<ListTasksResponse>;
 export type RevokePermissionCommandOutput = CommandOutput<RevokePermissionResponse>;
 export type ScaleNodePoolCommandOutput = CommandOutput<ScaleNodePoolResponse>;
 export type SetGlobalDefaultDeleteOptionCommandOutput = CommandOutput<SetGlobalDefaultDeleteOptionResponse>;
@@ -600,21 +600,6 @@ export class ExecContainerImageCommitmentCommand extends Command<
   }
 }
 /**
- * Command to ForwardKubernetesApi
- */
-export class ForwardKubernetesApiCommand extends Command<
-  ForwardKubernetesApiRequest,
-  ForwardKubernetesApiCommandOutput,
-  'ForwardKubernetesApiCommand'
-> {
-  static readonly metaPath = '/ForwardKubernetesApi/2022-05-12/vke/post/application_json/';
-
-  constructor(input: ForwardKubernetesApiRequest) {
-    super(input);
-    this.requestConfig = buildRequestConfigFromMetaPath(ForwardKubernetesApiCommand.metaPath);
-  }
-}
-/**
  * Command to GetGlobalDefaultDeleteOption
  */
 export class GetGlobalDefaultDeleteOptionCommand extends Command<
@@ -945,6 +930,21 @@ export class ListTagsForResourcesCommand extends Command<
   }
 }
 /**
+ * Command to ListTasks
+ */
+export class ListTasksCommand extends Command<
+  ListTasksRequest,
+  ListTasksCommandOutput,
+  'ListTasksCommand'
+> {
+  static readonly metaPath = '/ListTasks/2022-05-12/vke/post/application_json/';
+
+  constructor(input: ListTasksRequest) {
+    super(input);
+    this.requestConfig = buildRequestConfigFromMetaPath(ListTasksCommand.metaPath);
+  }
+}
+/**
  * Command to RevokePermission
  */
 export class RevokePermissionCommand extends Command<
@@ -1212,7 +1212,6 @@ export default {
   DescribeContainerImageCommitmentsCommand,
   DescribeSnapshotsCommand,
   ExecContainerImageCommitmentCommand,
-  ForwardKubernetesApiCommand,
   GetGlobalDefaultDeleteOptionCommand,
   GrantPermissionCommand,
   ListAddonsCommand,
@@ -1235,6 +1234,7 @@ export default {
   ListSupportedImagesCommand,
   ListSupportedResourceTypesCommand,
   ListTagsForResourcesCommand,
+  ListTasksCommand,
   RevokePermissionCommand,
   ScaleNodePoolCommand,
   SetGlobalDefaultDeleteOptionCommand,

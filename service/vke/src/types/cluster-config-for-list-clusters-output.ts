@@ -41,6 +41,12 @@ export interface ClusterConfigForListClustersOutput {
     ApiServerPublicAccessEnabled?: boolean;
 
     /**
+     * @type {boolean}
+     * @memberof ClusterConfigForListClustersOutput
+     */
+    AutoUpgradeClusterLevel?: boolean;
+
+    /**
      * @type {string}
      * @memberof ClusterConfigForListClustersOutput
      */

@@ -61,6 +61,12 @@ export interface ItemForListDiagnosticTaskOutput {
     ResultSummaries?: Array<ResultSummaryForListDiagnosticTaskOutput>;
 
     /**
+     * @type {Array<string>}
+     * @memberof ItemForListDiagnosticTaskOutput
+     */
+    RuleNames?: Array<string>;
+
+    /**
      * @type {string}
      * @memberof ItemForListDiagnosticTaskOutput
      */

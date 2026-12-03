@@ -50,6 +50,12 @@ export interface CreateScalingPolicyRequest {
      * @type {string}
      * @memberof CreateScalingPolicyRequest
      */
+    Name?: string;
+
+    /**
+     * @type {string}
+     * @memberof CreateScalingPolicyRequest
+     */
     NodePoolId: string;
 
     /**

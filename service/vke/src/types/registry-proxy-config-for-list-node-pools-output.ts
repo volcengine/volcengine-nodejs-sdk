@@ -16,19 +16,19 @@
  * 
  *
  * @export
- * @interface ForwardKubernetesApiResponse
+ * @interface RegistryProxyConfigForListNodePoolsOutput
  */
-export interface ForwardKubernetesApiResponse {
+export interface RegistryProxyConfigForListNodePoolsOutput {
+
+    /**
+     * @type {Array<string>}
+     * @memberof RegistryProxyConfigForListNodePoolsOutput
+     */
+    ProxyEndpoints?: Array<string>;
 
     /**
      * @type {string}
-     * @memberof ForwardKubernetesApiResponse
+     * @memberof RegistryProxyConfigForListNodePoolsOutput
      */
-    Body?: string;
-
-    /**
-     * @type {number}
-     * @memberof ForwardKubernetesApiResponse
-     */
-    Code?: number;
+    Registry?: string;
 }

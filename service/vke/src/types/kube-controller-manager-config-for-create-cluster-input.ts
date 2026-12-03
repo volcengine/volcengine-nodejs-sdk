@@ -25,7 +25,37 @@ export interface KubeControllerManagerConfigForCreateClusterInput {
      * @type {number}
      * @memberof KubeControllerManagerConfigForCreateClusterInput
      */
+    ConcurrentCronJobSyncs?: number;
+
+    /**
+     * @type {number}
+     * @memberof KubeControllerManagerConfigForCreateClusterInput
+     */
+    ConcurrentEphemeralVolumeSyncs?: number;
+
+    /**
+     * @type {number}
+     * @memberof KubeControllerManagerConfigForCreateClusterInput
+     */
     ConcurrentHorizontalPodAutoscalerSyncs?: number;
+
+    /**
+     * @type {number}
+     * @memberof KubeControllerManagerConfigForCreateClusterInput
+     */
+    ConcurrentJobSyncs?: number;
+
+    /**
+     * @type {number}
+     * @memberof KubeControllerManagerConfigForCreateClusterInput
+     */
+    ConcurrentResourceQuotaSyncs?: number;
+
+    /**
+     * @type {number}
+     * @memberof KubeControllerManagerConfigForCreateClusterInput
+     */
+    ConcurrentServiceAccountTokenSyncs?: number;
 
     /**
      * @type {number}
@@ -34,10 +64,40 @@ export interface KubeControllerManagerConfigForCreateClusterInput {
     ConcurrentTTLAfterFinishedSyncs?: number;
 
     /**
+     * @type {string}
+     * @memberof KubeControllerManagerConfigForCreateClusterInput
+     */
+    EndpointSliceUpdatesBatchPeriod?: string;
+
+    /**
+     * @type {string}
+     * @memberof KubeControllerManagerConfigForCreateClusterInput
+     */
+    EndpointUpdatesBatchPeriod?: string;
+
+    /**
      * @type {ConvertFeatureGatesForCreateClusterInput}
      * @memberof KubeControllerManagerConfigForCreateClusterInput
      */
     FeatureGates?: ConvertFeatureGatesForCreateClusterInput;
+
+    /**
+     * @type {string}
+     * @memberof KubeControllerManagerConfigForCreateClusterInput
+     */
+    HorizontalPodAutoscalerCpuInitializationPeriod?: string;
+
+    /**
+     * @type {string}
+     * @memberof KubeControllerManagerConfigForCreateClusterInput
+     */
+    HorizontalPodAutoscalerDownscaleStabilization?: string;
+
+    /**
+     * @type {string}
+     * @memberof KubeControllerManagerConfigForCreateClusterInput
+     */
+    HorizontalPodAutoscalerInitialReadinessDelay?: string;
 
     /**
      * @type {string}
@@ -80,6 +140,18 @@ export interface KubeControllerManagerConfigForCreateClusterInput {
      * @memberof KubeControllerManagerConfigForCreateClusterInput
      */
     NodeMonitorGracePeriod?: number;
+
+    /**
+     * @type {string}
+     * @memberof KubeControllerManagerConfigForCreateClusterInput
+     */
+    NodeStartupGracePeriod?: string;
+
+    /**
+     * @type {string}
+     * @memberof KubeControllerManagerConfigForCreateClusterInput
+     */
+    ResourceQuotaSyncPeriod?: string;
 
     /**
      * @type {number}

@@ -30,13 +30,13 @@ export interface AuthConfigForExecContainerImageCommitmentInput {
      * @type {boolean}
      * @memberof AuthConfigForExecContainerImageCommitmentInput
      */
-    PlainHTTP?: boolean;
+    PlainHttp?: boolean;
 
     /**
      * @type {boolean}
      * @memberof AuthConfigForExecContainerImageCommitmentInput
      */
-    SkipTLSVerify?: boolean;
+    SkipTlsVerify?: boolean;
 
     /**
      * @type {string}

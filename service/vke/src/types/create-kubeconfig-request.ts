@@ -30,7 +30,13 @@ export interface CreateKubeconfigRequest {
      * @type {string}
      * @memberof CreateKubeconfigRequest
      */
-    Type: CreateKubeconfigRequestTypeEnum;
+    IpAddressType?: CreateKubeconfigRequestIpAddressTypeEnum;
+
+    /**
+     * @type {string}
+     * @memberof CreateKubeconfigRequest
+     */
+    Type?: CreateKubeconfigRequestTypeEnum;
 
     /**
      * @type {number}
@@ -39,6 +45,14 @@ export interface CreateKubeconfigRequest {
     ValidDuration?: number;
 }
 
+/**
+ * @export
+ * @enum {string}
+ */
+export enum CreateKubeconfigRequestIpAddressTypeEnum {
+    Ipv4 = 'Ipv4',
+    Ipv6 = 'Ipv6'
+}
 /**
  * @export
  * @enum {string}

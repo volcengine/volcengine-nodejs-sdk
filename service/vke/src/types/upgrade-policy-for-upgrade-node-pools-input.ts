@@ -24,11 +24,46 @@ export interface UpgradePolicyForUpgradeNodePoolsInput {
      * @type {number}
      * @memberof UpgradePolicyForUpgradeNodePoolsInput
      */
+    BatchInterval?: number;
+
+    /**
+     * @type {number}
+     * @memberof UpgradePolicyForUpgradeNodePoolsInput
+     */
     MaxFailed?: number;
 
     /**
      * @type {number}
      * @memberof UpgradePolicyForUpgradeNodePoolsInput
      */
+    MaxFailedPercentage?: number;
+
+    /**
+     * @type {number}
+     * @memberof UpgradePolicyForUpgradeNodePoolsInput
+     */
     MaxUnavailable?: number;
+
+    /**
+     * @type {number}
+     * @memberof UpgradePolicyForUpgradeNodePoolsInput
+     */
+    MaxUnavailablePercentage?: number;
+
+    /**
+     * @type {string}
+     * @memberof UpgradePolicyForUpgradeNodePoolsInput
+     */
+    PausePolicy?: UpgradePolicyForUpgradeNodePoolsInputPausePolicyEnum;
 }
+
+/**
+ * @export
+ * @enum {string}
+ */
+export enum UpgradePolicyForUpgradeNodePoolsInputPausePolicyEnum {
+    FirstBatch = 'FirstBatch',
+    EveryBatch = 'EveryBatch',
+    NotPause = 'NotPause'
+}
+

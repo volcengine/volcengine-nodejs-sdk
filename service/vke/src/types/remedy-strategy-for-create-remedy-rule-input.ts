@@ -12,6 +12,7 @@
  * Do not edit the class manually.
  */
 
+import { ConfigForCreateRemedyRuleInput } from './config-for-create-remedy-rule-input';
  /**
  * 
  *
@@ -19,6 +20,12 @@
  * @interface RemedyStrategyForCreateRemedyRuleInput
  */
 export interface RemedyStrategyForCreateRemedyRuleInput {
+
+    /**
+     * @type {ConfigForCreateRemedyRuleInput}
+     * @memberof RemedyStrategyForCreateRemedyRuleInput
+     */
+    Config?: ConfigForCreateRemedyRuleInput;
 
     /**
      * @type {string}

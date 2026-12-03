@@ -16,19 +16,31 @@
  * 
  *
  * @export
- * @interface HeaderForForwardKubernetesApiInput
+ * @interface ResourceForListTasksOutput
  */
-export interface HeaderForForwardKubernetesApiInput {
+export interface ResourceForListTasksOutput {
+
+    /**
+     * @type {Array<string>}
+     * @memberof ResourceForListTasksOutput
+     */
+    Ids?: Array<string>;
 
     /**
      * @type {string}
-     * @memberof HeaderForForwardKubernetesApiInput
+     * @memberof ResourceForListTasksOutput
      */
-    Key?: string;
-
-    /**
-     * @type {string}
-     * @memberof HeaderForForwardKubernetesApiInput
-     */
-    Value?: string;
+    Type?: ResourceForListTasksOutputTypeEnum;
 }
+
+/**
+ * @export
+ * @enum {string}
+ */
+export enum ResourceForListTasksOutputTypeEnum {
+    Node = 'Node',
+    Cluster = 'Cluster',
+    Addon = 'Addon',
+    NodePool = 'NodePool'
+}
+

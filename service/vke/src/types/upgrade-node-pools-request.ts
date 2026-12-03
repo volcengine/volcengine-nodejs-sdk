@@ -12,6 +12,7 @@
  * Do not edit the class manually.
  */
 
+import { GpuDriverConfigForUpgradeNodePoolsInput } from './gpu-driver-config-for-upgrade-node-pools-input';
 import { NodePoolForUpgradeNodePoolsInput } from './node-pool-for-upgrade-node-pools-input';
 import { RuntimeForUpgradeNodePoolsInput } from './runtime-for-upgrade-node-pools-input';
 import { UpgradePolicyForUpgradeNodePoolsInput } from './upgrade-policy-for-upgrade-node-pools-input';
@@ -36,10 +37,22 @@ export interface UpgradeNodePoolsRequest {
     ClusterId: string;
 
     /**
+     * @type {GpuDriverConfigForUpgradeNodePoolsInput}
+     * @memberof UpgradeNodePoolsRequest
+     */
+    GpuDriverConfig?: GpuDriverConfigForUpgradeNodePoolsInput;
+
+    /**
      * @type {boolean}
      * @memberof UpgradeNodePoolsRequest
      */
     IgnorePrecheckWarning?: boolean;
+
+    /**
+     * @type {string}
+     * @memberof UpgradeNodePoolsRequest
+     */
+    ImageId?: string;
 
     /**
      * @type {string}
@@ -66,6 +79,12 @@ export interface UpgradeNodePoolsRequest {
     Runtime?: RuntimeForUpgradeNodePoolsInput;
 
     /**
+     * @type {string}
+     * @memberof UpgradeNodePoolsRequest
+     */
+    Strategy?: UpgradeNodePoolsRequestStrategyEnum;
+
+    /**
      * @type {UpgradePolicyForUpgradeNodePoolsInput}
      * @memberof UpgradeNodePoolsRequest
      */
@@ -82,5 +101,13 @@ export enum UpgradeNodePoolsRequestOperationEnum {
     Pause = 'Pause',
     Resume = 'Resume',
     Abort = 'Abort'
+}
+/**
+ * @export
+ * @enum {string}
+ */
+export enum UpgradeNodePoolsRequestStrategyEnum {
+    Inplace = 'Inplace',
+    Reinstallation = 'Reinstallation'
 }
 

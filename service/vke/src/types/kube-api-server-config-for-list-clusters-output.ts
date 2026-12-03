@@ -47,6 +47,12 @@ export interface KubeApiServerConfigForListClustersOutput {
     FeatureGates?: FeatureGatesForListClustersOutput;
 
     /**
+     * @type {number}
+     * @memberof KubeApiServerConfigForListClustersOutput
+     */
+    GoawayChance?: number;
+
+    /**
      * @type {string}
      * @memberof KubeApiServerConfigForListClustersOutput
      */

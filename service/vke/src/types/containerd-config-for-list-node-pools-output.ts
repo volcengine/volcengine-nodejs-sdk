@@ -12,6 +12,7 @@
  * Do not edit the class manually.
  */
 
+import { RegistryProxyConfigForListNodePoolsOutput } from './registry-proxy-config-for-list-node-pools-output';
  /**
  * 
  *
@@ -27,6 +28,12 @@ export interface ContainerdConfigForListNodePoolsOutput {
     ConcurrentLayerFetchBuffer?: number;
 
     /**
+     * @type {Array<string>}
+     * @memberof ContainerdConfigForListNodePoolsOutput
+     */
+    InsecureRegistries?: Array<string>;
+
+    /**
      * @type {number}
      * @memberof ContainerdConfigForListNodePoolsOutput
      */
@@ -37,6 +44,12 @@ export interface ContainerdConfigForListNodePoolsOutput {
      * @memberof ContainerdConfigForListNodePoolsOutput
      */
     MaxConcurrentUnpacks?: number;
+
+    /**
+     * @type {Array<RegistryProxyConfigForListNodePoolsOutput>}
+     * @memberof ContainerdConfigForListNodePoolsOutput
+     */
+    RegistryProxyConfigs?: Array<RegistryProxyConfigForListNodePoolsOutput>;
 
     /**
      * @type {boolean}

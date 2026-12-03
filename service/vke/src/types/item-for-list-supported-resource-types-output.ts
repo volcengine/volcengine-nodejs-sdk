@@ -24,7 +24,7 @@ export interface ItemForListSupportedResourceTypesOutput {
      * @type {string}
      * @memberof ItemForListSupportedResourceTypesOutput
      */
-    ResourceScope?: string;
+    ResourceScope?: ItemForListSupportedResourceTypesOutputResourceScopeEnum;
 
     /**
      * @type {Array<string>}
@@ -36,7 +36,7 @@ export interface ItemForListSupportedResourceTypesOutput {
      * @type {string}
      * @memberof ItemForListSupportedResourceTypesOutput
      */
-    ResourceType?: string;
+    ResourceType?: ItemForListSupportedResourceTypesOutputResourceTypeEnum;
 
     /**
      * @type {string}
@@ -44,3 +44,21 @@ export interface ItemForListSupportedResourceTypesOutput {
      */
     ZoneId?: string;
 }
+
+/**
+ * @export
+ * @enum {string}
+ */
+export enum ItemForListSupportedResourceTypesOutputResourceScopeEnum {
+    Region = 'Region',
+    Zone = 'Zone'
+}
+/**
+ * @export
+ * @enum {string}
+ */
+export enum ItemForListSupportedResourceTypesOutputResourceTypeEnum {
+    Ecs = 'Ecs',
+    Zone = 'Zone'
+}
+
