@@ -12,6 +12,7 @@
  * Do not edit the class manually.
  */
 
+import { JsonIndexForCreateVikingdbIndexInput } from './json-index-for-create-vikingdb-index-input';
 import { VectorIndexForCreateVikingdbIndexInput } from './vector-index-for-create-vikingdb-index-input';
  /**
  * 
@@ -50,6 +51,12 @@ export interface CreateVikingdbIndexRequest {
      * @memberof CreateVikingdbIndexRequest
      */
     IndexName: string;
+
+    /**
+     * @type {Array<JsonIndexForCreateVikingdbIndexInput>}
+     * @memberof CreateVikingdbIndexRequest
+     */
+    JsonIndex?: Array<JsonIndexForCreateVikingdbIndexInput>;
 
     /**
      * @type {string}

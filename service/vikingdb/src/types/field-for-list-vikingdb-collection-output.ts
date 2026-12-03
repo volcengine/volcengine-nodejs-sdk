@@ -69,6 +69,7 @@ export enum FieldForListVikingdbCollectionOutputFieldTypeEnum {
     Video = 'video',
     DateTime = 'date_time',
     GeoPoint = 'geo_point',
-    ListgeoPoint = 'list<geo_point>'
+    ListgeoPoint = 'list<geo_point>',
+    Json = 'json'
 }
 
