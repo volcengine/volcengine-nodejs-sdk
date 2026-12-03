@@ -1,8 +1,15 @@
 {
   "actions": [
-    "UpdateVikingdbCollection"
+    "ListVikingdbCollection",
+    "ListVikingdbIndex",
+    "CreateVikingdbCollection",
+    "CreateVikingdbIndex",
+    "UpdateVikingdbCollection",
+    "UpdateVikingdbIndex",
+    "GetVikingdbCollection",
+    "GetVikingdbIndex"
   ],
-  "description": "VIKINGDB: 修改 UpdateVikingdbCollection",
+  "description": "VIKINGDB: 修改 GetVikingdbCollection, GetVikingdbIndex, ListVikingdbCollection, ListVikingdbIndex, CreateVikingdbCollection, CreateVikingdbIndex, UpdateVikingdbCollection, UpdateVikingdbIndex",
   "modules": "service/vikingdb",
-  "type": "feature"
+  "type": "breaking-change"
 }

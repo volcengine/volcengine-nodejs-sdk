@@ -12,6 +12,7 @@
  * Do not edit the class manually.
  */
 
+import { JsonIndexForGetVikingdbIndexOutput } from './json-index-for-get-vikingdb-index-output';
 import { ScalarIndexForGetVikingdbIndexOutput } from './scalar-index-for-get-vikingdb-index-output';
 import { VectorIndexForGetVikingdbIndexOutput } from './vector-index-for-get-vikingdb-index-output';
  /**
@@ -51,6 +52,12 @@ export interface GetVikingdbIndexResponse {
      * @memberof GetVikingdbIndexResponse
      */
     IndexName?: string;
+
+    /**
+     * @type {Array<JsonIndexForGetVikingdbIndexOutput>}
+     * @memberof GetVikingdbIndexResponse
+     */
+    JsonIndex?: Array<JsonIndexForGetVikingdbIndexOutput>;
 
     /**
      * @type {string}
